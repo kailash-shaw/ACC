@@ -1,0 +1,209 @@
+$color: #ee3425;
+
+$redmi_phone: 840px;
+
+@mixin tab {
+  @media screen and (max-width: 1200px) {
+    @content;
+  }
+}
+@mixin smart-phone {
+  @media screen and (max-width: 576px) {
+    @content;
+  }
+}
+@mixin phone {
+  @media screen and (max-width: 480px) {
+    @content;
+  }
+}
+
+@charset "utf-8";
+/* CSS Document */
+
+// @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0px auto;
+  font-family: "Poppins", sans-serif;
+  padding: 0px;
+  font-size: 100%;
+}
+
+body,
+html {
+  height: 100%;
+}
+
+.mainframe {
+  position: relative;
+  width: 100%;
+  min-height: 558px;
+  height: 100vh;
+
+  background: #ee3425;
+}
+
+.vertical-center {
+  margin: 0;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  -webkit-transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%);
+  width: 50%;
+}
+
+.vertical-center img {
+  width: 100%;
+  height: auto;
+}
+
+.mainframe2 {
+  position: relative;
+  width: 100%;
+  min-height: 558px;
+  background: #ffffff;
+  padding: 24px 0px 0px 0px;
+}
+
+.tophold {
+  width: 100%;
+  margin: 0px auto 0 auto;
+  overflow: hidden;
+}
+
+.acc {
+  width: 90px;
+  margin: 0px 20px;
+  float: left;
+  min-width: 90px;
+}
+
+.acc img {
+  width: 100%;
+  height: auto;
+}
+
+.hamburg {
+  width: 40px;
+  margin: 0px 3px;
+  float: right;
+}
+
+.hamburg img {
+  width: 100%;
+  height: auto;
+}
+
+.roundtop {
+  width: 100%;
+  min-height: 553px;
+  overflow: hidden;
+  background: #fcfbfb;
+  box-shadow: 0px 4px 24px rgba(0, 0, 0, 0.11);
+  border-radius: 45px 45px 0px 0px;
+  margin: 0px auto;
+  padding: 21px;
+}
+
+.sing {
+  display: block;
+  margin: 15px auto;
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 30px;
+  text-align: center;
+  color: #6d6e71;
+}
+
+.loginform {
+  width: 100%;
+  margin: 108px auto 0px auto;
+}
+
+.formfld {
+  width: 100%;
+  margin: 0px auto;
+  box-shadow: 0px 4px 26px rgba(0, 0, 0, 0.06);
+  border-radius: 25px;
+  background: #ffffff;
+}
+
+.formfld input {
+  width: 100%;
+  background-color: transparent;
+  overflow: visible;
+  border: none;
+  outline: none;
+  margin: 0px;
+  min-height: 48px;
+  font-family: "Poppins", sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 22px;
+  color: #6d6e71;
+  padding: 0px 15px;
+}
+
+.buttonwrap {
+  width: 100%;
+  display: block;
+  border-radius: 25px;
+  overflow: hidden;
+  margin: 0 auto;
+}
+
+.buttonwrap ion-button {
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 27px;
+  text-align: center;
+  border: none;
+  width: 100%;
+  outline: none;
+  margin: 8px auto;
+  min-height: 48px;
+  --color: #ffffff;
+  --background: #ee3425;
+  --box-shadow: 0px 4px 26px rgba(0, 0, 0, 0.06);
+  --border-radius: 25px;
+}
+
+.apphold {
+  margin: 108px auto 0px auto;
+  width: 201px;
+}
+.apphold img {
+  width: 100%;
+  height: auto;
+}
+
+@include tab {
+  .roundtop {
+    width: 500px;
+    min-height: 500px;
+    border-radius: 45px;
+  }
+}
+
+@include smart-phone {
+  .roundtop {
+    width: 100%;
+    min-height: 760px;
+    border-radius: 45px 45px 0px 0px;
+  }
+}
+@include phone {
+  .roundtop {
+    width: 100%;
+    min-height: 553px;
+    border-radius: 45px 45px 0px 0px;
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "accIonic",
+  "integrations": {
+    "cordova": {}
+  },
+  "type": "angular"
+}
