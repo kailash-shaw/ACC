@@ -27,8 +27,6 @@ ion-menu-button {
   text-decoration: none;
 }
 
-
-
 section {
   display: table;
 }
@@ -59,4 +57,9 @@ section {
   display: flex;
   justify-content: center;
   width: 120px;
+}
+
+/* Without setting height the slides will take up the height of the slide's content */
+ion-slides {
+  height: 100%;
 }

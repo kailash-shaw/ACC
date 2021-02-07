@@ -51,6 +51,7 @@ export class LoginPage implements OnInit {
 
     console.log( values )
     if ( values ) {
+      localStorage.setItem( 'authMenu', 'authenticated' );
       return 0;
     }
 
@@ -59,6 +60,7 @@ export class LoginPage implements OnInit {
       async ( res: any ) => {
         if ( res.success ) {
           const user=await res.data;
+          localStorage.setItem( 'authMenu', 'authenticated' );
           localStorage.setItem( 'insp_id', user[0].insp_id );
           localStorage.setItem( 'admin_id', user[0].admin_id );
           localStorage.setItem( 'keepLogin', values.keepLogin );
@@ -78,7 +80,7 @@ export class LoginPage implements OnInit {
   }
 
   ionViewWillEnter() {
-    // this.menuCtrl.enable( false );
+    // this.menuCtrl.enable( false, 'authenticated' );
   }
   ngOnDestroy() {
     // this.menuCtrl.enable( true );
