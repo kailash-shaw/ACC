@@ -1,21 +1,19 @@
-$bg-color:#000000;
+$bg-color: #000000;
 
-
-ion-icon[name='menu']:before {
-  content: url('../assets/login/hamburg.svg');
+ion-icon[name="menu"]:before {
+  content: url("../assets/login/hamburg.svg");
 }
 
-ion-menu{
-      ion-content{
-          --ion-background-color:#bg-color
-      }
+ion-menu {
+  ion-content {
+    --ion-background-color: #bg-color;
+  }
 }
-ion-menu.ios{
-      ion-content{
-          --ion-background-color:#bg-color
-      }
+ion-menu.ios {
+  ion-content {
+    --ion-background-color: #bg-color;
+  }
 }
-
 
 ion-menu.md ion-content {
   --padding-start: 8px;
@@ -24,8 +22,6 @@ ion-menu.md ion-content {
   --padding-bottom: 20px;
   background-color: #000000;
 }
-
-
 
 ion-menu.md ion-note {
   margin-bottom: 30px;
@@ -38,11 +34,10 @@ ion-menu.md ion-note {
 
 ion-menu.md ion-list#inbox-list {
   // border-bottom: 1px solid var(--ion-color-step-150, #d7d8da);
-
 }
 
 ion-note#profile_name {
-  color: #ED1C24 !important;
+  color: #ed1c24 !important;
   margin-top: 15px;
 
   // font-family: Poppins;
@@ -80,7 +75,6 @@ ion-menu.md ion-item {
 
 ion-menu.md ion-item.selected {
   --background: rgba(var(--ion-color-danger-rgb), 0.2);
-  
 }
 
 ion-menu.md ion-item.selected ion-icon {
@@ -93,14 +87,12 @@ ion-menu.md ion-item ion-icon {
 
 ion-menu.md ion-item ion-label {
   font-weight: 500;
-  color: #C4C4C4;
+  color: #c4c4c4;
   font-family: Poppins;
   font-style: normal;
   font-weight: 600;
   font-size: 13px;
   line-height: 19px;
-
-
 }
 
 ion-menu.ios ion-content {
@@ -109,7 +101,6 @@ ion-menu.ios ion-content {
 
 ion-menu.ios ion-list {
   padding: 20px 0 0 0;
-
 }
 
 ion-menu.ios ion-note {
@@ -134,7 +125,6 @@ ion-menu.ios ion-item ion-icon {
 
 ion-menu.ios ion-list#labels-list ion-list-header {
   margin-bottom: 8px;
-
 }
 
 ion-menu.ios ion-list-header,
@@ -157,5 +147,3 @@ ion-note {
 ion-item.selected {
   --color: var(--ion-color-primary);
 }
-
-

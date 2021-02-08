@@ -7,13 +7,28 @@ const routes: Routes=[
     redirectTo: 'login',
     pathMatch: 'full'
   },
-  {
-    path: 'folder/:id',
-    loadChildren: () => import( './folder/folder.module' ).then( m => m.FolderPageModule )
-  },
+
   {
     path: 'login',
     loadChildren: () => import( './login/login.module' ).then( m => m.LoginPageModule )
+  },
+
+  {
+    path: 'help',
+    loadChildren: () => import( './help/help.module' ).then( m => m.HelpPageModule )
+  },
+  {
+    path: 'about-us',
+    loadChildren: () => import( './about-us/about-us.module' ).then( m => m.AboutUsPageModule )
+  },
+  {
+    path: 'jobs',
+    loadChildren: () => import( './jobs/jobs.module' ).then( m => m.JobsPageModule )
+  },
+
+  {
+    path: 'folder/:id',
+    loadChildren: () => import( './folder/folder.module' ).then( m => m.FolderPageModule )
   }
 ];
 

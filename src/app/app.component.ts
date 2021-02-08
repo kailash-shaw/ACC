@@ -1,9 +1,11 @@
-import { Component, OnInit } from '@angular/core';
-
-import { Platform } from '@ionic/angular';
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { IonRouterOutlet, Platform, LoadingController, ToastController } from '@ionic/angular';
+import { Router } from '@angular/router';
 import { SplashScreen } from '@ionic-native/splash-screen/ngx';
 import { StatusBar } from '@ionic-native/status-bar/ngx';
 import { MenuController } from '@ionic/angular';
+
+import { NetworkService, ConnectionStatus } from './services/offline/network.service';
 
 
 @Component( {
@@ -12,7 +14,10 @@ import { MenuController } from '@ionic/angular';
   styleUrls: ['app.component.scss']
 } )
 export class AppComponent implements OnInit {
+  lastTimeBackPress=0;
+  timePeriodToExit=2000;
   public selectedIndex=0;
+
   public appPages=[
     {
       title: 'My Profile',
@@ -35,13 +40,38 @@ export class AppComponent implements OnInit {
       icon: 'archive'
     }
   ];
-  public labels=['Help', 'About ACC'];
+
+  public unAuthorizePages=[
+    {
+      title: 'Help',
+      url: '/help',
+      icon: 'mail'
+    },
+    {
+      title: 'About ACC',
+      url: '/about-us',
+      icon: 'paper-plane'
+    }
+  ];
+
+  // public labels=['Help', 'About ACC'];
+  @ViewChild( IonRouterOutlet ) routerOutlet: IonRouterOutlet;
 
   constructor(
     private menuCtrl: MenuController,
     private platform: Platform,
     private splashScreen: SplashScreen,
-    private statusBar: StatusBar
+    private statusBar: StatusBar,
+
+    private router: Router,
+    private loadingCtrl: LoadingController,
+    private network: NetworkService,
+
+    private toast: ToastController,
+
+
+
+
   ) {
     this.initializeApp();
   }
@@ -59,17 +89,57 @@ export class AppComponent implements OnInit {
         this.menuCtrl.enable( true, 'unauthenticated' );
       }
 
-      this.statusBar.styleDefault();
-      this.splashScreen.hide();
+
+      this.statusBar.styleLightContent();
+      setTimeout( () => {
+        this.splashScreen.hide();
+      }, 2000 );
+    } );
+
+    this.platform.backButton.subscribe( async () => {
+
+      if ( this.routerOutlet&&this.routerOutlet.canGoBack() ) {
+        this.routerOutlet.pop();
+      } else if ( this.router.url==='/jobs' ) {
+        if ( new Date().getTime()-this.lastTimeBackPress<this.timePeriodToExit ) {
+          // tslint:disable-next-line: no-string-literal
+          navigator['app'].exitApp(); // work in ionic 4
+
+        } else {
+          const toast=this.toast.create( {
+            message: `Press back again to exit App.`,
+            duration: 2000,
+            position: 'bottom'
+          } );
+          this.lastTimeBackPress=new Date().getTime();
+          toast.then( toast => toast.present() );
+        }
+      }
+
     } );
   }
 
   ngOnInit() {
-    const path=window.location.pathname.split( 'folder/' )[1];
+    /*const path=window.location.pathname.split( 'folder/' )[1];
     if ( path!==undefined ) {
       this.selectedIndex=this.appPages.findIndex( page => page.title.toLowerCase()===path.toLowerCase() );
-    }
+    }*/
   }
 
+  async rootRedirection( url ) {
+    if ( this.network.getCurrentNetworkStatus()==ConnectionStatus.Offline ) {
+      if ( url==='inspection-list'||url==='dashboard' ) {
+        // return true;
+      } else {
+        alert( 'You are offline' );
+        return false;
+      }
+    }
+    const loading=await this.loadingCtrl.create();
+    await loading.present();
+    if ( this.router.navigate( ['/'+url] ) ) {
+      await loading.dismiss();
+    }
+  }
 
 }

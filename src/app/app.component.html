@@ -1,6 +1,7 @@
 <ion-app>
   <ion-split-pane contentId="main-content">
-    <ion-menu contentId="main-content" menuId="authenticated" type="overlay" side="end" max-edge-start="50">
+    <ion-menu contentId="main-content" menuId="authenticated" type="overlay" side="end" max-edge-start="40"
+      swipe-gesture="true" type="push">
       <ion-content>
         <ion-list id="inbox-list">
           <ion-row>
@@ -17,9 +18,9 @@
           </ion-list-header>
           <ion-note>Kailash Shaw</ion-note> -->
 
-          <ion-menu-toggle auto-hide="false" *ngFor="let p of appPages; let i = index">
+          <ion-menu-toggle auto-hide="true" *ngFor="let p of appPages; let i = index">
 
-            <ion-item (click)="selectedIndex = i" routerDirection="root" [routerLink]="[p.url]" detail="false"
+            <ion-item (click)="rootRedirection(p.url)" routerDirection="root" [routerLink]="[p.url]" detail="false"
               [class.selected]="selectedIndex == i">
               <!-- <ion-icon slot="start" [ios]="p.icon + '-outline'" [md]="p.icon + '-sharp'"></ion-icon> -->
               <ion-label>{{ p.title }}</ion-label>
@@ -29,16 +30,18 @@
       </ion-content>
     </ion-menu>
 
-
-    <ion-menu contentId="main-content" menuId="unauthenticated" type="overlay" side="end" max-edge-start="50">
+    <ion-menu contentId="main-content" menuId="unauthenticated" type="overlay" side="end" max-edge-start="40"
+      swipe-gesture="true" type="push">
       <ion-content>
         <ion-list id="labels-list">
 
+          <ion-menu-toggle auto-hide="true" *ngFor="let p of unAuthorizePages; let i = index">
 
-          <ion-item *ngFor="let label of labels" lines="none">
-
-            <ion-label>{{ label }}</ion-label>
-          </ion-item>
+            <ion-item (click)="rootRedirection(p.url)" routerDirection="root" [routerLink]="[p.url]" detail="false"
+              [class.selected]="selectedIndex == i">
+              <ion-label>{{ p.title }}</ion-label>
+            </ion-item>
+          </ion-menu-toggle>
         </ion-list>
       </ion-content>
     </ion-menu>
