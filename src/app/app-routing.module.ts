@@ -25,6 +25,10 @@ const routes: Routes=[
     path: 'jobs',
     loadChildren: () => import( './jobs/jobs.module' ).then( m => m.JobsPageModule )
   },
+  {
+    path: 'phone-verify',
+    loadChildren: () => import( './phone-verify/phone-verify.module' ).then( m => m.PhoneVerifyPageModule )
+  },
 
   {
     path: 'folder/:id',

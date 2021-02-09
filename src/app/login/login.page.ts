@@ -51,7 +51,7 @@ export class LoginPage implements OnInit {
 
     console.log( values )
     if ( values ) {
-      localStorage.setItem( 'authMenu', 'authenticated' );
+      this.router.navigate( ['/phone-verify'] );
       return 0;
     }
 

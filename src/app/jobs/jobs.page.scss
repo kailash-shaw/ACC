@@ -127,6 +127,18 @@ html {
     --border-radius: 4px;
 }
 
+.passwordform {
+    width: 100%;
+    margin: 25px auto 0px auto;
+}
+.apphold {
+    margin: 108px auto 0px auto;
+    width: 201px;
+}
+.apphold img {
+    width: 100%;
+    height: auto;
+}
 @include tab {
     .roundtop {
         width: 500px;

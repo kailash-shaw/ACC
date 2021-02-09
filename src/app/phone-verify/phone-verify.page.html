@@ -1,0 +1,67 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-toolbar>
+      <ion-buttons slot="start">
+        <ion-button [routerLink]="['/login']" expand="block" color="danger">
+          <img src="../../assets/back_button.svg" alt="" />
+        </ion-button>
+
+      </ion-buttons>
+
+      <ion-title size="large" class='text-center toolbar-text topheading'>Enter Password</ion-title>
+    </ion-toolbar>
+
+    <ion-buttons slot="end">
+      <ion-menu-button>
+        <div class="hamburg"><img src="../../assets/login/hamburg.svg" alt="" /></div>
+      </ion-menu-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+
+<ion-content style="overflow-x:hidden">
+  <div class="mainframe2">
+
+    <div class="roundtop">
+      <ion-label color="danger" *ngIf='loginErr.errStatus'>{{loginErr.msg}}</ion-label>
+      <form class="passwordform" [formGroup]="validationsForm" (ngSubmit)="onSubmit(validationsForm.value)">
+        <div class="fullwidth pagetitle">Enter <span class="redtxt">4 digit</span> password</div>
+        <div class="fullwidth pagesubtitle">Remember this password to login</div>
+
+
+
+
+        <div class="passfrmfld">
+          <ion-input placeholder="*" class="x" #otp1 required="true" maxLength="1"
+            (keyup)="otpController($event,otp2,'')" formControlName="otp1">
+          </ion-input>
+
+        </div>
+        <div class="passfrmfld">
+          <ion-input placeholder="*" class="x" #otp2 required="true" maxLength="1"
+            (keyup)="otpController($event,otp3,otp1)" formControlName="otp2">
+          </ion-input>
+        </div>
+        <div class="passfrmfld">
+          <ion-input placeholder="*" class="x" #otp3 required="true" maxLength="1"
+            (keyup)="otpController($event,otp4,otp2)" formControlName="otp3">
+          </ion-input>
+        </div>
+        <div class="passfrmfld">
+          <ion-input placeholder="*" class="x" #otp4 required="true" maxLength="1"
+            (keyup)="otpController($event,'',otp3)" formControlName="otp4">
+          </ion-input>
+        </div>
+
+
+        <div class="buttonwrap">
+          <ion-button type="submit" [disabled]="!validationsForm.valid">Submit</ion-button>
+        </div>
+      </form>
+
+
+      <div class="apphold"><img src="../../assets/login/applogo.svg" alt="" /></div>
+    </div>
+  </div>
+</ion-content>
