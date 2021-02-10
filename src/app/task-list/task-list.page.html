@@ -1,0 +1,114 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-toolbar>
+      <ion-buttons slot="start">
+        <ion-button [routerLink]="['/jobs']" expand="block" color="danger">
+          <img src="../../assets/back_button.svg" alt="" />
+        </ion-button>
+
+      </ion-buttons>
+
+      <ion-title size="large" class='text-center toolbar-text topheading'>Your Task List</ion-title>
+    </ion-toolbar>
+
+    <ion-buttons slot="end">
+      <ion-menu-button>
+        <div class="hamburg"><img src="../../assets/login/hamburg.svg" alt="" /></div>
+      </ion-menu-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+
+<ion-content style="overflow-x:hidden">
+  <div class="mainframe2">
+
+
+    <ion-label color="danger" *ngIf='loginErr.errStatus'>{{loginErr.msg}}</ion-label>
+
+    <div class="passwordform">
+
+      <div class="searchbox">
+        <input type="text" name="" placeholder="Search Task">
+        <div class="searchimg"><img src="../../assets/task-list/search.png" alt="" /></div>
+        <div class="clear"></div>
+      </div>
+
+      <div class="heading">Non Lit Board</div>
+
+
+      <div class="taskbox">
+        <div class="tasktop">
+          <div class="tasktitle">BB Nagraj Limited</div>
+          <div class="taskback"><img src="../../assets/task-list/Frame 9.svg" alt="" /></div>
+        </div>
+        <div class="tasktopbottom">
+          <div class="taskdelete"><img src="../../assets/task-list/Vector.png" alt="" /></div>
+          <div class="taskaddr">Sarat Barmana Road, Bilaspur Kolkata, 700039</div>
+        </div>
+        <div class="clear"></div>
+      </div>
+      <div class="taskbox">
+        <div class="tasktop">
+          <div class="tasktitle">BB Nagraj Limited</div>
+          <div class="taskback"><img src="../../assets/task-list/Frame 9.svg" alt="" /></div>
+        </div>
+        <div class="tasktopbottom">
+          <div class="taskdelete"><img src="../../assets/task-list/Vector.png" alt="" /></div>
+          <div class="taskaddr">Sarat Barmana Road, Bilaspur Kolkata, 700039</div>
+        </div>
+        <div class="clear"></div>
+      </div>
+      <div class="taskbox">
+        <div class="tasktop">
+          <div class="tasktitle">BB Nagraj Limited</div>
+          <div class="taskback"><img src="../../assets/task-list/Frame 9.svg" alt="" /></div>
+        </div>
+        <div class="tasktopbottom">
+          <div class="taskdelete"><img src="../../assets/task-list/Vector.png" alt="" /></div>
+          <div class="taskaddr">Sarat Barmana Road, Bilaspur Kolkata, 700039</div>
+        </div>
+        <div class="clear"></div>
+      </div>
+      <div class="taskbox">
+        <div class="tasktop">
+          <div class="tasktitle">BB Nagraj Limited</div>
+          <div class="taskback"><img src="../../assets/task-list/Frame 9.svg" alt="" /></div>
+        </div>
+        <div class="tasktopbottom">
+          <div class="taskdelete"><img src="../../assets/task-list/Vector.png" alt="" /></div>
+          <div class="taskaddr">Sarat Barmana Road, Bilaspur Kolkata, 700039</div>
+        </div>
+        <div class="clear"></div>
+      </div>
+      <div class="taskbox">
+        <div class="tasktop">
+          <div class="tasktitle">BB Nagraj Limited</div>
+          <div class="taskback"><img src="../../assets/task-list/Frame 9.svg" alt="" /></div>
+          <div class="clear"></div>
+        </div>
+        <div class="tasktopbottom">
+          <div class="taskdelete"><img src="../../assets/task-list/Vector.png" alt="" /></div>
+          <div class="taskaddr">Sarat Barmana Road, Bilaspur Kolkata, 700039</div>
+          <div class="clear"></div>
+        </div>
+        <div class="clear"></div>
+      </div>
+      <div class="taskbox">
+        <div class="tasktop">
+          <div class="tasktitle">BB Nagraj Limited</div>
+          <div class="taskback"><img src="../../assets/task-list/Frame 9.svg" alt="" /></div>
+        </div>
+        <div class="tasktopbottom">
+          <div class="taskdelete"><img src="../../assets/task-list/Vector.png" alt="" /></div>
+          <div class="taskaddr">Sarat Barmana Road, Bilaspur Kolkata, 700039</div>
+        </div>
+        <div class="clear"></div>
+      </div>
+
+    </div>
+
+    <div class="apphold"><img src="../../assets/login/applogo.svg" alt="" /></div>
+
+  </div>
+</ion-content>

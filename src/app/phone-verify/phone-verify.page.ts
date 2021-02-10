@@ -123,11 +123,6 @@ export class PhoneVerifyPage implements OnInit {
     this.menuCtrl.swipeGesture( true );
   }
   otpController( event, next, prev ) {
-
-
-    // if ( index==4 ) {
-    //   console.log( "submit" )
-    // }
     if ( event.target.value.length<1&&prev ) {
       prev.setFocus()
     }

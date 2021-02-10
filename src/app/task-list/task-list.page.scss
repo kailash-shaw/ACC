@@ -1,0 +1,241 @@
+$color: #ee3425;
+
+$redmi_phone: 840px;
+
+@mixin tab {
+    @media screen and (max-width: 1200px) {
+        @content;
+    }
+}
+@mixin smart-phone {
+    @media screen and (max-width: 576px) {
+        @content;
+    }
+}
+@mixin phone {
+    @media screen and (max-width: 480px) {
+        @content;
+    }
+}
+
+@charset "utf-8";
+/* CSS Document */
+
+// @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap");
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0px auto;
+    font-family: "Poppins", sans-serif;
+    padding: 0px;
+    font-size: 100%;
+}
+
+body,
+html {
+    height: 100%;
+}
+
+.mainframe {
+    position: relative;
+    width: 100%;
+    min-height: 558px;
+    height: 100vh;
+
+    background: #ee3425;
+}
+
+.mainframe2 {
+    position: relative;
+    width: 100%;
+    min-height: 558px;
+    background: #ffffff;
+    padding: 11px 0px 0px 0px;
+}
+
+.hamburg {
+    width: 40px;
+    margin: 0px 3px;
+    float: right;
+}
+
+.hamburg img {
+    width: 100%;
+    height: auto;
+}
+
+.apphold {
+    margin: 108px auto 0px auto;
+    width: 201px;
+}
+.apphold img {
+    width: 100%;
+    height: auto;
+}
+
+.topheading {
+    text-align: center;
+    font-family: "Poppins", sans-serif;
+    padding: 0px;
+    color: #6d6e71;
+    width: 168px;
+    font-size: 20px;
+    margin-top: 0px;
+}
+
+.passwordform {
+    width: 100%;
+    margin: 0px auto 0px auto;
+}
+.redtxt {
+    color: #ee3425;
+}
+
+.fullwidth {
+    width: 100%;
+}
+
+.searchbox {
+    width: 90%;
+    margin: 5px 20px;
+
+    border-radius: 15px;
+
+    background: #fcfbfb;
+    box-shadow: 0px 4px 24px rgba(0, 0, 0, 0.11);
+    padding: 8px;
+}
+
+.leftinput {
+    width: 70%;
+    float: left;
+    padding: 12px 10px;
+    margin: 10px;
+}
+.searchbox input {
+    color: #6d6e71;
+    font-size: 13px;
+    font-family: "Poppins", sans-serif;
+    font-style: normal;
+    margin: 5px 20px;
+    float: left;
+    width: 55%;
+    border: none;
+}
+.searchimg {
+    width: 40px;
+    margin: 5px 9px 0px;
+    float: right;
+    min-width: 40px;
+}
+
+.searchimg img {
+    width: auto;
+    height: auto;
+    float: right;
+}
+
+.heading {
+    width: 100%;
+    font-family: "Poppins", sans-serif;
+    font-style: normal;
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 27px;
+    color: #ee3425;
+    text-align: center;
+    margin: 20px 0px;
+    clear: both;
+}
+.taskbox {
+    width: 100%;
+    margin: 5px 10px;
+
+    border-radius: 15px;
+
+    background: #fcfbfb;
+    box-shadow: 0px 4px 24px rgba(0, 0, 0, 0.11);
+}
+.tasktop {
+    width: 100%;
+    padding: 5px 10px;
+}
+.tasktitle {
+    width: 70%;
+    float: left;
+    font-family: "Poppins", sans-serif;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 30px;
+    color: #ee3425;
+}
+.taskback {
+    width: 40px;
+    margin: 0px 20px;
+    float: right;
+    min-width: 40px;
+    text-align: right;
+}
+.taskback img {
+    width: auto;
+    height: auto;
+}
+.tasktopbottom {
+    width: 100%;
+    padding: 5px 10px;
+    clear: both;
+}
+.taskdelete {
+    float: left;
+    width: 40px;
+    margin: 0px 0px;
+    min-width: 40px;
+    padding-top: 5px;
+}
+.taskdelete img {
+    width: auto;
+    height: auto;
+}
+.taskaddr {
+    width: 70%;
+    float: left;
+    font-family: "Poppins", sans-serif;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 17px;
+    line-height: 22px;
+    padding-bottom: 10px;
+    color: #000000;
+}
+.clear {
+    clear: both;
+}
+
+@include tab {
+    .roundtop {
+        width: 500px;
+        min-height: 500px;
+        border-radius: 45px;
+    }
+}
+
+@include smart-phone {
+    .roundtop {
+        width: 100%;
+        min-height: 760px;
+        border-radius: 45px 45px 0px 0px;
+    }
+}
+@include phone {
+    .roundtop {
+        width: 100%;
+        min-height: 553px;
+        border-radius: 45px 45px 0px 0px;
+    }
+}
