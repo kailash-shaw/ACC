@@ -18,7 +18,22 @@ export class HelperService {
         { type: 'required', message: 'Building name is required.' }
       ],
       phone: [
-        { type: 'required', message: 'Phone number is required.' }
+        { type: 'required', message: 'The Phone number is required.' }
+      ],
+      mobile: [
+        { type: 'required', message: 'The Phone number is required.' },
+        {
+          type: 'minlength',
+          message: 'The phone number should be minimum 10 digit long.'
+        },
+        {
+          type: 'maxlength',
+          message: 'The phone number should be at least 10 digit long.'
+        },
+        {
+          type: 'pattern',
+          message: 'Please enter only number value.'
+        }
       ],
       buildingAddress: [
         { type: 'required', message: 'Building address is required.' }

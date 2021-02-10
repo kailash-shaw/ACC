@@ -19,18 +19,21 @@
       <div class="hamburg"><img src="../../assets/login/hamburg.svg" alt="" /></div>
     </div> -->
     <div class="roundtop">
-      <ion-label color="danger" *ngIf='loginErr.errStatus'>{{loginErr.msg}}</ion-label>
+
       <form class="loginform" [formGroup]="validationsForm" (ngSubmit)="onSubmit(validationsForm.value)">
+
         <span class="sing">Sign in</span>
+        <!-- <ion-label color="danger">dfdfdfdf</ion-label> -->
+        <ion-label color="danger" *ngIf='loginErr.errStatus'>{{loginErr.msg}}</ion-label>
         <div class="formfld">
           <!-- <input type="text" name="phone" placeholder="Enter Your Mobile Number"> -->
-          <ion-input type="text" placeholder="Enter Your Mobile Number" name="phone" formControlName="phone">
+          <ion-input type="text" placeholder="Enter Your Mobile Number" name="mobile" formControlName="mobile" max>
           </ion-input>
         </div>
         <div class="validation-errors">
-          <ng-container *ngFor="let validation of validationMessages.phone">
-            <div class="error-message" *ngIf="validationsForm.get('phone').hasError(validation.type) && (validationsForm.get('phone').dirty ||
-              validationsForm.get('phone').touched)">
+          <ng-container *ngFor="let validation of validationMessages.mobile">
+            <div class="error-message" *ngIf="validationsForm.get('mobile').hasError(validation.type) && (validationsForm.get('mobile').dirty ||
+              validationsForm.get('mobile').touched)">
               <ion-icon name="information-circle-outline" color="danger"></ion-icon>
               <ion-label color="danger"> {{ validation.message }}</ion-label>
             </div>

@@ -20,7 +20,8 @@ const httpOptions={
   providedIn: 'root'
 } )
 export class ApiService {
-  private BASE_URL='http://business100.local/';
+  // https://www.hindusthan.org/accportal/mobilecheck.php
+  private BASE_URL='https://www.hindusthan.org/accportal/';
 
   constructor(
     private http: HttpClient,

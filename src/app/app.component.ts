@@ -98,9 +98,7 @@ export class AppComponent implements OnInit {
 
     this.platform.backButton.subscribe( async () => {
 
-      if ( this.routerOutlet&&this.routerOutlet.canGoBack() ) {
-        this.routerOutlet.pop();
-      } else if ( this.router.url==='/jobs' ) {
+      if ( this.router.url==='/jobs' ) {
         if ( new Date().getTime()-this.lastTimeBackPress<this.timePeriodToExit ) {
           // tslint:disable-next-line: no-string-literal
           navigator['app'].exitApp(); // work in ionic 4
@@ -114,6 +112,8 @@ export class AppComponent implements OnInit {
           this.lastTimeBackPress=new Date().getTime();
           toast.then( toast => toast.present() );
         }
+      } else if ( this.routerOutlet&&this.routerOutlet.canGoBack() ) {
+        this.routerOutlet.pop();
       }
 
     } );

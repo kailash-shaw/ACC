@@ -22,6 +22,8 @@ export class PhoneVerifyPage implements OnInit {
     errStatus: false,
     msg: ''
   };
+  userData: any;
+
   constructor(
     private menuCtrl: MenuController,
     public api: ApiService,
@@ -29,9 +31,15 @@ export class PhoneVerifyPage implements OnInit {
     public formBuilder: FormBuilder,
     private router: Router,
     public route: ActivatedRoute
-  ) { }
+  ) {
+    this.route.queryParams.subscribe( params => {
+      if ( this.router.getCurrentNavigation().extras.state ) {
+        this.userData=this.router.getCurrentNavigation().extras.state;
+      }
+    } );
+  }
 
-  apiUrl='login';
+  apiUrl='login.php';
   validationsForm: FormGroup;
   validationMessages=this.helperService.validationMessage();
 
@@ -44,59 +52,77 @@ export class PhoneVerifyPage implements OnInit {
         '',
         Validators.compose( [
           Validators.minLength( 1 ),
-          Validators.required
-          // Validators.pattern('^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])[a-zA-Z0-9]+$')
+          Validators.maxLength( 1 ),
+          Validators.required,
+          Validators.pattern( '^(0|[1-9][0-9]*)$' )
         ] )
       ),
       otp2: new FormControl(
         '',
         Validators.compose( [
           Validators.minLength( 1 ),
-          Validators.required
-          // Validators.pattern('^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])[a-zA-Z0-9]+$')
+          Validators.maxLength( 1 ),
+          Validators.required,
+          Validators.pattern( '^(0|[1-9][0-9]*)$' )
         ] )
       ),
       otp3: new FormControl(
         '',
         Validators.compose( [
           Validators.minLength( 1 ),
-          Validators.required
-          // Validators.pattern('^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])[a-zA-Z0-9]+$')
+          Validators.maxLength( 1 ),
+          Validators.required,
+          Validators.pattern( '^(0|[1-9][0-9]*)$' )
         ] )
       ),
       otp4: new FormControl(
         '',
         Validators.compose( [
           Validators.minLength( 1 ),
-          Validators.required
-          // Validators.pattern('^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])[a-zA-Z0-9]+$')
+          Validators.maxLength( 1 ),
+          Validators.required,
+          Validators.pattern( '^(0|[1-9][0-9]*)$' )
         ] )
       )
     } );
+
+    console.log( 'phone_number', this.userData[0].mobile );
+
+    if ( !this.userData[0].mobile ) {
+      this.router.navigate( ['/login'] );
+    }
   }
   async onSubmit( values ) {
 
     console.log( values )
+
+    let postData: any={
+
+    }
+    if ( this.userData ) {
+      postData.mobile=this.userData[0].mobile;
+    } else {
+      this.router.navigate( ['/login'] )
+    }
+
     if ( values ) {
-      localStorage.setItem( 'authMenu', 'authenticated' );
-      this.router.navigate( ['/jobs'] );
-      return 0;
+      let otp=`${values.otp1}${values.otp2}${values.otp3}${values.otp4}`;
+      postData.password=otp;
     }
 
 
-    await this.api.postApiData( this.apiUrl, values, true ).then(
+    await this.api.postApiData( this.apiUrl, postData, true ).then(
       async ( res: any ) => {
-        if ( res.success ) {
-          const user=await res.data;
+        if ( res.status ) {
+          const user=await res.detail[0];
           localStorage.setItem( 'authMenu', 'authenticated' );
-          localStorage.setItem( 'insp_id', user[0].insp_id );
-          localStorage.setItem( 'admin_id', user[0].admin_id );
-          localStorage.setItem( 'keepLogin', values.keepLogin );
-          this.router.navigate( ['/dashboard'] );
+          localStorage.setItem( 'userInfo', user );
+          localStorage.setItem( 'user_id', user.user_id );
+          this.router.navigate( ['/jobs'] );
         } else {
           alert( res.message );
           this.loginErr.errStatus=true;
-          this.loginErr.msg='Please check user name or password .';
+          this.loginErr.msg='Please check your password.';
 
           setTimeout( () => {
             this.loginErr.errStatus=false;

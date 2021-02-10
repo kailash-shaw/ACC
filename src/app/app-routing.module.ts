@@ -1,5 +1,7 @@
 import { NgModule } from '@angular/core';
 import { PreloadAllModules, RouterModule, Routes } from '@angular/router';
+import { LoginCheckService } from './services/login-check.service';
+import { CheckLoginService } from './services/check-login.service';
 
 const routes: Routes=[
   {
@@ -10,7 +12,24 @@ const routes: Routes=[
 
   {
     path: 'login',
+    canActivate: [LoginCheckService],
     loadChildren: () => import( './login/login.module' ).then( m => m.LoginPageModule )
+  },
+  {
+    path: 'phone-verify',
+    canActivate: [LoginCheckService],
+    loadChildren: () => import( './phone-verify/phone-verify.module' ).then( m => m.PhoneVerifyPageModule )
+  },
+  {
+    path: 'jobs',
+    canActivate: [CheckLoginService],
+    loadChildren: () => import( './jobs/jobs.module' ).then( m => m.JobsPageModule )
+  },
+
+  {
+    path: 'task-list/:id',
+    canActivate: [CheckLoginService],
+    loadChildren: () => import( './task-list/task-list.module' ).then( m => m.TaskListPageModule )
   },
 
   {
@@ -21,22 +40,10 @@ const routes: Routes=[
     path: 'about-us',
     loadChildren: () => import( './about-us/about-us.module' ).then( m => m.AboutUsPageModule )
   },
-  {
-    path: 'jobs',
-    loadChildren: () => import( './jobs/jobs.module' ).then( m => m.JobsPageModule )
-  },
-  {
-    path: 'phone-verify',
-    loadChildren: () => import( './phone-verify/phone-verify.module' ).then( m => m.PhoneVerifyPageModule )
-  },
 
   {
     path: 'folder/:id',
     loadChildren: () => import( './folder/folder.module' ).then( m => m.FolderPageModule )
-  },
-  {
-    path: 'task-list',
-    loadChildren: () => import('./task-list/task-list.module').then( m => m.TaskListPageModule)
   }
 ];
 

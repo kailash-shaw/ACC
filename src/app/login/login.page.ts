@@ -1,6 +1,6 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, NavigationExtras } from '@angular/router';
 import { MenuController } from '@ionic/angular';
 
 import { ApiService } from '../services/api.service';
@@ -28,7 +28,7 @@ export class LoginPage implements OnInit {
     public route: ActivatedRoute
   ) { }
 
-  apiUrl='login';
+  apiUrl='mobilecheck.php';
   validationsForm: FormGroup;
   validationMessages=this.helperService.validationMessage();
 
@@ -37,10 +37,11 @@ export class LoginPage implements OnInit {
 
   ngOnInit() {
     this.validationsForm=this.formBuilder.group( {
-      phone: new FormControl(
+      mobile: new FormControl(
         '',
         Validators.compose( [
           Validators.minLength( 10 ),
+          Validators.maxLength( 10 ),
           Validators.required
           // Validators.pattern('^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])[a-zA-Z0-9]+$')
         ] )
@@ -49,30 +50,41 @@ export class LoginPage implements OnInit {
   }
   async onSubmit( values ) {
 
-    console.log( values )
-    if ( values ) {
-      this.router.navigate( ['/phone-verify'] );
-      return 0;
-    }
+    /*console.log( values )
+     if ( values ) {
+ 
+       let data=[
+         {
+           "mobile": "9830171657"
+         }
+       ];
+       let navigationExtras: NavigationExtras={ state: data };
+       this.router.navigate( ['/phone-verify'], navigationExtras );
+       return 0;
+     }*/
 
 
     await this.api.postApiData( this.apiUrl, values, true ).then(
       async ( res: any ) => {
-        if ( res.success ) {
-          const user=await res.data;
-          localStorage.setItem( 'authMenu', 'authenticated' );
-          localStorage.setItem( 'insp_id', user[0].insp_id );
-          localStorage.setItem( 'admin_id', user[0].admin_id );
-          localStorage.setItem( 'keepLogin', values.keepLogin );
-          this.router.navigate( ['/dashboard'] );
+        if ( res.status ) {
+          const user=await res.detail;
+
+          let navigationExtras: NavigationExtras={ state: user };
+          this.router.navigate( ['/phone-verify'], navigationExtras );
+
+          /* localStorage.setItem( 'authMenu', 'authenticated' );
+           localStorage.setItem( 'insp_id', user[0].insp_id );
+           localStorage.setItem( 'admin_id', user[0].admin_id );
+           localStorage.setItem( 'keepLogin', values.keepLogin );
+           this.router.navigate( ['/dashboard'] );*/
         } else {
           alert( res.message );
           this.loginErr.errStatus=true;
-          this.loginErr.msg='Please check user name or password .';
+          this.loginErr.msg=res.message;
 
           setTimeout( () => {
             this.loginErr.errStatus=false;
-          }, 5000 );
+          }, 10000 );
         }
       },
       err => alert( 'onSubmit:=>'+JSON.stringify( err ) ) );
