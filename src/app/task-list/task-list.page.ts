@@ -1,4 +1,13 @@
 import { Component, OnInit } from '@angular/core';
+import { MenuController, LoadingController, Platform } from '@ionic/angular';
+
+import { NetworkService, ConnectionStatus } from '../services/offline/network.service';
+
+
+import { ApiService } from './../services/api.service';
+
+import { Router, ActivatedRoute } from '@angular/router';
+
 
 @Component( {
   selector: 'app-task-list',
@@ -12,10 +21,82 @@ export class TaskListPage implements OnInit {
     errStatus: false,
     msg: ''
   };
+  jobsData: any;
+  userInfo: any;
 
-  constructor() { }
+  url: any='task_list.php';
 
-  ngOnInit() {
+  job_type: any;
+  user_id: any;
+
+  constructor(
+    private activatedRoute: ActivatedRoute,
+    private menuCtrl: MenuController,
+    private api: ApiService,
+    private network: NetworkService,
+    private loadingCtrl: LoadingController,
+    private router: Router
+  ) { }
+
+
+  async ngOnInit() {
+    await this.load();
   }
+
+  async load() {
+
+    this.job_type=this.activatedRoute.snapshot.paramMap.get( 'job_type' );
+    this.user_id=localStorage.getItem( "user_id" );
+
+    /***:- Menu activator -:***/
+    var auth=localStorage.getItem( "authMenu" );
+
+
+    this.userInfo=JSON.parse( localStorage.getItem( "userInfo" ) );
+
+    if ( auth=='authenticated' ) {
+      this.menuCtrl.enable( true, 'authenticated' );
+    } else {
+      this.menuCtrl.enable( true, 'unauthenticated' );
+    }
+
+    /***:- Load Jobs Data -:***/
+    await this.listData();
+  }
+
+  async getJobsList() {
+    await this.api.getApiData( `${this.url}?user_id=${this.user_id}&media_type=${this.job_type}`, true ).then( async ( res: any ) => {
+      console.log( 'resres', res );
+
+      this.jobsData=await res.detail;
+
+      console.log( 'this.jobsDatathis.jobsData', this.jobsData );
+
+    },
+      err => alert( 'ngOnInit:=>'+JSON.stringify( err ) ) );
+  }
+
+  async listData() {
+    if ( this.network.getCurrentNetworkStatus()!=ConnectionStatus.Offline ) {
+      await this.getJobsList();
+    } else {
+      alert( 'You are offline.' );
+    }
+
+  }
+
+  async rootRedirection( url ) {
+    if ( this.network.getCurrentNetworkStatus()==ConnectionStatus.Offline ) {
+      const loading=await this.loadingCtrl.create();
+      await loading.present();
+      if ( this.router.navigate( ['/file-upload/'+url] ) ) {
+        await loading.dismiss();
+      }
+    } else {
+      alert( 'You are offline' );
+      return false;
+    }
+  }
+
 
 }

@@ -37,18 +37,21 @@
       <div class="heading">Non Lit Board</div>
 
 
-      <div class="taskbox">
+      <div class="taskbox" (click)="rootRedirection(p.job_type)" routerDirection="root"
+        *ngFor="let p of jobsData; let i = index">
         <div class="tasktop">
-          <div class="tasktitle">BB Nagraj Limited</div>
+          <div class="tasktitle">{{ p.task_heading }}</div>
           <div class="taskback"><img src="../../assets/task-list/Frame 9.svg" alt="" /></div>
         </div>
         <div class="tasktopbottom">
           <div class="taskdelete"><img src="../../assets/task-list/Vector.png" alt="" /></div>
-          <div class="taskaddr">Sarat Barmana Road, Bilaspur Kolkata, 700039</div>
+          <div class="taskaddr">{{ p.task_details }}</div>
         </div>
         <div class="clear"></div>
       </div>
-      <div class="taskbox">
+
+
+      <!-- <div class="taskbox">
         <div class="tasktop">
           <div class="tasktitle">BB Nagraj Limited</div>
           <div class="taskback"><img src="../../assets/task-list/Frame 9.svg" alt="" /></div>
@@ -104,7 +107,10 @@
           <div class="taskaddr">Sarat Barmana Road, Bilaspur Kolkata, 700039</div>
         </div>
         <div class="clear"></div>
-      </div>
+      </div> -->
+
+
+
 
     </div>
 

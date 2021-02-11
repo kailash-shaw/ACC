@@ -1,26 +1,90 @@
 import { Component, OnInit } from '@angular/core';
-import { MenuController } from '@ionic/angular';
+import { MenuController, LoadingController } from '@ionic/angular';
+
+import { NetworkService, ConnectionStatus } from '../services/offline/network.service';
+
+
+import { ApiService } from './../services/api.service';
+
+import { Router, ActivatedRoute } from '@angular/router';
+
+
 @Component( {
   selector: 'app-jobs',
   templateUrl: './jobs.page.html',
   styleUrls: ['./jobs.page.scss'],
 } )
 export class JobsPage implements OnInit {
+  jobsData: any;
+  userInfo: any;
 
-  constructor( private menuCtrl: MenuController ) { }
+  url: any='task.php';
+  // job_type: string;
 
-  ngOnInit() {
+  //localStorage.getItem( 'userInfo', user );
+  constructor(
+    private activatedRoute: ActivatedRoute,
+    private menuCtrl: MenuController,
+    private api: ApiService,
+    private network: NetworkService,
+    private loadingCtrl: LoadingController,
+    private router: Router
+  ) { }
+
+  async ngOnInit() {
+    await this.load();
+  }
+
+  async load() {
+    // this.job_type=this.activatedRoute.snapshot.paramMap.get( 'job_type' );
+
     /***:- Menu activator -:***/
     var auth=localStorage.getItem( "authMenu" );
+
+
+    this.userInfo=JSON.parse( localStorage.getItem( "userInfo" ) );
+
     if ( auth=='authenticated' ) {
       this.menuCtrl.enable( true, 'authenticated' );
     } else {
       this.menuCtrl.enable( true, 'unauthenticated' );
     }
+
+    /***:- Load Jobs Data -:***/
+    await this.listData();
   }
 
-  ionViewWillEnter() {
-    // this.menuCtrl.enable( false, 'authenticated' );
+  async getJobsList() {
+    await this.api.getApiData( `${this.url}?mobile=${this.userInfo.mobile}`, true ).then( async ( res: any ) => {
+      console.log( 'resres', res );
+
+      this.jobsData=await res.detail;
+    },
+      err => alert( 'ngOnInit:=>'+JSON.stringify( err ) ) );
+  }
+
+  async listData() {
+    if ( this.network.getCurrentNetworkStatus()!=ConnectionStatus.Offline ) {
+      await this.getJobsList();
+    } else {
+      alert( 'You are offline.' );
+    }
+
+  }
+
+  async rootRedirection( url ) {
+    // if ( this.network.getCurrentNetworkStatus()==ConnectionStatus.Offline ) {
+    const loading=await this.loadingCtrl.create();
+    await loading.present();
+
+
+    if ( this.router.navigate( ['/task-list/'+url] ) ) {
+      await loading.dismiss();
+    }
+    /*} else {
+      alert( 'You are offline' );
+      return false;
+    }*/
   }
 
 }

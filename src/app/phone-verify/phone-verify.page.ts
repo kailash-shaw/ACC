@@ -86,7 +86,7 @@ export class PhoneVerifyPage implements OnInit {
       )
     } );
 
-    console.log( 'phone_number', this.userData[0].mobile );
+
 
     if ( !this.userData[0].mobile ) {
       this.router.navigate( ['/login'] );
@@ -115,8 +115,9 @@ export class PhoneVerifyPage implements OnInit {
       async ( res: any ) => {
         if ( res.status ) {
           const user=await res.detail[0];
+
           localStorage.setItem( 'authMenu', 'authenticated' );
-          localStorage.setItem( 'userInfo', user );
+          localStorage.setItem( 'userInfo', JSON.stringify( user ) );
           localStorage.setItem( 'user_id', user.user_id );
           this.router.navigate( ['/jobs'] );
         } else {

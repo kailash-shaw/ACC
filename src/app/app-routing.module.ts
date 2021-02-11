@@ -27,7 +27,7 @@ const routes: Routes=[
   },
 
   {
-    path: 'task-list/:id',
+    path: 'task-list/:job_type',
     canActivate: [CheckLoginService],
     loadChildren: () => import( './task-list/task-list.module' ).then( m => m.TaskListPageModule )
   },
@@ -42,12 +42,13 @@ const routes: Routes=[
   },
 
   {
+    path: 'file-upload',
+    loadChildren: () => import( './file-upload/file-upload.module' ).then( m => m.FileUploadPageModule )
+  },
+
+  {
     path: 'folder/:id',
     loadChildren: () => import( './folder/folder.module' ).then( m => m.FolderPageModule )
-  },
-  {
-    path: 'file-upload',
-    loadChildren: () => import('./file-upload/file-upload.module').then( m => m.FileUploadPageModule)
   }
 ];
 
