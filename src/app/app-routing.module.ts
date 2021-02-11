@@ -44,6 +44,10 @@ const routes: Routes=[
   {
     path: 'folder/:id',
     loadChildren: () => import( './folder/folder.module' ).then( m => m.FolderPageModule )
+  },
+  {
+    path: 'file-upload',
+    loadChildren: () => import('./file-upload/file-upload.module').then( m => m.FileUploadPageModule)
   }
 ];
 
