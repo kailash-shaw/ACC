@@ -14,6 +14,14 @@ import { HttpClientModule } from '@angular/common/http';
 import { Network } from '@ionic-native/network/ngx';
 
 
+import { Camera, CameraOptions } from '@ionic-native/camera/ngx';
+import { File } from '@ionic-native/file/ngx';
+import { WebView } from '@ionic-native/ionic-webview/ngx';
+import { FilePath } from '@ionic-native/file-path/ngx';
+
+import { IonicStorageModule } from '@ionic/storage';
+
+
 @NgModule( {
   declarations: [AppComponent],
   entryComponents: [],
@@ -22,11 +30,17 @@ import { Network } from '@ionic-native/network/ngx';
     IonicModule.forRoot(),
     AppRoutingModule,
     HttpClientModule,
+    IonicStorageModule.forRoot(),
     BrowserAnimationsModule
   ],
   providers: [
     StatusBar,
     SplashScreen,
+
+    Camera,
+    File,
+    WebView,
+    FilePath,
     Network,
     { provide: RouteReuseStrategy, useClass: IonicRouteStrategy }
   ],

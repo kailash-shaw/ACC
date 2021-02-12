@@ -41,7 +41,7 @@
 
 
 
-      <div class="searchbox" (click)="addPhotoClick()">
+      <div class="searchbox" (click)="selectImage()">
         <ion-row>
           <ion-col size="12">
             <ion-label>Add Photo</ion-label>
@@ -54,228 +54,240 @@
 
 
 
-    <ion-slides [options]="slideOpts">
-      <ion-slide>
-        <div class="imgbox">
-          <div class="imgtop">
-            <div class="imgback"><img src="../../assets/cross.svg" alt="" /></div>
+    <div *ngIf="fullData">
 
-            <div class="imgdelete">
-              <img src="../../assets/img1.png" alt="" />
-              <div class="imgaddr">file name.png</div>
+
+      <ion-slides [options]="slideOpts">
+        <ion-slide *ngFor="let p of fullData; let i = index">
+          <div class="imgbox">
+            <div class="imgtop">
+              <div class="imgback"><img src="../../assets/cross.svg" alt="" (click)="deleteImage(i,p)" /></div>
+
+              <div class="imgdelete">
+                <!-- <img src="../../assets/img1.png" alt="" /> -->
+                <img src="{{ p.image_path }}" alt="" />
+                <div class="imgaddr">{{ p.name }}</div>
+              </div>
+
             </div>
 
+
+            <div class="clear"></div>
+
+
+            <ion-grid class="imgfrm">
+              <ion-row>
+                <ion-col size="4">
+                  <div>
+                    <ion-label>Width</ion-label>
+                  </div>
+                </ion-col>
+                <ion-col>
+                  <div>
+                    <ion-label>Height</ion-label>
+                  </div>
+                </ion-col>
+                <ion-col>
+                  <div>
+                    <ion-label>Length</ion-label>
+                  </div>
+                </ion-col>
+              </ion-row>
+
+              <ion-row>
+                <ion-col size="3">
+                  <div>
+                    <ion-input type="number" placeholder="Width"></ion-input>
+                  </div>
+                </ion-col>
+                <ion-col size="1">
+                  <div class="input-cross">
+                    <ion-label>x</ion-label>
+                  </div>
+                </ion-col>
+                <ion-col size="3">
+                  <div>
+                    <ion-input type="number" placeholder="Height"></ion-input>
+                  </div>
+                </ion-col>
+                <ion-col size="3" offset="1">
+                  <div>
+                    <ion-select value="ft" okText="Okay" cancelText="Dismiss">
+                      <ion-select-option value="ft">Ft</ion-select-option>
+                      <ion-select-option value="in">In</ion-select-option>
+                      <ion-select-option value="cm">Cm</ion-select-option>
+                      <ion-select-option value="mm">Mm</ion-select-option>
+                    </ion-select>
+                  </div>
+                </ion-col>
+              </ion-row>
+            </ion-grid>
           </div>
 
+        </ion-slide>
 
-          <div class="clear"></div>
 
 
-          <ion-grid class="imgfrm">
-            <ion-row>
-              <ion-col size="4">
-                <div>
-                  <ion-label>Width</ion-label>
-                </div>
-              </ion-col>
-              <ion-col>
-                <div>
-                  <ion-label>Height</ion-label>
-                </div>
-              </ion-col>
-              <ion-col>
-                <div>
-                  <ion-label>Length</ion-label>
-                </div>
-              </ion-col>
-            </ion-row>
 
-            <ion-row>
-              <ion-col size="3">
-                <div>
-                  <ion-input type="number" placeholder="Width"></ion-input>
-                </div>
-              </ion-col>
-              <ion-col size="1">
-                <div class="input-cross">
-                  <ion-label>x</ion-label>
-                </div>
-              </ion-col>
-              <ion-col size="3">
-                <div>
-                  <ion-input type="number" placeholder="Height"></ion-input>
-                </div>
-              </ion-col>
-              <ion-col size="3" offset="1">
-                <div>
-                  <ion-select value="ft" okText="Okay" cancelText="Dismiss">
-                    <ion-select-option value="ft">Ft</ion-select-option>
-                    <ion-select-option value="in">In</ion-select-option>
-                    <ion-select-option value="cm">Cm</ion-select-option>
-                    <ion-select-option value="mm">Mm</ion-select-option>
-                  </ion-select>
-                </div>
-              </ion-col>
-            </ion-row>
-          </ion-grid>
-        </div>
 
-      </ion-slide>
-      <ion-slide>
-        <div class="imgbox">
-          <div class="imgtop">
-            <div class="imgback"><img src="../../assets/cross.svg" alt="" /></div>
+        <!-- <ion-slide>
+          <div class="imgbox">
+            <div class="imgtop">
+              <div class="imgback"><img src="../../assets/cross.svg" alt="" /></div>
 
-            <div class="imgdelete">
-              <img src="../../assets/img1.png" alt="" />
-              <div class="imgaddr">file name.png</div>
+              <div class="imgdelete">
+                <img src="../../assets/img1.png" alt="" />
+                <div class="imgaddr">file name.png</div>
+              </div>
+
             </div>
 
+
+            <div class="clear"></div>
+
+
+            <ion-grid class="imgfrm">
+              <ion-row>
+                <ion-col size="4">
+                  <div>
+                    <ion-label>Width</ion-label>
+                  </div>
+                </ion-col>
+                <ion-col>
+                  <div>
+                    <ion-label>Height</ion-label>
+                  </div>
+                </ion-col>
+                <ion-col>
+                  <div>
+                    <ion-label>Length</ion-label>
+                  </div>
+                </ion-col>
+              </ion-row>
+
+              <ion-row>
+                <ion-col size="3">
+                  <div>
+                    <ion-input type="number" placeholder="Width"></ion-input>
+                  </div>
+                </ion-col>
+                <ion-col size="1">
+                  <div class="input-cross">
+                    <ion-label>x</ion-label>
+                  </div>
+                </ion-col>
+                <ion-col size="3">
+                  <div>
+                    <ion-input type="number" placeholder="Height"></ion-input>
+                  </div>
+                </ion-col>
+                <ion-col size="3" offset="1">
+                  <div>
+                    <ion-select value="ft" okText="Okay" cancelText="Dismiss">
+                      <ion-select-option value="ft">Ft</ion-select-option>
+                      <ion-select-option value="in">In</ion-select-option>
+                      <ion-select-option value="cm">Cm</ion-select-option>
+                      <ion-select-option value="mm">Mm</ion-select-option>
+                    </ion-select>
+                  </div>
+                </ion-col>
+              </ion-row>
+            </ion-grid>
           </div>
 
+        </ion-slide>
+        <ion-slide>
+          <div class="imgbox">
+            <div class="imgtop">
+              <div class="imgback"><img src="../../assets/cross.svg" alt="" /></div>
 
-          <div class="clear"></div>
+              <div class="imgdelete">
+                <img src="../../assets/img1.png" alt="" />
+                <div class="imgaddr">file name.png</div>
+              </div>
 
-
-          <ion-grid class="imgfrm">
-            <ion-row>
-              <ion-col size="4">
-                <div>
-                  <ion-label>Width</ion-label>
-                </div>
-              </ion-col>
-              <ion-col>
-                <div>
-                  <ion-label>Height</ion-label>
-                </div>
-              </ion-col>
-              <ion-col>
-                <div>
-                  <ion-label>Length</ion-label>
-                </div>
-              </ion-col>
-            </ion-row>
-
-            <ion-row>
-              <ion-col size="3">
-                <div>
-                  <ion-input type="number" placeholder="Width"></ion-input>
-                </div>
-              </ion-col>
-              <ion-col size="1">
-                <div class="input-cross">
-                  <ion-label>x</ion-label>
-                </div>
-              </ion-col>
-              <ion-col size="3">
-                <div>
-                  <ion-input type="number" placeholder="Height"></ion-input>
-                </div>
-              </ion-col>
-              <ion-col size="3" offset="1">
-                <div>
-                  <ion-select value="ft" okText="Okay" cancelText="Dismiss">
-                    <ion-select-option value="ft">Ft</ion-select-option>
-                    <ion-select-option value="in">In</ion-select-option>
-                    <ion-select-option value="cm">Cm</ion-select-option>
-                    <ion-select-option value="mm">Mm</ion-select-option>
-                  </ion-select>
-                </div>
-              </ion-col>
-            </ion-row>
-          </ion-grid>
-        </div>
-
-      </ion-slide>
-      <ion-slide>
-        <div class="imgbox">
-          <div class="imgtop">
-            <div class="imgback"><img src="../../assets/cross.svg" alt="" /></div>
-
-            <div class="imgdelete">
-              <img src="../../assets/img1.png" alt="" />
-              <div class="imgaddr">file name.png</div>
             </div>
 
+
+            <div class="clear"></div>
+
+
+            <ion-grid class="imgfrm">
+              <ion-row>
+                <ion-col size="4">
+                  <div>
+                    <ion-label>Width</ion-label>
+                  </div>
+                </ion-col>
+                <ion-col>
+                  <div>
+                    <ion-label>Height</ion-label>
+                  </div>
+                </ion-col>
+                <ion-col>
+                  <div>
+                    <ion-label>Length</ion-label>
+                  </div>
+                </ion-col>
+              </ion-row>
+
+              <ion-row>
+                <ion-col size="3">
+                  <div>
+                    <ion-input type="number" placeholder="Width"></ion-input>
+                  </div>
+                </ion-col>
+                <ion-col size="1">
+                  <div class="input-cross">
+                    <ion-label>x</ion-label>
+                  </div>
+                </ion-col>
+                <ion-col size="3">
+                  <div>
+                    <ion-input type="number" placeholder="Height"></ion-input>
+                  </div>
+                </ion-col>
+                <ion-col size="3" offset="1">
+                  <div>
+                    <ion-select value="ft" okText="Okay" cancelText="Dismiss">
+                      <ion-select-option value="ft">Ft</ion-select-option>
+                      <ion-select-option value="in">In</ion-select-option>
+                      <ion-select-option value="cm">Cm</ion-select-option>
+                      <ion-select-option value="mm">Mm</ion-select-option>
+                    </ion-select>
+                  </div>
+                </ion-col>
+              </ion-row>
+            </ion-grid>
           </div>
 
+        </ion-slide> -->
 
-          <div class="clear"></div>
 
-
-          <ion-grid class="imgfrm">
-            <ion-row>
-              <ion-col size="4">
-                <div>
-                  <ion-label>Width</ion-label>
-                </div>
-              </ion-col>
-              <ion-col>
-                <div>
-                  <ion-label>Height</ion-label>
-                </div>
-              </ion-col>
-              <ion-col>
-                <div>
-                  <ion-label>Length</ion-label>
-                </div>
-              </ion-col>
-            </ion-row>
-
-            <ion-row>
-              <ion-col size="3">
-                <div>
-                  <ion-input type="number" placeholder="Width"></ion-input>
-                </div>
-              </ion-col>
-              <ion-col size="1">
-                <div class="input-cross">
-                  <ion-label>x</ion-label>
-                </div>
-              </ion-col>
-              <ion-col size="3">
-                <div>
-                  <ion-input type="number" placeholder="Height"></ion-input>
-                </div>
-              </ion-col>
-              <ion-col size="3" offset="1">
-                <div>
-                  <ion-select value="ft" okText="Okay" cancelText="Dismiss">
-                    <ion-select-option value="ft">Ft</ion-select-option>
-                    <ion-select-option value="in">In</ion-select-option>
-                    <ion-select-option value="cm">Cm</ion-select-option>
-                    <ion-select-option value="mm">Mm</ion-select-option>
-                  </ion-select>
-                </div>
-              </ion-col>
-            </ion-row>
-          </ion-grid>
-        </div>
-
-      </ion-slide>
-    </ion-slides>
+      </ion-slides>
 
 
 
 
 
 
-    <ion-row>
-      <ion-col size="4" offset="1">
-        <div class="cancelButtonwrap">
-          <ion-button type="submit">Cancel</ion-button>
-        </div>
+      <ion-row>
+        <ion-col size="4" offset="1">
+          <div class="cancelButtonwrap">
+            <ion-button type="submit">Cancel</ion-button>
+          </div>
 
-        <!-- <ion-button shape="round" color="medium" class="cancelbtn">Cancel</ion-button> -->
-      </ion-col>
-      <ion-col size="4" offset="2">
+          <!-- <ion-button shape="round" color="medium" class="cancelbtn">Cancel</ion-button> -->
+        </ion-col>
+        <ion-col size="4" offset="2">
 
-        <div class="buttonwrap">
-          <ion-button type="submit">Submit</ion-button>
-        </div>
-      </ion-col>
-    </ion-row>
+          <div class="buttonwrap">
+            <ion-button type="submit">Submit</ion-button>
+          </div>
+        </ion-col>
+      </ion-row>
 
+    </div>
 
   </div>
 
