@@ -51,7 +51,6 @@ export class TaskListPage implements OnInit {
     /***:- Menu activator -:***/
     var auth=localStorage.getItem( "authMenu" );
 
-
     this.userInfo=JSON.parse( localStorage.getItem( "userInfo" ) );
 
     if ( auth=='authenticated' ) {
@@ -86,7 +85,7 @@ export class TaskListPage implements OnInit {
   }
 
   async rootRedirection( url ) {
-    if ( this.network.getCurrentNetworkStatus()==ConnectionStatus.Offline ) {
+    if ( this.network.getCurrentNetworkStatus()!=ConnectionStatus.Offline ) {
       const loading=await this.loadingCtrl.create();
       await loading.present();
       if ( this.router.navigate( ['/file-upload/'+url] ) ) {

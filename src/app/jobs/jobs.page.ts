@@ -36,11 +36,9 @@ export class JobsPage implements OnInit {
   }
 
   async load() {
-    // this.job_type=this.activatedRoute.snapshot.paramMap.get( 'job_type' );
 
     /***:- Menu activator -:***/
     var auth=localStorage.getItem( "authMenu" );
-
 
     this.userInfo=JSON.parse( localStorage.getItem( "userInfo" ) );
 
@@ -56,8 +54,6 @@ export class JobsPage implements OnInit {
 
   async getJobsList() {
     await this.api.getApiData( `${this.url}?mobile=${this.userInfo.mobile}`, true ).then( async ( res: any ) => {
-      console.log( 'resres', res );
-
       this.jobsData=await res.detail;
     },
       err => alert( 'ngOnInit:=>'+JSON.stringify( err ) ) );
@@ -73,18 +69,17 @@ export class JobsPage implements OnInit {
   }
 
   async rootRedirection( url ) {
-    // if ( this.network.getCurrentNetworkStatus()==ConnectionStatus.Offline ) {
-    const loading=await this.loadingCtrl.create();
-    await loading.present();
+    if ( this.network.getCurrentNetworkStatus()!=ConnectionStatus.Offline ) {
+      const loading=await this.loadingCtrl.create();
+      await loading.present();
 
-
-    if ( this.router.navigate( ['/task-list/'+url] ) ) {
-      await loading.dismiss();
-    }
-    /*} else {
+      if ( this.router.navigate( ['/task-list/'+url] ) ) {
+        await loading.dismiss();
+      }
+    } else {
       alert( 'You are offline' );
       return false;
-    }*/
+    }
   }
 
 }

@@ -1,6 +1,6 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
-import { ActivatedRoute, Router, NavigationExtras } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { MenuController } from '@ionic/angular';
 
 import { ApiService } from '../services/api.service';
@@ -50,33 +50,11 @@ export class LoginPage implements OnInit {
   }
   async onSubmit( values ) {
 
-    /*console.log( values )
-     if ( values ) {
- 
-       let data=[
-         {
-           "mobile": "9830171657"
-         }
-       ];
-       let navigationExtras: NavigationExtras={ state: data };
-       this.router.navigate( ['/phone-verify'], navigationExtras );
-       return 0;
-     }*/
-
-
     await this.api.postApiData( this.apiUrl, values, true ).then(
       async ( res: any ) => {
         if ( res.status ) {
-          const user=await res.detail;
-
-          let navigationExtras: NavigationExtras={ state: user };
-          this.router.navigate( ['/phone-verify'], navigationExtras );
-
-          /* localStorage.setItem( 'authMenu', 'authenticated' );
-           localStorage.setItem( 'insp_id', user[0].insp_id );
-           localStorage.setItem( 'admin_id', user[0].admin_id );
-           localStorage.setItem( 'keepLogin', values.keepLogin );
-           this.router.navigate( ['/dashboard'] );*/
+          const user=await res.detail[0];
+          this.router.navigate( [`/phone-verify/${user.mobile}`] );
         } else {
           alert( res.message );
           this.loginErr.errStatus=true;

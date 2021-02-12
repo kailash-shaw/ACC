@@ -22,7 +22,7 @@ export class PhoneVerifyPage implements OnInit {
     errStatus: false,
     msg: ''
   };
-  userData: any;
+  mobile: any;
 
   constructor(
     private menuCtrl: MenuController,
@@ -32,11 +32,11 @@ export class PhoneVerifyPage implements OnInit {
     private router: Router,
     public route: ActivatedRoute
   ) {
-    this.route.queryParams.subscribe( params => {
+    /*this.route.queryParams.subscribe( params => {
       if ( this.router.getCurrentNavigation().extras.state ) {
         this.userData=this.router.getCurrentNavigation().extras.state;
       }
-    } );
+    } );*/
   }
 
   apiUrl='login.php';
@@ -46,7 +46,15 @@ export class PhoneVerifyPage implements OnInit {
 
 
 
-  ngOnInit() {
+  async ngOnInit() {
+    await this.load();
+  }
+
+
+  async load() {
+
+
+    this.mobile=this.route.snapshot.paramMap.get( 'mobile' );
     this.validationsForm=this.formBuilder.group( {
       otp1: new FormControl(
         '',
@@ -88,7 +96,7 @@ export class PhoneVerifyPage implements OnInit {
 
 
 
-    if ( !this.userData[0].mobile ) {
+    if ( !this.mobile ) {
       this.router.navigate( ['/login'] );
     }
   }
@@ -99,8 +107,8 @@ export class PhoneVerifyPage implements OnInit {
     let postData: any={
 
     }
-    if ( this.userData ) {
-      postData.mobile=this.userData[0].mobile;
+    if ( this.mobile ) {
+      postData.mobile=this.mobile;
     } else {
       this.router.navigate( ['/login'] )
     }

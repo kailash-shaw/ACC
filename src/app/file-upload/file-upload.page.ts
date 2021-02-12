@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Router, ActivatedRoute } from '@angular/router';
 
 @Component( {
   selector: 'app-file-upload',
@@ -18,10 +19,23 @@ export class FileUploadPage implements OnInit {
     speed: 400
   };
 
+  url: any='task_list.php';
 
-  constructor() { }
+  job_type: any;
 
-  ngOnInit() {
+
+
+  constructor(
+
+    private activatedRoute: ActivatedRoute
+  ) { }
+
+  async ngOnInit() {
+    await this.load();
+  }
+
+  async load() {
+    this.job_type=this.activatedRoute.snapshot.paramMap.get( 'job_type' );
   }
   addPhotoClick() {
     //

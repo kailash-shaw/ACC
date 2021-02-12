@@ -16,7 +16,7 @@ const routes: Routes=[
     loadChildren: () => import( './login/login.module' ).then( m => m.LoginPageModule )
   },
   {
-    path: 'phone-verify',
+    path: 'phone-verify/:mobile',
     canActivate: [LoginCheckService],
     loadChildren: () => import( './phone-verify/phone-verify.module' ).then( m => m.PhoneVerifyPageModule )
   },
@@ -42,7 +42,7 @@ const routes: Routes=[
   },
 
   {
-    path: 'file-upload',
+    path: 'file-upload/:job_type',
     loadChildren: () => import( './file-upload/file-upload.module' ).then( m => m.FileUploadPageModule )
   },
 
