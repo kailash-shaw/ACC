@@ -127,6 +127,19 @@ html {
     --border-radius: 4px;
 }
 
+.topheading {
+    text-align: center;
+    font-family: "Poppins", sans-serif;
+    padding: 0px;
+    color: #6d6e71;
+    width: 168px;
+    font-size: 20px;
+    margin-top: 0px;
+    position: absolute;
+    top: 17px;
+    left: 29%;
+}
+
 .passwordform {
     width: 100%;
     margin: 25px auto 0px auto;

@@ -8,6 +8,7 @@
     <div class="tophold">
       <div class="acc"> <img src="../../assets/login/logo.svg" alt=""></div>
     </div>
+    <ion-title size="large" class='text-center toolbar-text topheading'>Tasks</ion-title>
   </ion-toolbar>
 </ion-header>
 
@@ -23,7 +24,7 @@
               {{ p.job_type }}</ion-button>
           </ion-item>
 
-          <ion-button type="submit" *ngIf="!jobsData">Loading data</ion-button>
+          <ion-button type="submit" *ngIf="!jobsData">No Task Found</ion-button>
         </div>
         <div class="apphold"><img src="../../assets/login/applogo.svg" alt="" /></div>
       </div>

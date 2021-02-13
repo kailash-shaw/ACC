@@ -28,6 +28,7 @@ export class TaskListPage implements OnInit {
 
   job_type: any;
   user_id: any;
+  task_heading: any;
 
   constructor(
     private activatedRoute: ActivatedRoute,
@@ -47,6 +48,8 @@ export class TaskListPage implements OnInit {
 
     this.job_type=this.activatedRoute.snapshot.paramMap.get( 'job_type' );
     this.user_id=localStorage.getItem( "user_id" );
+
+    this.task_heading=this.job_type;
 
     /***:- Menu activator -:***/
     var auth=localStorage.getItem( "authMenu" );

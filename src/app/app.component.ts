@@ -54,6 +54,7 @@ export class AppComponent implements OnInit {
     }
   ];
 
+  userInfo: any;
   // public labels=['Help', 'About ACC'];
   @ViewChild( IonRouterOutlet ) routerOutlet: IonRouterOutlet;
 
@@ -120,6 +121,12 @@ export class AppComponent implements OnInit {
   }
 
   ngOnInit() {
+
+    let userData=localStorage.getItem( "userInfo" );
+    if ( userData ) {
+
+      this.userInfo=JSON.parse( userData );
+    }
     /*const path=window.location.pathname.split( 'folder/' )[1];
     if ( path!==undefined ) {
       this.selectedIndex=this.appPages.findIndex( page => page.title.toLowerCase()===path.toLowerCase() );

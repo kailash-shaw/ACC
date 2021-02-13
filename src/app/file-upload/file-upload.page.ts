@@ -71,6 +71,8 @@ export class FileUploadPage implements OnInit {
     speed: 400
   };
 
+  validateSubmitBtn=true;
+
   url: any='task_list.php';
 
   job_type: any;
@@ -79,6 +81,8 @@ export class FileUploadPage implements OnInit {
   /***:- file upload var  -:***/
   @ViewChild( 'myModal', { read: ElementRef } ) modalBox: ElementRef;
   @ViewChild( 'picNotes', { read: ElementRef } ) picNotes: ElementRef;
+
+
 
   images=[];
   public items: any=[];
@@ -153,6 +157,28 @@ export class FileUploadPage implements OnInit {
     this.job_type=this.activatedRoute.snapshot.paramMap.get( 'job_type' );
 
     this.images=[];
+    /*this.fullData=[{
+      image_path: "../../assets/img1.png",
+      name: "file1",
+      width: "",
+      height: "",
+      length: "ft"
+    },
+    {
+      image_path: "../../assets/img1.png",
+      name: "file2",
+      width: "",
+      height: "",
+      length: "ft"
+    },
+    {
+      image_path: "../../assets/img1.png",
+      name: "file3",
+      width: "",
+      height: "",
+      length: "ft"
+    }];*/
+
     this.fullData=[];
 
     this.items=[{ expanded: false }];
@@ -279,44 +305,21 @@ export class FileUploadPage implements OnInit {
 
       const filePath=this.file.dataDirectory+name;
       const resPath=this.pathForImage( filePath );
-      const timestmp=+new Date();
+
       const newEntry={
         name,
         image_path: resPath,
         width: '',
         height: '',
-        length: '',
+        length: 'ft',
         filePath
       };
 
-      // this.images = [newEntry, ...this.images];
 
       // this.fullData=[newEntry, ...this.fullData];
 
       this.fullData.push( newEntry );
-      this.slideOpts.initialSlide=this.fullData.length;
-
-      // alert( JSON.stringify( this.fullData ) );
-
-      /*this.fullData=await this.fullData.map( insCat => {
-        if ( insCat.category===this.accordianCategoryTab ) {
-          insCat.sub_cat.map( ( subCat, catIndx ) => {
-            if ( this.catIndex===catIndx ) {
-              subCat.btn=false;
-            } else {
-              subCat.btn=true;
-            }
-            subCat.question.map( async quest => {
-              if ( quest.questions_id===this.quest.questions_id ) {
-                quest.img=await [newEntry, ...quest.img];
-              }
-              return quest;
-            } );
-            return subCat;
-          } );
-        }
-        return insCat;
-      } );*/
+      this.checkEmptyValue();
       this.ref.detectChanges(); // trigger change detection cycle
     } );
   }
@@ -331,18 +334,15 @@ export class FileUploadPage implements OnInit {
   async startUpload() {
 
     this.incrLen=0;
-    this.arrLen=this.postImage.length;
+    this.arrLen=this.fullData.length;
     // await this.uploadImageData();
     const loading=await this.loadingCtrl.create();
     await loading.present();
     return new Promise( async ( resolve, reject ) => {
 
       await this.uploadImageData();
-
       await loading.dismiss();
       return resolve( true );
-
-
 
     } );
   }
@@ -351,85 +351,63 @@ export class FileUploadPage implements OnInit {
 
   async uploadImageData() {
     if ( this.incrLen<this.arrLen ) {
-      const quest=this.postImage[this.incrLen];
-      this.arrImg=quest.images.length;
-      if ( this.incrImg<this.arrImg ) {
-        const imgEntry=quest.images[this.incrImg];
-        if ( imgEntry.need_upload===true ) {
-          await this.file
-            .resolveLocalFilesystemUrl( imgEntry.filePath )
-            .then( async entry => {
-              await ( entry as FileEntry ).file( async file => {
-                const reader=new FileReader();
-                const imgData=new FormData();
-                reader.onloadend=async () => {
-                  const imgBlob=new Blob( [reader.result], {
-                    type: file.type
-                  } );
-                  imgData.append( 'img', imgBlob, file.name );
-                  imgData.append( 'caseid', this.caseId );
-                  imgData.append( 'inspecid', this.inspId );
-                  imgData.append( 'question_id', quest.questions_id );
-                  imgData.append( 'timestmp', imgEntry.timestamp );
-                  imgData.append( 'comments', imgEntry.comments );
-                };
-                reader.readAsArrayBuffer( file );
-                const loading=await this.loadingController.create();
-                await loading.present();
-                await this.http
-                  .post(
-                    'http://ez-inspect.com/api/uploadimg',
-                    imgData,
-                    httpOptions
-                  )
-                  .pipe(
-                    finalize( () => {
-                      loading.dismiss();
-                    } )
-                  )
-                  .subscribe( async ( res: any ) => {
-                    if ( res ) {
-                      this.incrImg++;
-                      this.incrLen=this.incrLen;
-                      await this.deleteFileFromLocalStorage( imgEntry );
-                      await this.uploadImageData();
-                    } else {
-                      this.presentToast( 'File upload failed.' );
-                    }
-                  } );
+      // const quest=this.postImage[this.incrLen];
+      // this.arrImg=this.fullData.length;
+
+      const imgEntry=this.fullData[this.incrImg];
+
+      await this.file
+        .resolveLocalFilesystemUrl( imgEntry.filePath )
+        .then( async entry => {
+          await ( entry as FileEntry ).file( async file => {
+            const reader=new FileReader();
+            const imgData=new FormData();
+            reader.onloadend=async () => {
+              const imgBlob=new Blob( [reader.result], {
+                type: file.type
               } );
-            } )
-            .catch( err => {
-              this.presentToast( 'Error while reading file.' );
-            } );
-        } else {
-          this.incrImg++;
-          this.incrLen=this.incrLen;
-          await this.uploadImageData();
-        }
-      } else {
-        this.incrImg=0;
-        this.incrLen++;
-        await this.uploadImageData();
-      }
+              imgData.append( 'file', imgBlob, file.name );
+              imgData.append( 'width', imgEntry.width );
+              imgData.append( 'height', imgEntry.height );
+              imgData.append( 'length', imgEntry.length );
+            };
+            reader.readAsArrayBuffer( file );
+            const loading=await this.loadingController.create();
+            await loading.present();
+            await this.http
+              .post(
+                'http://ez-inspect.com/api/uploadimg',
+                imgData,
+                httpOptions
+              )
+              .pipe(
+                finalize( () => {
+                  loading.dismiss();
+                } )
+              )
+              .subscribe( async ( res: any ) => {
+                if ( res ) {
+                  this.incrImg++;
+                  this.incrLen=this.incrLen;
+                  await this.deleteFileFromLocalStorage( imgEntry );
+                  await this.uploadImageData();
+                } else {
+                  this.presentToast( 'File upload failed.' );
+                }
+              } );
+          } );
+        } )
+        .catch( err => {
+          this.presentToast( 'Error while reading file.' );
+        } );
+
+
     } else {
       if ( this.incrLen===this.arrLen ) {
         // await this.getquestion();
       }
     }
   }
-
-  /*
-    del( index, imgEntry ) {
-  
-      console.log( index, ' this.fullData ', this.fullData );
-  
-  
-      this.fullData.splice( index, 1 )
-  
-  
-      console.log( 'after', this.fullData );
-    }*/
 
   /****:- delete uploaded image -:****/
   async deleteImage( index, imgEntry ) {
@@ -449,7 +427,7 @@ export class FileUploadPage implements OnInit {
           handler: async data => {
             await this.deleteFileFromLocalStorage( imgEntry );
             this.fullData.splice( index, 1 );
-
+            this.checkEmptyValue();
           }
         }
       ],
@@ -457,20 +435,7 @@ export class FileUploadPage implements OnInit {
     } );
     await prompt.present();
   }
-  /*async callDeleteImage() {
-    return new Promise( ( resolve, reject ) => {
-      this.data.loadAllDeleteImages( this.caseId, this.inspId ).then( async ( delImg: any ) => {
-        if ( delImg.length>0 ) {
-          for ( const img of delImg ) {
-            await this.api.postApiData( 'deleteimg', { question_id: img.questions_id, timestamp: img.timestamp }, true ).then( () => {
-              this.data.delImgs( { case_id: this.caseId, inspec_id: this.inspId, question_id: img.questions_id, timestamp: img.timestamp } );
-            } );
-          }
-        }
-        resolve( delImg );
-      }, err => alert( 'error in retive delete image' ) );
-    } );
-  }*/
+
 
   deleteFileFromLocalStorage( imgEntry: any ) {
     this.storage.get( STORAGE_KEY ).then( images => {
@@ -485,109 +450,6 @@ export class FileUploadPage implements OnInit {
         this.presentToast( 'File removed.' );
       }, err => alert( 'local file delete error :'+JSON.stringify( err ) ) );
     }, err => alert( 'storage file error: '+JSON.stringify( err ) ) );
-  }
-
-
-  async addComment( catIndex, quest ) {
-    this.catIndex=catIndex;
-    this.quest=quest;
-    this.comments=quest.global_ans;
-    this.renderer.setStyle( this.modalBox.nativeElement, 'display', 'block' );
-  }
-
-  /****:- comment added -:****/
-  async commentAdded( comment ) {
-    this.fullData=await this.fullData.map( insCat => {
-      if ( insCat.category===this.accordianCategoryTab ) {
-        insCat.sub_cat.map( ( subCat, catIndx ) => {
-          if ( this.catIndex===catIndx ) {
-            subCat.btn=false;
-          } else {
-            subCat.btn=true;
-          }
-          subCat.question.map( quest => {
-            if ( quest.questions_id===this.quest.questions_id ) {
-              quest.global_ans=comment;
-              if ( this.typeId==1||this.typeId==4 ) {
-                quest.ans='';
-              }
-            } else {
-              quest.global_ans=quest.global_ans;
-            }
-            return quest;
-          } );
-          return subCat;
-        } );
-      }
-      return insCat;
-    } );
-    // this.helperService.showErrorToast(comment, 'warning');
-    this.comments=comment;
-    this.renderer.setStyle( this.modalBox.nativeElement, 'display', 'none' );
-    // update complete inspections status
-    this.compltStatus='0';
-  }
-
-  /***:- add pic note -:***/
-  async addPicNote( catIndex, quest, img, index ) {
-    this.catIndex=catIndex;
-    this.quest=quest;
-    const loading=await this.loadingCtrl.create();
-    await loading.present();
-
-    this.picSrc=img.image_path;
-    this.picNote=img.comments;
-    this.currentIndex=index;
-    this.renderer.setStyle( this.picNotes.nativeElement, 'display', 'block' );
-    await loading.dismiss();
-  }
-
-  /***:- update pic note -:****/
-  updatePicNote( note, index ) {
-    this.fullData=this.fullData.map( insCat => {
-      if ( insCat.category===this.accordianCategoryTab ) {
-        insCat.sub_cat.map( ( subCat, catIndx ) => {
-          if ( this.catIndex===catIndx ) {
-            subCat.btn=false;
-          } else {
-            subCat.btn=true;
-          }
-          subCat.question.map( quest => {
-            if ( quest.questions_id===this.quest.questions_id ) {
-              quest.img.map( async ( listItem, i ) => {
-                if ( index===i ) {
-                  listItem.comments=note;
-                }
-                return listItem;
-              } );
-            }
-
-            return quest;
-          } );
-          return subCat;
-        } );
-      }
-      return insCat;
-    } );
-
-    /*this.images.map(async (listItem, i) => {
-      if (index === i) {
-        listItem.note = note;
-      }
-      return listItem;
-    });*/
-    this.renderer.setStyle( this.picNotes.nativeElement, 'display', 'none' );
-
-    // update complete inspections status
-    this.compltStatus='0';
-  }
-
-  closePicNote() {
-    this.renderer.setStyle( this.picNotes.nativeElement, 'display', 'none' );
-  }
-
-  closeModel() {
-    this.renderer.setStyle( this.modalBox.nativeElement, 'display', 'none' );
   }
 
   async picZoom( src: string, note: string ) {
@@ -607,223 +469,32 @@ export class FileUploadPage implements OnInit {
     return await modal.present();
   }
 
-  /***:- set-accordian-category-tab -:****/
-  setAccordianCategoryTab( catType ) {
-    this.accordianCategoryTab=catType;
-  }
-
   /***:- update array -:***/
-  async updateOpt( catIndex, inputType, quesId, e, optID='' ) {
-    if (
-      inputType==='select'||
-      inputType==='radio'||
-      inputType==='number'||
-      inputType==='checkbox'||
-      inputType==='text'
-    ) {
-      this.fullData=await this.fullData.map( insCat => {
-        if ( insCat.category===this.accordianCategoryTab ) {
-          insCat.sub_cat.map( ( subCat, catIndx ) => {
-            if ( catIndex===catIndx ) {
-              subCat.btn=false;
-            } else {
-              subCat.btn=true;
-            }
-            subCat.question.map( quest => {
-              if ( quest.questions_id===quesId ) {
-                if ( inputType==='text' ) {
-                  quest.ans=e.detail.value;
-                }
-                quest.options.map( opt => {
-                  if ( inputType==='checkbox'||inputType==='number' ) {
-                    if ( opt.options_id===optID ) {
-                      if ( inputType==='checkbox' ) {
-                        opt.ans=e.detail.checked===true? '1':'0';
-                      } else if ( inputType==='number' ) {
-                        opt.ans=e.detail.value;
-                      }
-                    } else {
-                      opt.ans=opt.ans;
-                    }
-                  } else if ( inputType==='select'||inputType==='radio' ) {
-                    if ( opt.options_id===e.detail.value ) {
-                      opt.ans=e.detail.value;
-                    } else {
-                      opt.ans='';
-                    }
-                  }
-                  return opt;
-                } );
-              }
-              return quest;
-            } );
-            return subCat;
-          } );
-        }
-        return insCat;
-      } );
-      this.compltStatus='0';
+  async updateOpt( e, index, type ) {
+
+    this.fullData=await this.fullData.map( ( val, i ) => {
+      if ( i==index ) {
+        val[type]=e.detail.value;
+      }
+      return val;
+    } );
+    this.checkEmptyValue();
+    console.log( this.fullData );
+  }
+
+
+  checkEmptyValue() {
+    let count=0;
+    this.fullData.map( ( e, i ) => {
+      if ( !e.width||!e.height||!e.length ) {
+        count++;
+      }
+    } );
+
+    if ( count>0 ) {
+      this.validateSubmitBtn=true;
+    } else {
+      this.validateSubmitBtn=false;
     }
-  }
-  /****:- number fild up/down -:****/
-  async incNum( quesId, optID, inputType ) {
-    this.fullData=await this.fullData.map( insCat => {
-      if ( insCat.category===this.accordianCategoryTab ) {
-        insCat.sub_cat.map( subCat => {
-          subCat.question.map( quest => {
-            if ( quest.questions_id===quesId ) {
-              quest.options.map( opt => {
-                if ( opt.options_id===optID ) {
-                  if ( inputType ) {
-                    opt.ans=( Number( opt.ans )+1 ).toString();
-                  } else {
-                    if ( opt.ans>0 ) {
-                      opt.ans=( Number( opt.ans )-1 ).toString();
-                    }
-                  }
-                } else {
-                  opt.ans=opt.ans;
-                }
-
-                return opt;
-              } );
-            }
-            return quest;
-          } );
-          return subCat;
-        } );
-      }
-      return insCat;
-    } );
-  }
-  async proceedNext( index, item ) {
-    this.postData=[];
-    this.postImage=[];
-    const data: any={};
-    await this.fullData.map( insCat => {
-      if ( insCat.category===this.accordianCategoryTab ) {
-        insCat.sub_cat.map( ( subCat, indx ) => {
-          if ( indx===index ) {
-            subCat.question.map( async quest => {
-              let data1: any;
-              const data2=[];
-              let img1: any;
-              const img2=[];
-
-              data1={
-                questions_id: quest.questions_id,
-                genrans: quest.global_ans,
-                val: quest.ans
-              };
-              img1={
-                questions_id: quest.questions_id,
-                images: quest.img
-              };
-              quest.img.map( imgStatus => {
-                // if (imgStatus.need_upload === true) {
-                img2.push( imgStatus );
-                // }
-                img1.images=img2;
-                return imgStatus;
-              } );
-
-              await quest.options.map( async ( opt, i ) => {
-                // let data3: any;
-
-                switch ( quest.type ) {
-                  case 'select':
-                  case 'radio':
-                    if ( opt.options_id===opt.ans ) {
-                      data1.val=opt.ans;
-                    }
-                    break;
-                  case 'checkbox':
-                    data2.push( {
-                      val: opt.ans==='1'? true:false,
-                      options_id: opt.options_id
-                    } );
-                    data1.val=data2;
-                    break;
-                  case 'number':
-                    data2.push( {
-                      val: opt.ans,
-                      options_id: opt.options_id
-                    } );
-                    data1.val=data2;
-                    break;
-                  default:
-                  // code block
-                }
-
-                return opt;
-              } );
-
-              this.postData.push( data1 );
-              this.postImage.push( img1 );
-              return quest;
-            } );
-
-            return false;
-          }
-          return subCat;
-        } );
-      }
-      return insCat;
-    } );
-    // this.uploadOnlineData( index, item );
-  }
-
-  async getCaseTypeStatus() {
-    // let compltStatus = false;
-    await this.api.getApiData( 'getstat?insp_id='+this.caseId, true ).then( ( data: any ) => {
-
-      if ( data.success==true ) {
-        const typeStatus=data.inspec_status[0];
-        switch ( this.typeId ) {
-          case '1':
-            this.compltStatus=typeStatus.quick_status;
-            this.typeName='quick';
-            break;
-          case '3':
-            this.compltStatus=typeStatus.initial_status;
-            this.typeName='initial';
-            break;
-          case '4':
-            this.compltStatus=typeStatus.final_status;
-            this.typeName='final';
-            break;
-          case '5':
-            this.compltStatus=typeStatus.scan_status;
-            this.typeName='scan';
-            break;
-          default:
-            this.compltStatus='1';
-            this.typeName='';
-
-        }
-      }
-    } );
-
-  }
-
-  async compltIns( status ) {
-    if ( status=='0' ) {
-      if ( this.network.getCurrentNetworkStatus()!=ConnectionStatus.Offline ) {
-        await this.api.postApiData( 'change_stat', { insp_id: this.caseId, type: this.typeName, status: 1 }, true ).then( async ( msg: any ) => {
-          if ( msg.success ) {
-            this.presentToast( msg.message );
-            await this.getCaseTypeStatus();
-          }
-        }, err => alert( 'err compltIns :'+JSON.stringify( err ) ) );
-      } else {
-        alert( 'You are offline.' );
-        this.compltStatus='1';
-        return false;
-      }
-    }
-  }
-
-  addPhotoClick() {
-    //
   }
 }

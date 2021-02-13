@@ -123,6 +123,18 @@ html {
         float: right;
     }
 }
+.searchBoxEmpty {
+    height: 153px;
+    ion-label {
+        top: 80px;
+        left: 35%;
+    }
+    .searchimg {
+        position: absolute;
+        top: 30px;
+        left: 45%;
+    }
+}
 
 .taskbox {
     width: 100%;
