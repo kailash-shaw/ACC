@@ -30,6 +30,9 @@ export class TaskListPage implements OnInit {
   user_id: any;
   task_heading: any;
 
+  isItemAvailable=false;
+
+
   constructor(
     private activatedRoute: ActivatedRoute,
     private menuCtrl: MenuController,
@@ -70,9 +73,16 @@ export class TaskListPage implements OnInit {
     await this.api.getApiData( `${this.url}?user_id=${this.user_id}&media_type=${this.job_type}`, true ).then( async ( res: any ) => {
       console.log( 'resres', res );
 
+      // this.isItemAvailable=true;
       this.jobsData=await res.detail;
 
-      console.log( 'this.jobsDatathis.jobsData', this.jobsData );
+
+      // if ( this.jobsData.length==0 ) {
+      //   this.isItemAvailable=true;
+      // } else {
+      //   this.isItemAvailable=false;
+      // }
+      // console.log( 'this.jobsDatathis.jobsData', this.jobsData );
 
     },
       err => alert( 'ngOnInit:=>'+JSON.stringify( err ) ) );
@@ -98,6 +108,42 @@ export class TaskListPage implements OnInit {
       alert( 'You are offline' );
       return false;
     }
+  }
+
+
+  getItems( ev: any ) {
+
+
+    // Reset items back to all of the items
+    // this.listData();
+
+    // set val to the value of the searchbar
+    const val=ev.target.value;
+    console.log( 'valvalval', val );
+
+    // if the value is an empty string don't filter the items
+    if ( val&&val.trim()!=='' ) {
+      this.jobsData=this.jobsData.filter( ( item ) => {
+
+        console.log( item.task_heading.toLowerCase() );
+        console.log( item.task_heading.toLowerCase().indexOf( val.toLowerCase() )>-1 );
+
+        return ( item.task_heading.toLowerCase().indexOf( val.toLowerCase() )>-1 );
+      } );
+
+      if ( this.jobsData.length==0 ) {
+        this.isItemAvailable=true;
+      } else {
+        this.isItemAvailable=false;
+      }
+
+    } else {
+      this.listData();
+      this.isItemAvailable=false;
+    }
+
+
+
   }
 
 

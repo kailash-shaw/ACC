@@ -100,33 +100,39 @@ html {
     width: 100%;
 }
 
-.searchbox {
-    width: 90%;
-    margin: 5px 20px;
-
-    border-radius: 15px;
-
-    background: #fcfbfb;
-    box-shadow: 0px 4px 24px rgba(0, 0, 0, 0.11);
-    padding: 8px;
-}
-
 .leftinput {
     width: 70%;
     float: left;
     padding: 12px 10px;
     margin: 10px;
 }
-.searchbox input {
-    color: #6d6e71;
-    font-size: 13px;
-    font-family: "Poppins", sans-serif;
-    font-style: normal;
+
+.searchbox {
+    // width: 90%;
     margin: 5px 20px;
-    float: left;
-    width: 55%;
-    border: none;
+
+    border-radius: 15px;
+    background: #fcfbfb;
+    box-shadow: 0px 4px 24px rgba(0, 0, 0, 0.11);
+    // padding: 8px;
+    ion-searchbar {
+        --width: 90%;
+        --border-radius: 15px;
+        color: #6d6e71;
+        font-size: 13px;
+        font-family: "Poppins", sans-serif;
+        font-style: normal;
+        // margin: 5px 20px;
+        float: left;
+        border: none;
+
+        ion-icon {
+            right: 16px !important;
+            left: auto !important;
+        }
+    }
 }
+
 .searchimg {
     width: 40px;
     margin: 5px 9px 0px;
@@ -151,9 +157,10 @@ html {
     text-align: center;
     margin: 20px 0px;
     clear: both;
+    padding-top: 19px;
 }
 .taskbox {
-    width: 100%;
+    // width: 100%;
     margin: 5px 10px;
 
     border-radius: 15px;

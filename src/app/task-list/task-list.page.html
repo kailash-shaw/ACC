@@ -29,16 +29,26 @@
     <div class="passwordform">
 
       <div class="searchbox">
-        <input type="text" name="" placeholder="Search Task">
-        <div class="searchimg"><img src="../../assets/task-list/search.png" alt="" /></div>
-        <div class="clear"></div>
+        <ion-searchbar mode="md" style="padding: 0px  !important;" type="text" placeholder="Search task"
+          (ionChange)="getItems($event)" spellcheck="true" debounce="500">
+        </ion-searchbar>
+
+
+        <!-- <input type="text" name="" placeholder="Search Task" (ionChange)="getItems($event)"> -->
+        <!-- <div class="searchimg"><img src="../../assets/task-list/search.png" alt="" /></div> -->
+        <!-- <div class="clear"></div> -->
       </div>
+
+      <!-- <ion-searchbar showCancelButton="always"></ion-searchbar> -->
+
 
       <div class="heading">{{ task_heading }}</div>
 
 
       <div class="taskbox" (click)="rootRedirection(p.job_type)" routerDirection="root"
         *ngFor="let p of jobsData; let i = index">
+
+        <!-- <div *ngIf="isItemAvailable"> -->
         <div class="tasktop">
           <div class="tasktitle">{{ p.task_heading }}</div>
           <div class="taskback"><img src="../../assets/task-list/Frame 9.svg" alt="" /></div>
@@ -47,9 +57,15 @@
           <div class="taskdelete"><img src="../../assets/task-list/Vector.png" alt="" /></div>
           <div class="taskaddr">{{ p.task_details }}</div>
         </div>
+        <!-- </div> -->
+
+
         <div class="clear"></div>
       </div>
+      <div class="tasktop" *ngIf="isItemAvailable">
+        <div class="tasktitle">no data found</div>
 
+      </div>
 
       <!-- <div class="taskbox">
         <div class="tasktop">
