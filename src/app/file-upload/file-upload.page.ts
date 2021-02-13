@@ -34,7 +34,8 @@ import { FilePath } from '@ionic-native/file-path/ngx';
 
 import { finalize } from 'rxjs/operators';
 
-const STORAGE_KEY='my_images';
+const STORAGE_KEY='acc_images';
+
 const httpOptions={
   headers: new HttpHeaders( {
     'Cache-Control':
@@ -99,7 +100,8 @@ export class FileUploadPage implements OnInit {
   timestmp: any=+new Date();
 
   quest: any;
-  fullData: any=[];
+  fullData: any;
+
   postData=[];
   postImage=[];
   catIndex: any;
@@ -151,6 +153,7 @@ export class FileUploadPage implements OnInit {
     this.job_type=this.activatedRoute.snapshot.paramMap.get( 'job_type' );
 
     this.images=[];
+    this.fullData=[];
 
     this.items=[{ expanded: false }];
     this.intItems=[{ expanded: true }];
@@ -160,132 +163,14 @@ export class FileUploadPage implements OnInit {
     } );
 
     /*******:- upload section -:********/
-    if ( this.network.getCurrentNetworkStatus()==ConnectionStatus.Offline ) {
+    /*if ( this.network.getCurrentNetworkStatus()==ConnectionStatus.Offline ) {
       this.plt.ready().then( async () => {
         this.sync=0;
         // await this.getOfflineQuestList();
       } );
-    } else {
-      // await this.getquestion();
-      // await this.getCaseTypeStatus();
-      //await this.countOfflineData();
-    }
-
-
-
-    /*this.fullData=[{
-      img: "",
-      width: "",
-      height: "",
-      length: ""
-    }];*/
+    }*/
   }
 
-
-  /*
-    getOfflineQuestList() {
-      this.data.getDatabaseState().subscribe( rdy => {
-  
-        if ( rdy ) {
-          this.data.loadAllQuestion().then( questList => {
-            // this.inspectionlistArr = caseList;
-            this.fullData=questList[0].questions;
-            this.fullData=this.fullData.map( sub => {
-              if ( typeof sub.sub_cat!=='undefined' ) {
-                sub.sub_cat.map( ext => {
-                  ext.question.map( quest => {
-                    quest.img.map( img => {
-                      img.need_upload=false;
-                      return img;
-                    } );
-                    return quest;
-                  } );
-                  ext.expanded=false;
-                  ext.btn=true;
-                  return ext;
-                } );
-              }
-              return sub;
-            } );
-            this.fullData.map( ( sub ) => {
-              sub.sub_cat=sub.sub_cat.filter( ext => {
-                return ext.question.some( quest => quest.type_id===this.typeId );
-              } ); // this.filterData(sub);
-  
-  
-              return sub;
-            } );
-          },
-            err => alert( 'inspection list error'+JSON.stringify( err ) ) );
-        }
-      } );
-    }
-  */
-  /***:- accordian -:***/
-  /* expandItem( index, item, autoOpen=false ): void {
-     this.fullData.map( listItem => {
-       if ( this.accordianCategoryTab===listItem.category ) {
-         listItem.sub_cat.map( ( subCat, i ) => {
-           if ( index===i ) {
-             if ( autoOpen ) {
-               subCat.expanded=false;
-             } else {
-               subCat.expanded=!subCat.expanded;
-             }
-           } else if ( autoOpen===true&&index+1===i ) {
-             subCat.expanded=true;
-           } else {
-             subCat.expanded=false;
-           }
-           return subCat;
-         } );
-       }
-       return listItem;
-     } );
-     
-   }*/
-
-  loadStoredImages() {
-    this.storage.get( STORAGE_KEY ).then( async images => {
-      if ( images ) {
-        const arr=JSON.parse( images );
-        this.images=[];
-        for ( const img of arr ) {
-          const filePath=this.file.dataDirectory+img;
-          const resPath=this.pathForImage( filePath );
-          const newEntry={
-            name: img,
-            comments: '',
-            need_upload: true,
-            image_path: resPath,
-            filePath
-          };
-
-          this.fullData=[newEntry, ...this.fullData];
-          /* this.fullData=await this.fullData.map( insCat => {
-             if ( insCat.category===this.accordianCategoryTab ) {
-               insCat.sub_cat.map( subCat => {
-                 subCat.question.map( async quest => {
-                   if ( quest.questions_id===this.quest.questions_id ) {
-                     quest.img=await [newEntry, ...quest.img];
-                   }
-                   return quest;
-                 } );
-                 return subCat;
-               } );
-             }
-             return insCat;
-           } );*/
-          /*this.images.push({
-            name: img,
-            comments: '',
-            image_path: resPath,
-            filePath
-          });*/
-        }
-      }
-    } );
-  }
   pathForImage( img ) {
     if ( img===null ) {
       return '';
@@ -331,6 +216,7 @@ export class FileUploadPage implements OnInit {
     } );
     await actionSheet.present();
   }
+
   takePicture( sourceType: PictureSourceType ) {
     // sourceType : this.camera.PictureSourceType.CAMERA,
     const options: CameraOptions={
@@ -397,17 +283,20 @@ export class FileUploadPage implements OnInit {
       const newEntry={
         name,
         image_path: resPath,
-        need_upload: true,
-        comments: '',
-        timestamp: timestmp,
+        width: '',
+        height: '',
+        length: '',
         filePath
       };
 
       // this.images = [newEntry, ...this.images];
 
-      this.fullData=[...this.fullData, newEntry];
+      // this.fullData=[newEntry, ...this.fullData];
 
-      alert( JSON.stringify( this.fullData ) );
+      this.fullData.push( newEntry );
+      this.slideOpts.initialSlide=this.fullData.length;
+
+      // alert( JSON.stringify( this.fullData ) );
 
       /*this.fullData=await this.fullData.map( insCat => {
         if ( insCat.category===this.accordianCategoryTab ) {
@@ -530,8 +419,21 @@ export class FileUploadPage implements OnInit {
     }
   }
 
+  /*
+    del( index, imgEntry ) {
+  
+      console.log( index, ' this.fullData ', this.fullData );
+  
+  
+      this.fullData.splice( index, 1 )
+  
+  
+      console.log( 'after', this.fullData );
+    }*/
+
   /****:- delete uploaded image -:****/
   async deleteImage( index, imgEntry ) {
+
     const prompt=await this.alertCtrl.create( {
       header: 'Are you sure want to delete ?',
       // message: this.address,
@@ -546,7 +448,7 @@ export class FileUploadPage implements OnInit {
           text: 'Yes',
           handler: async data => {
             await this.deleteFileFromLocalStorage( imgEntry );
-            this.fullData=this.fullData.splice( index, 1 );
+            this.fullData.splice( index, 1 );
 
           }
         }
@@ -579,50 +481,12 @@ export class FileUploadPage implements OnInit {
       const correctPath=imgEntry.filePath.substr( 0, imgEntry.filePath.lastIndexOf( '/' )+1 );
 
       this.file.removeFile( correctPath, imgEntry.name ).then( res => {
-        // this.presentToast('File removed.');
+        this.ref.detectChanges(); // trigger change detection cycle
+        this.presentToast( 'File removed.' );
       }, err => alert( 'local file delete error :'+JSON.stringify( err ) ) );
     }, err => alert( 'storage file error: '+JSON.stringify( err ) ) );
   }
 
-  /****:- get question id -:****/
-  /* async getquestion() {
-     this.fullData=[];
-     this.intItems=[];
-     this.postData=[];
-     this.postImage=[];
- 
-     const questions={
-       inspc_id: this.inspId,
-       case_id: this.caseId,
-       type_id: this.typeId
-     };
- 
-     
-     await this.api.postApiData( 'getquestion', questions, true ).then(
-       async ( res: any ) => {
-         if ( res.success ) {
-           this.fullData=await res.data.map( sub => {
-             if ( typeof sub.sub_cat!=='undefined' ) {
-               sub.sub_cat.map( ext => {
-                 ext.question.map( quest => {
-                   quest.img.map( img => {
-                     img.need_upload=false;
-                     return img;
-                   } );
-                   return quest;
-                 } );
-                 ext.expanded=false;
-                 ext.btn=true;
-                 return ext;
-               } );
-             }
-             return sub;
-           } );
-         }
-       },
-       err => alert( 'getquestion:=>'+JSON.stringify( err ) ) );
- 
-   }*/
 
   async addComment( catIndex, quest ) {
     this.catIndex=catIndex;
@@ -721,6 +585,7 @@ export class FileUploadPage implements OnInit {
   closePicNote() {
     this.renderer.setStyle( this.picNotes.nativeElement, 'display', 'none' );
   }
+
   closeModel() {
     this.renderer.setStyle( this.modalBox.nativeElement, 'display', 'none' );
   }
@@ -907,81 +772,7 @@ export class FileUploadPage implements OnInit {
     } );
     // this.uploadOnlineData( index, item );
   }
-  /*
-    async uploadOnlineData( index, item, postData=this.postData ) {
-      if ( this.network.getCurrentNetworkStatus()==ConnectionStatus.Offline ) {
-        this.data.insertPostData( { caseid: this.caseId, inspecid: this.inspId, ans: postData } );
-        this.data.insertPostImages( { caseid: this.caseId, inspecid: this.inspId, ans: this.postImage } );
-        await this.expandItem( index, item, true );
-      } else {
-        // online data submit
-        const frmData=new FormData();
-        frmData.append( 'caseid', this.caseId );
-        frmData.append( 'inspecid', this.inspId );
-        frmData.append( 'ans', JSON.stringify( postData ) );
-        const loading=await this.loadingController.create();
-        await loading.present();
-  
-        this.http
-          .post( 'http://ez-inspect.com/api/getanswer', frmData )
-          .pipe(
-            finalize( () => {
-              loading.dismiss();
-            } )
-          )
-          .subscribe( async ( res: any ) => {
-            if ( res ) {
-              if ( this.syncOfflineData ) {
-                if ( this.data.deleteOfflineData( postData ) ) {
-                  this.syncOfflineData=false;
-                }
-              } else {
-                await this.startUpload().then( async ( sd ) => {
-                  if ( sd ) {
-                    loading.dismiss();
-                    //await this.expandItem( index, item, true );
-                  }
-                } );
-              }
-  
-  
-  
-            } else {
-              this.presentToast( 'Data upload failed.' );
-            }
-          }, error => alert( 'data saved error :'+JSON.stringify( error ) ) );
-      }
-  
-  
-    }*/
-  /*
-    async syncData() {
-      this.syncOfflineData=true;
-      await this.data.loadAllPostData( this.caseId, this.inspId ).then( async postData => {
-        if ( postData.length>0 ) {
-  
-          await this.uploadOnlineData( 0, [], postData );
-        }
-  
-        await this.data.loadAllPostImages( this.caseId, this.inspId ).then( async postImages => {
-          if ( postImages.length>0 ) {
-            this.postImage=postImages;
-            await this.startUpload().then( async ( sd ) => {
-              if ( sd ) {
-                if ( this.data.deleteOfflineImages( postImages ) ) {
-                  this.countOfflineData();
-                }
-              }
-            } );
-          }
-        }, err => alert( 'loadAllPostData : '+JSON.stringify( err ) ) );
-      }, err => alert( 'loadAllPostData : '+JSON.stringify( err ) ) );
-    }*/
-  /* async countOfflineData() {
-     await this.data.casePending( this.caseId, this.inspId ).then( ( total ) => {
-       this.sync=total;
-     } );
-   }*/
+
   async getCaseTypeStatus() {
     // let compltStatus = false;
     await this.api.getApiData( 'getstat?insp_id='+this.caseId, true ).then( ( data: any ) => {
