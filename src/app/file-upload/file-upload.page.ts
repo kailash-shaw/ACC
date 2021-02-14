@@ -72,7 +72,7 @@ export class FileUploadPage implements OnInit {
   };
 
   validateSubmitBtn=true;
-  url: any='task_list.php';
+  url: any='https://www.hindusthan.org/accportal/upload.php';
   job_type: any;
 
   images=[];
@@ -97,6 +97,7 @@ export class FileUploadPage implements OnInit {
   incrImg: any=0;
   arrImg: any;
 
+  userInfo: any;
 
   sync: any;
 
@@ -134,6 +135,9 @@ export class FileUploadPage implements OnInit {
 
   async load() {
     this.job_type=this.activatedRoute.snapshot.paramMap.get( 'job_type' );
+
+    this.userInfo=JSON.parse( localStorage.getItem( "userInfo" ) );
+
 
     this.images=[];
     /*this.fullData=[{
@@ -340,13 +344,15 @@ export class FileUploadPage implements OnInit {
               imgData.append( 'width', imgEntry.width );
               imgData.append( 'height', imgEntry.height );
               imgData.append( 'length', imgEntry.length );
+              imgData.append( 'user_id', this.userInfo.user_id );
+              imgData.append( 'mobile', this.userInfo.mobile );
+              imgData.append( 'job_type', this.job_type );
             };
             reader.readAsArrayBuffer( file );
             const loading=await this.loadingController.create();
             await loading.present();
             await this.http
-              .post(
-                'http://ez-inspect.com/api/uploadimg',
+              .post( this.url,
                 imgData,
                 httpOptions
               )
