@@ -21,23 +21,18 @@ export class AppComponent implements OnInit {
   public appPages=[
     {
       title: 'My Profile',
-      url: '/folder/my-profile',
+      url: '/jobs',
       icon: 'mail'
     },
     {
       title: 'Work History',
-      url: '/folder/work-history',
+      url: '/work-history',
       icon: 'paper-plane'
     },
     {
       title: 'Help',
       url: '/folder/help',
       icon: 'heart'
-    },
-    {
-      title: 'Logout',
-      url: '/folder/logout',
-      icon: 'archive'
     }
   ];
 
@@ -137,14 +132,14 @@ export class AppComponent implements OnInit {
   }
 
   async rootRedirection( url ) {
-    if ( this.network.getCurrentNetworkStatus()==ConnectionStatus.Offline ) {
-      if ( url==='inspection-list'||url==='dashboard' ) {
-        // return true;
-      } else {
-        alert( 'You are offline' );
-        return false;
-      }
-    }
+    /* if ( this.network.getCurrentNetworkStatus()==ConnectionStatus.Offline ) {
+       if ( url==='jobs' ) {
+         // return true;
+       } else {
+         alert( 'You are offline' );
+         return false;
+       }
+     }*/
     const loading=await this.loadingCtrl.create();
     await loading.present();
     if ( this.router.navigate( ['/'+url] ) ) {

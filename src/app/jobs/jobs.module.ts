@@ -8,7 +8,7 @@ import { JobsPageRoutingModule } from './jobs-routing.module';
 
 import { JobsPage } from './jobs.page';
 
-@NgModule({
+@NgModule( {
   imports: [
     CommonModule,
     FormsModule,
@@ -16,5 +16,5 @@ import { JobsPage } from './jobs.page';
     JobsPageRoutingModule
   ],
   declarations: [JobsPage]
-})
-export class JobsPageModule {}
+} )
+export class JobsPageModule { }

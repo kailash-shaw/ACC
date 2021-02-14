@@ -20,12 +20,13 @@ import { WebView } from '@ionic-native/ionic-webview/ngx';
 import { FilePath } from '@ionic-native/file-path/ngx';
 
 import { IonicStorageModule } from '@ionic/storage';
-
+import { SharedModule } from './shared/shared.module';
 
 @NgModule( {
   declarations: [AppComponent],
   entryComponents: [],
   imports: [
+    SharedModule,
     BrowserModule,
     IonicModule.forRoot(),
     AppRoutingModule,

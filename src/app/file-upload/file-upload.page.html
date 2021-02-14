@@ -22,14 +22,16 @@
 
 <ion-content style="overflow-x:hidden">
   <div class="mainframe2">
-    <div class="taskbox">
+
+
+    <div class="taskbox" *ngFor="let p of jobDetail; let i = index">
       <div class="tasktop">
-        <div class="tasktitle">BB Nagraj Limited</div>
-        <div class="taskback"><img src="../../assets/task-list/Frame 9.svg" alt="" /></div>
+        <div class="tasktitle">{{ p.task_heading }}</div>
+        <!-- <div class="taskback"><img src="../../assets/task-list/Frame 9.svg" alt="" /></div> -->
       </div>
       <div class="tasktopbottom">
         <div class="taskdelete"><img src="../../assets/task-list/Vector.png" alt="" /></div>
-        <div class="taskaddr">Sarat Barmana Road, Bilaspur Kolkata, 700039</div>
+        <div class="taskaddr">{{ p.task_details }}</div>
       </div>
       <div class="clear"></div>
     </div>
@@ -286,7 +288,7 @@
         <ion-col size="4" offset="2">
 
           <div class="buttonwrap">
-            <ion-button type="submit" [disabled]="validateSubmitBtn">Submit</ion-button>
+            <ion-button type="submit" [disabled]="validateSubmitBtn" (click)="startUpload()">Submit</ion-button>
           </div>
         </ion-col>
       </ion-row>

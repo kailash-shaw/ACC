@@ -21,7 +21,7 @@ import {
   HttpErrorResponse
 } from '@angular/common/http';
 import { ImageViewerComponent } from '../shared/components/image-viewer/image-viewer.component';
-import { ActivatedRoute } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
 import {
   Camera,
   CameraOptions,
@@ -72,17 +72,21 @@ export class FileUploadPage implements OnInit {
   };
 
   validateSubmitBtn=true;
+
   url: any='https://www.hindusthan.org/accportal/upload.php';
+  task_detail_url: any='task_details.php?task_id=';
+
+
+  task_id: any;
   job_type: any;
 
   images=[];
 
-  public items: any=[];
 
 
   typeId: any;
   pageTitle: any;
-
+  jobDetail: any;
 
   quest: any;
   fullData: any;
@@ -105,7 +109,7 @@ export class FileUploadPage implements OnInit {
 
     private activatedRoute: ActivatedRoute,
     private router: ActivatedRoute,
-
+    private route: Router,
     private network: NetworkService,
     // private data: MasterDataService,
 
@@ -134,42 +138,44 @@ export class FileUploadPage implements OnInit {
   }
 
   async load() {
-    this.job_type=this.activatedRoute.snapshot.paramMap.get( 'job_type' );
+    this.task_id=this.activatedRoute.snapshot.paramMap.get( 'task_id' );
 
     this.userInfo=JSON.parse( localStorage.getItem( "userInfo" ) );
+    this.job_type=localStorage.getItem( "job_type" );
 
 
-    this.images=[];
-    /*this.fullData=[{
+
+    this.fullData=[{
       image_path: "../../assets/img1.png",
       name: "file1",
       width: "",
       height: "",
       length: "ft"
-    },
-    {
-      image_path: "../../assets/img1.png",
-      name: "file2",
-      width: "",
-      height: "",
-      length: "ft"
-    },
-    {
-      image_path: "../../assets/img1.png",
-      name: "file3",
-      width: "",
-      height: "",
-      length: "ft"
-    }];*/
+    }];
 
-    this.fullData=[];
+    // this.fullData=[];
 
-
-    await this.router.paramMap.subscribe( ( typeID: any ) => {
-      this.typeId=typeID.params.typeId;
-      this.pageTitle=typeID.params.pageTitle;
-    } );
+    await this.getJobDetail();
   }
+
+
+
+
+
+
+  async getJobDetail() {
+    await this.api.getApiData( `${this.task_detail_url}${this.task_id}`, true ).then( async ( res: any ) => {
+      // console.log( 'resres', res );
+
+      this.jobDetail=await res.detail;
+
+
+    },
+      err => alert( 'ngOnInit:=>'+JSON.stringify( err ) ) );
+  }
+
+
+
 
   pathForImage( img ) {
     if ( img===null ) {
@@ -307,11 +313,25 @@ export class FileUploadPage implements OnInit {
   /***:- post api data -:***/
   async startUpload() {
 
+
+    // const loading=await this.loadingCtrl.create();
+
+
     this.incrLen=0;
     this.arrLen=this.fullData.length;
     // await this.uploadImageData();
     const loading=await this.loadingCtrl.create();
     await loading.present();
+
+    /*this.route.navigate( ['/task-complete/'+this.task_id+'/'+this.arrLen] )
+      .then( async () => {
+        await loading.dismiss();
+
+        return;
+      } );*/
+
+
+
     return new Promise( async ( resolve, reject ) => {
 
       await this.uploadImageData();
@@ -346,7 +366,7 @@ export class FileUploadPage implements OnInit {
               imgData.append( 'length', imgEntry.length );
               imgData.append( 'user_id', this.userInfo.user_id );
               imgData.append( 'mobile', this.userInfo.mobile );
-              imgData.append( 'job_type', this.job_type );
+              imgData.append( 'task_id', this.task_id );
             };
             reader.readAsArrayBuffer( file );
             const loading=await this.loadingController.create();
@@ -380,7 +400,16 @@ export class FileUploadPage implements OnInit {
 
     } else {
       if ( this.incrLen===this.arrLen ) {
-        // await this.getquestion();
+        const loading=await this.loadingCtrl.create();
+        await loading.present();
+
+        this.route.navigate( ['/task-complete/'+this.task_id+'/'+this.arrLen] )
+          .then( async () => {
+            await loading.dismiss();
+
+            return;
+          } );
+
       }
     }
   }

@@ -35,7 +35,12 @@ export class LoginPage implements OnInit {
 
 
 
-  ngOnInit() {
+  async ngOnInit() {
+
+    await this.load();
+  }
+
+  async load() {
     this.validationsForm=this.formBuilder.group( {
       mobile: new FormControl(
         '',
@@ -47,6 +52,15 @@ export class LoginPage implements OnInit {
         ] )
       )
     } );
+
+
+    var auth=localStorage.getItem( "authMenu" );
+    if ( auth=='authenticated' ) {
+      this.menuCtrl.enable( true, 'authenticated' );
+    } else {
+      this.menuCtrl.enable( true, 'unauthenticated' );
+    }
+
   }
   async onSubmit( values ) {
 

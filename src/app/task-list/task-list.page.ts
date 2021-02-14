@@ -55,10 +55,9 @@ export class TaskListPage implements OnInit {
     this.task_heading=this.job_type;
 
     /***:- Menu activator -:***/
-    var auth=localStorage.getItem( "authMenu" );
-
     this.userInfo=JSON.parse( localStorage.getItem( "userInfo" ) );
 
+    var auth=localStorage.getItem( "authMenu" );
     if ( auth=='authenticated' ) {
       this.menuCtrl.enable( true, 'authenticated' );
     } else {
@@ -89,16 +88,28 @@ export class TaskListPage implements OnInit {
   }
 
   async listData() {
-    if ( this.network.getCurrentNetworkStatus()!=ConnectionStatus.Offline ) {
+
+    await this.getJobsList();
+    /*if ( this.network.getCurrentNetworkStatus()!=ConnectionStatus.Offline ) {
       await this.getJobsList();
     } else {
       alert( 'You are offline.' );
-    }
+    }*/
 
   }
 
   async rootRedirection( url ) {
-    if ( this.network.getCurrentNetworkStatus()!=ConnectionStatus.Offline ) {
+
+
+    const loading=await this.loadingCtrl.create();
+    await loading.present();
+    this.router
+      .navigate( ['/file-upload/'+url] )
+      .then( async () => {
+        await loading.dismiss();
+      } );
+
+    /*if ( this.network.getCurrentNetworkStatus()!=ConnectionStatus.Offline ) {
       const loading=await this.loadingCtrl.create();
       await loading.present();
       if ( this.router.navigate( ['/file-upload/'+url] ) ) {
@@ -107,7 +118,7 @@ export class TaskListPage implements OnInit {
     } else {
       alert( 'You are offline' );
       return false;
-    }
+    }*/
   }
 
 

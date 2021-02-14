@@ -4,17 +4,17 @@ import { FormsModule } from '@angular/forms';
 
 import { IonicModule } from '@ionic/angular';
 
-import { FileUploadPageRoutingModule } from './file-upload-routing.module';
+import { WorkHistoryPageRoutingModule } from './work-history-routing.module';
 
-import { FileUploadPage } from './file-upload.page';
+import { WorkHistoryPage } from './work-history.page';
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
     IonicModule,
-    FileUploadPageRoutingModule
+    WorkHistoryPageRoutingModule
   ],
-  declarations: [FileUploadPage]
+  declarations: [WorkHistoryPage]
 })
-export class FileUploadPageModule {}
+export class WorkHistoryPageModule {}

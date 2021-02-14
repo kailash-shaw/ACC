@@ -45,7 +45,7 @@
       <div class="heading">{{ task_heading }}</div>
 
 
-      <div class="taskbox" (click)="rootRedirection(p.job_type)" routerDirection="root"
+      <div class="taskbox" (click)="rootRedirection(p.task_id)" routerDirection="root"
         *ngFor="let p of jobsData; let i = index">
 
         <!-- <div *ngIf="isItemAvailable"> -->

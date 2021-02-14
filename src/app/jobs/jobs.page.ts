@@ -60,16 +60,32 @@ export class JobsPage implements OnInit {
   }
 
   async listData() {
-    if ( this.network.getCurrentNetworkStatus()!=ConnectionStatus.Offline ) {
+
+    await this.getJobsList();
+
+    /*if ( this.network.getCurrentNetworkStatus()==ConnectionStatus.Offline ) {
       await this.getJobsList();
     } else {
       alert( 'You are offline.' );
-    }
+    }*/
 
   }
 
   async rootRedirection( url ) {
-    if ( this.network.getCurrentNetworkStatus()!=ConnectionStatus.Offline ) {
+
+    const loading=await this.loadingCtrl.create();
+    await loading.present();
+
+
+    localStorage.setItem( 'job_type', url );
+
+    if ( this.router.navigate( ['/task-list/'+url] ) ) {
+      await loading.dismiss();
+    }
+
+
+
+    /*if ( this.network.getCurrentNetworkStatus()==ConnectionStatus.Offline ) {
       const loading=await this.loadingCtrl.create();
       await loading.present();
 
@@ -79,7 +95,7 @@ export class JobsPage implements OnInit {
     } else {
       alert( 'You are offline' );
       return false;
-    }
+    }*/
   }
 
 }

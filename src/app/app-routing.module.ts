@@ -42,18 +42,24 @@ const routes: Routes=[
   },
 
   {
-    path: 'file-upload/:job_type',
+    path: 'file-upload/:task_id',
+    canActivate: [CheckLoginService],
     loadChildren: () => import( './file-upload/file-upload.module' ).then( m => m.FileUploadPageModule )
   },
-
+  {
+    path: 'task-complete/:task_id/:file_count',
+    canActivate: [CheckLoginService],
+    loadChildren: () => import( './task-complete/task-complete.module' ).then( m => m.TaskCompletePageModule )
+  },
+  {
+    path: 'work-history',
+    canActivate: [CheckLoginService],
+    loadChildren: () => import( './work-history/work-history.module' ).then( m => m.WorkHistoryPageModule )
+  },
   {
     path: 'folder/:id',
     loadChildren: () => import( './folder/folder.module' ).then( m => m.FolderPageModule )
   },
-  {
-    path: 'task-complete',
-    loadChildren: () => import('./task-complete/task-complete.module').then( m => m.TaskCompletePageModule)
-  }
 ];
 
 @NgModule( {

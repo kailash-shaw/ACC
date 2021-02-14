@@ -65,10 +65,15 @@ export class TaskCompletePage implements OnInit {
     errStatus: false,
     msg: ''
   };
-
+  task_detail_url: any='task_details.php?task_id=';
 
   fullData: any;
   job_type: any;
+  task_id: any;
+  file_count: any=0;
+  jobDetail: any;
+
+
   typeId: any;
   pageTitle: any;
 
@@ -76,7 +81,8 @@ export class TaskCompletePage implements OnInit {
     private activatedRoute: ActivatedRoute,
     private router: ActivatedRoute,
     public alertCtrl: AlertController,
-    public modalController: ModalController
+    public modalController: ModalController,
+    private api: ApiService
   ) { }
 
   async ngOnInit() {
@@ -84,15 +90,27 @@ export class TaskCompletePage implements OnInit {
   }
 
   async load() {
-    this.job_type=this.activatedRoute.snapshot.paramMap.get( 'job_type' );
-
     this.fullData=[];
 
+    this.job_type=localStorage.getItem( 'job_type' );
+    this.file_count=this.activatedRoute.snapshot.paramMap.get( 'file_count' );
+    this.task_id=this.activatedRoute.snapshot.paramMap.get( 'task_id' );
 
-    await this.router.paramMap.subscribe( ( typeID: any ) => {
-      this.typeId=typeID.params.typeId;
-      this.pageTitle=typeID.params.pageTitle;
-    } );
+    await this.getJobDetail();
   }
+
+
+  async getJobDetail() {
+    await this.api.getApiData( `${this.task_detail_url}${this.task_id}`, true ).then( async ( res: any ) => {
+      // console.log( 'resres', res );
+
+      this.jobDetail=await res.detail;
+
+
+    },
+      err => alert( 'ngOnInit:=>'+JSON.stringify( err ) ) );
+  }
+
+
 
 }
