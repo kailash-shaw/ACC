@@ -55,6 +55,7 @@ export class AppComponent implements OnInit {
   ];
 
   userInfo: any;
+  userName: any;
   // public labels=['Help', 'About ACC'];
   @ViewChild( IonRouterOutlet ) routerOutlet: IonRouterOutlet;
 
@@ -126,6 +127,8 @@ export class AppComponent implements OnInit {
     if ( userData ) {
 
       this.userInfo=JSON.parse( userData );
+
+      this.userName=this.userInfo.name;
     }
     /*const path=window.location.pathname.split( 'folder/' )[1];
     if ( path!==undefined ) {

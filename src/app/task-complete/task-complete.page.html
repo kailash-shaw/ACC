@@ -1,0 +1,82 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-toolbar>
+      <ion-buttons slot="start">
+        <ion-button [routerLink]="['/jobs']" expand="block" color="danger">
+          <img src="../../assets/back_button.svg" alt="" />
+        </ion-button>
+
+      </ion-buttons>
+
+      <ion-title size="large" class='text-center toolbar-text topheading'>Confirmation</ion-title>
+    </ion-toolbar>
+
+    <ion-buttons slot="end">
+      <ion-menu-button>
+        <div class="hamburg"><img src="../../assets/login/hamburg.svg" alt="" /></div>
+      </ion-menu-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+
+<ion-content style="overflow-x:hidden">
+  <div class="mainframe2">
+    <div class="passwordform">
+
+
+      <ion-title size="large" color="success" class="ion-text-lg-center">Your Task Successfully submitted</ion-title>
+
+      <div class="searchbox searchBoxEmpty">
+        <ion-row>
+          <ion-col size="12">
+
+            <div class="searchimg"><img src="../../assets/correct_sign.png" alt="" /></div>
+
+
+          </ion-col>
+        </ion-row>
+        <div class="clear"></div>
+      </div>
+
+      <ion-title size="large" color="medium" class="ion-text-lg-center">Task Summary</ion-title>
+    </div>
+
+    <div class="taskbox">
+      <div class="tasktop">
+        <div class="tasktitle">BB Nagraj Limited</div>
+        <div class="taskback"><img src="../../assets/task-list/Frame 9.svg" alt="" /></div>
+      </div>
+      <div class="tasktopbottom">
+        <div class="taskdelete"><img src="../../assets/task-list/Vector.png" alt="" /></div>
+        <div class="taskaddr">Sarat Barmana Road, Bilaspur Kolkata, 700039</div>
+
+
+      </div>
+      <div class="tasktopbottom">
+        <div class="taskdelete"><img src="../../assets/img_icon.png" alt="" /></div>
+        <div class="tasktitle">5 photos <ion-label color="dark">Uploaded</ion-label>
+        </div>
+
+
+
+      </div>
+      <div class="clear"></div>
+    </div>
+
+
+
+
+
+    <ion-row>
+
+      <ion-col size="10" offset="1">
+
+        <div class="buttonwrap">
+          <ion-button type="submit" [routerLink]="['/jobs']">Back to task list</ion-button>
+        </div>
+      </ion-col>
+    </ion-row>
+
+  </div>
+</ion-content>

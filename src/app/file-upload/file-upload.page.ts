@@ -72,36 +72,17 @@ export class FileUploadPage implements OnInit {
   };
 
   validateSubmitBtn=true;
-
   url: any='task_list.php';
-
   job_type: any;
 
-
-  /***:- file upload var  -:***/
-  @ViewChild( 'myModal', { read: ElementRef } ) modalBox: ElementRef;
-  @ViewChild( 'picNotes', { read: ElementRef } ) picNotes: ElementRef;
-
-
-
   images=[];
+
   public items: any=[];
-  intItems: any=[];
-  public pics: any=[];
 
-  icon='';
-  comments='';
-  picSrc='';
-  picNote='';
-  currentIndex: any=null;
 
-  caseId: any=localStorage.getItem( 'case_id' );
-  inspId: any=localStorage.getItem( 'insp_id' );
   typeId: any;
-  typeName: any;
   pageTitle: any;
-  questionId: any=localStorage.getItem( 'question_id' );
-  timestmp: any=+new Date();
+
 
   quest: any;
   fullData: any;
@@ -109,17 +90,15 @@ export class FileUploadPage implements OnInit {
   postData=[];
   postImage=[];
   catIndex: any;
-  accordianCategoryTab='Interior';
+
 
   arrLen: any;
   incrLen: any;
   incrImg: any=0;
   arrImg: any;
-  offlineQuest: any=[];
+
 
   sync: any;
-  syncOfflineData=false;
-  compltStatus='1';
 
   constructor(
 
@@ -181,20 +160,11 @@ export class FileUploadPage implements OnInit {
 
     this.fullData=[];
 
-    this.items=[{ expanded: false }];
-    this.intItems=[{ expanded: true }];
+
     await this.router.paramMap.subscribe( ( typeID: any ) => {
       this.typeId=typeID.params.typeId;
       this.pageTitle=typeID.params.pageTitle;
     } );
-
-    /*******:- upload section -:********/
-    /*if ( this.network.getCurrentNetworkStatus()==ConnectionStatus.Offline ) {
-      this.plt.ready().then( async () => {
-        this.sync=0;
-        // await this.getOfflineQuestList();
-      } );
-    }*/
   }
 
   pathForImage( img ) {
