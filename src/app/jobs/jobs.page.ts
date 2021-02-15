@@ -98,4 +98,13 @@ export class JobsPage implements OnInit {
     }*/
   }
 
+  async ionRefresh( event ) {
+    console.log( 'Begin async operation' );
+    await this.listData();
+    setTimeout( () => {
+      console.log( 'Async operation has ended' );
+      event.target.complete();
+    }, 5000 );
+  }
+
 }

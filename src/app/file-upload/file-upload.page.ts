@@ -36,14 +36,7 @@ import { finalize } from 'rxjs/operators';
 
 const STORAGE_KEY='acc_images';
 
-const httpOptions={
-  headers: new HttpHeaders( {
-    'Cache-Control':
-      'no-cache, no-store, must-revalidate, post-check=0, pre-check=0',
-    Pragma: 'no-cache',
-    Expires: '0'
-  } )
-};
+
 // import { DomSanitizer } from '@angular/platform-browser';
 import { HelperService } from '../services/helper.service';
 import { ApiService } from '../services/api.service';
@@ -74,6 +67,8 @@ export class FileUploadPage implements OnInit {
   validateSubmitBtn=true;
 
   url: any='https://www.hindusthan.org/accportal/upload.php';
+  // url: any='http://localhost:9041/v1/api/user/file-testing';
+
   task_detail_url: any='task_details.php?task_id=';
 
 
@@ -143,17 +138,17 @@ export class FileUploadPage implements OnInit {
     this.userInfo=JSON.parse( localStorage.getItem( "userInfo" ) );
     this.job_type=localStorage.getItem( "job_type" );
 
+    this.fullData=[];
 
-
-    this.fullData=[{
+    /*this.fullData=[{
       image_path: "../../assets/img1.png",
       name: "file1",
       width: "",
       height: "",
       length: "ft"
-    }];
+    }];*/
 
-    // this.fullData=[];
+
 
     await this.getJobDetail();
   }
@@ -307,30 +302,53 @@ export class FileUploadPage implements OnInit {
   async startUpload1() {
     this.incrLen=0;
     this.arrLen=this.postImage.length;
-    await this.uploadImageData();
+    // await this.uploadImageData();
+
+    this.fullData.map( async ( imgEntry ) => {
+
+      const imgData=new FormData();
+
+      imgData.append( 'file', imgEntry.name );
+      imgData.append( 'width', imgEntry.width );
+      imgData.append( 'height', imgEntry.height );
+      imgData.append( 'length', imgEntry.length );
+      imgData.append( 'user_id', this.userInfo.user_id );
+      imgData.append( 'mobile', this.userInfo.mobile );
+      imgData.append( 'task_id', this.task_id );
+
+
+      const loading=await this.loadingController.create();
+      await loading.present();
+
+
+      alert( 'url' )
+      alert( this.url )
+      await this.http.post( this.url, imgData ).pipe( finalize( () => {
+        loading.dismiss();
+      } )
+      ).subscribe( async ( res: any ) => {
+
+        alert( `res=>${res}` )
+        alert( `res.status=>${res.status}` )
+        if ( res ) {
+          alert( res );
+        } else {
+          this.presentToast( 'File upload failed.' );
+        }
+      } );
+    } );
+
+
   }
 
   /***:- post api data -:***/
   async startUpload() {
-
-
-    // const loading=await this.loadingCtrl.create();
-
 
     this.incrLen=0;
     this.arrLen=this.fullData.length;
     // await this.uploadImageData();
     const loading=await this.loadingCtrl.create();
     await loading.present();
-
-    /*this.route.navigate( ['/task-complete/'+this.task_id+'/'+this.arrLen] )
-      .then( async () => {
-        await loading.dismiss();
-
-        return;
-      } );*/
-
-
 
     return new Promise( async ( resolve, reject ) => {
 
@@ -345,54 +363,43 @@ export class FileUploadPage implements OnInit {
 
   async uploadImageData() {
     if ( this.incrLen<this.arrLen ) {
-      // const quest=this.postImage[this.incrLen];
-      // this.arrImg=this.fullData.length;
 
       const imgEntry=this.fullData[this.incrImg];
 
-      await this.file
-        .resolveLocalFilesystemUrl( imgEntry.filePath )
-        .then( async entry => {
-          await ( entry as FileEntry ).file( async file => {
-            const reader=new FileReader();
-            const imgData=new FormData();
-            reader.onloadend=async () => {
-              const imgBlob=new Blob( [reader.result], {
-                type: file.type
-              } );
-              imgData.append( 'file', imgBlob, file.name );
-              imgData.append( 'width', imgEntry.width );
-              imgData.append( 'height', imgEntry.height );
-              imgData.append( 'length', imgEntry.length );
-              imgData.append( 'user_id', this.userInfo.user_id );
-              imgData.append( 'mobile', this.userInfo.mobile );
-              imgData.append( 'task_id', this.task_id );
-            };
-            reader.readAsArrayBuffer( file );
-            const loading=await this.loadingController.create();
-            await loading.present();
-            await this.http
-              .post( this.url,
-                imgData,
-                httpOptions
-              )
-              .pipe(
-                finalize( () => {
-                  loading.dismiss();
-                } )
-              )
-              .subscribe( async ( res: any ) => {
-                if ( res ) {
-                  this.incrImg++;
-                  this.incrLen=this.incrLen;
-                  await this.deleteFileFromLocalStorage( imgEntry );
-                  await this.uploadImageData();
-                } else {
-                  this.presentToast( 'File upload failed.' );
-                }
-              } );
+      await this.file.resolveLocalFilesystemUrl( imgEntry.filePath ).then( async entry => {
+        await ( entry as FileEntry ).file( async file => {
+          const reader=new FileReader();
+          const imgData=new FormData();
+          reader.onloadend=async () => {
+            const imgBlob=new Blob( [reader.result], {
+              type: file.type
+            } );
+            imgData.append( 'file', imgBlob, file.name );
+            imgData.append( 'width', imgEntry.width );
+            imgData.append( 'height', imgEntry.height );
+            imgData.append( 'length', imgEntry.length );
+            imgData.append( 'user_id', this.userInfo.user_id );
+            imgData.append( 'mobile', this.userInfo.mobile );
+            imgData.append( 'task_id', this.task_id );
+          };
+          reader.readAsArrayBuffer( file );
+          const loading=await this.loadingController.create();
+          await loading.present();
+          await this.http.post( this.url, imgData ).pipe( finalize( () => {
+            loading.dismiss();
+          } )
+          ).subscribe( async ( res: any ) => {
+            if ( res.status ) {
+              this.incrLen++;
+              // this.incrLen=this.incrLen;
+              await this.deleteFileFromLocalStorage( imgEntry );
+              await this.uploadImageData();
+            } else {
+              this.presentToast( 'File upload failed.' );
+            }
           } );
-        } )
+        } );
+      } )
         .catch( err => {
           this.presentToast( 'Error while reading file.' );
         } );

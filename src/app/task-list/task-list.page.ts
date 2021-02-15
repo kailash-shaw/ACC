@@ -158,4 +158,13 @@ export class TaskListPage implements OnInit {
   }
 
 
+
+  async ionRefresh( event ) {
+    await this.listData();
+    setTimeout( () => {
+      event.target.complete();
+    }, 5000 );
+  }
+
+
 }

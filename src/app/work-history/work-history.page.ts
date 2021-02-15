@@ -7,7 +7,9 @@ import { NetworkService, ConnectionStatus } from '../services/offline/network.se
 import { ApiService } from './../services/api.service';
 
 import { Router, ActivatedRoute } from '@angular/router';
+import { FormGroup, FormControl } from '@angular/forms';
 
+import dateFormat from 'date-and-time';
 
 
 @Component( {
@@ -35,7 +37,12 @@ export class WorkHistoryPage implements OnInit {
   task_heading: any;
 
   isItemAvailable=false;
+  // range: any;
 
+  range=new FormGroup( {
+    start: new FormControl(),
+    end: new FormControl()
+  } );
 
   constructor(
     private activatedRoute: ActivatedRoute,
@@ -76,17 +83,7 @@ export class WorkHistoryPage implements OnInit {
   async getJobsList() {
     await this.api.getApiData( `${this.url}?user_id=${this.user_id}`, true ).then( async ( res: any ) => {
       console.log( 'resres', res );
-
-      // this.isItemAvailable=true;
       this.jobsData=await res.detail;
-
-
-      // if ( this.jobsData.length==0 ) {
-      //   this.isItemAvailable=true;
-      // } else {
-      //   this.isItemAvailable=false;
-      // }
-      // console.log( 'this.jobsDatathis.jobsData', this.jobsData );
 
     },
       err => alert( 'ngOnInit:=>'+JSON.stringify( err ) ) );
@@ -148,6 +145,55 @@ export class WorkHistoryPage implements OnInit {
 
 
 
+  }
+
+
+  async onChangeEvent( event ) {
+
+    if ( this.range.value.start&&this.range.value.end ) {
+      let start_date=this.changeDateFormat( this.range.value.start );
+      let end_date=this.changeDateFormat( this.range.value.end );
+
+
+      await this.api.getApiData( `${this.url}?user_id=${this.user_id}&start_date=${start_date}&end_date=${end_date}`, true ).then( async ( res: any ) => {
+
+
+        if ( res.status ) {
+          this.jobsData=await res.detail;
+        } else {
+          this.jobsData=[];
+        }
+
+
+        if ( this.jobsData.length==0 ) {
+          this.isItemAvailable=true;
+        } else {
+          this.isItemAvailable=false;
+        }
+
+      },
+        err => alert( 'ngOnInit:=>'+JSON.stringify( err ) ) );
+    }
+
+  }
+
+
+  changeDateFormat( date=new Date(), format='DD-MM-YYYY' ) {
+    if ( date ) {
+      date=dateFormat.format( date, format );
+    }
+    return date;
+  }
+
+
+
+  async ionRefresh( event ) {
+    console.log( 'Begin async operation' );
+    await this.listData();
+    setTimeout( () => {
+      console.log( 'Async operation has ended' );
+      event.target.complete();
+    }, 5000 );
   }
 
 

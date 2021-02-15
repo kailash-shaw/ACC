@@ -67,70 +67,17 @@
 
       </div>
 
-      <!-- <div class="taskbox">
-        <div class="tasktop">
-          <div class="tasktitle">BB Nagraj Limited</div>
-          <div class="taskback"><img src="../../assets/task-list/Frame 9.svg" alt="" /></div>
-        </div>
-        <div class="tasktopbottom">
-          <div class="taskdelete"><img src="../../assets/task-list/Vector.png" alt="" /></div>
-          <div class="taskaddr">Sarat Barmana Road, Bilaspur Kolkata, 700039</div>
-        </div>
-        <div class="clear"></div>
-      </div>
-      <div class="taskbox">
-        <div class="tasktop">
-          <div class="tasktitle">BB Nagraj Limited</div>
-          <div class="taskback"><img src="../../assets/task-list/Frame 9.svg" alt="" /></div>
-        </div>
-        <div class="tasktopbottom">
-          <div class="taskdelete"><img src="../../assets/task-list/Vector.png" alt="" /></div>
-          <div class="taskaddr">Sarat Barmana Road, Bilaspur Kolkata, 700039</div>
-        </div>
-        <div class="clear"></div>
-      </div>
-      <div class="taskbox">
-        <div class="tasktop">
-          <div class="tasktitle">BB Nagraj Limited</div>
-          <div class="taskback"><img src="../../assets/task-list/Frame 9.svg" alt="" /></div>
-        </div>
-        <div class="tasktopbottom">
-          <div class="taskdelete"><img src="../../assets/task-list/Vector.png" alt="" /></div>
-          <div class="taskaddr">Sarat Barmana Road, Bilaspur Kolkata, 700039</div>
-        </div>
-        <div class="clear"></div>
-      </div>
-      <div class="taskbox">
-        <div class="tasktop">
-          <div class="tasktitle">BB Nagraj Limited</div>
-          <div class="taskback"><img src="../../assets/task-list/Frame 9.svg" alt="" /></div>
-          <div class="clear"></div>
-        </div>
-        <div class="tasktopbottom">
-          <div class="taskdelete"><img src="../../assets/task-list/Vector.png" alt="" /></div>
-          <div class="taskaddr">Sarat Barmana Road, Bilaspur Kolkata, 700039</div>
-          <div class="clear"></div>
-        </div>
-        <div class="clear"></div>
-      </div>
-      <div class="taskbox">
-        <div class="tasktop">
-          <div class="tasktitle">BB Nagraj Limited</div>
-          <div class="taskback"><img src="../../assets/task-list/Frame 9.svg" alt="" /></div>
-        </div>
-        <div class="tasktopbottom">
-          <div class="taskdelete"><img src="../../assets/task-list/Vector.png" alt="" /></div>
-          <div class="taskaddr">Sarat Barmana Road, Bilaspur Kolkata, 700039</div>
-        </div>
-        <div class="clear"></div>
-      </div> -->
-
-
-
-
     </div>
 
     <div class="apphold"><img src="../../assets/login/applogo.svg" alt="" /></div>
 
   </div>
+
+  <!-- Custom Refresher Content -->
+  <ion-refresher slot="fixed" (ionRefresh)="ionRefresh($event)">
+    <ion-refresher-content pullingIcon="arrow-dropdown" pullingText="Pull to refresh" refreshingSpinner="circles"
+      refreshingText="Refreshing...">
+    </ion-refresher-content>
+  </ion-refresher>
+
 </ion-content>
