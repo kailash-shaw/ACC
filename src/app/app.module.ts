@@ -15,6 +15,8 @@ import { Network } from '@ionic-native/network/ngx';
 
 
 import { Camera, CameraOptions } from '@ionic-native/camera/ngx';
+import { Crop } from '@ionic-native/crop/ngx';
+
 import { File } from '@ionic-native/file/ngx';
 import { WebView } from '@ionic-native/ionic-webview/ngx';
 import { FilePath } from '@ionic-native/file-path/ngx';
@@ -39,6 +41,7 @@ import { SharedModule } from './shared/shared.module';
     SplashScreen,
 
     Camera,
+    Crop,
     File,
     WebView,
     FilePath,

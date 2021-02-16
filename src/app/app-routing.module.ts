@@ -52,14 +52,20 @@ const routes: Routes=[
     loadChildren: () => import( './task-complete/task-complete.module' ).then( m => m.TaskCompletePageModule )
   },
   {
+    path: 'profile-update',
+    loadChildren: () => import( './profile-update/profile-update.module' ).then( m => m.ProfileUpdatePageModule )
+  },
+  {
     path: 'work-history',
     canActivate: [CheckLoginService],
     loadChildren: () => import( './work-history/work-history.module' ).then( m => m.WorkHistoryPageModule )
   },
+
   {
     path: 'folder/:id',
     loadChildren: () => import( './folder/folder.module' ).then( m => m.FolderPageModule )
   },
+
 ];
 
 @NgModule( {

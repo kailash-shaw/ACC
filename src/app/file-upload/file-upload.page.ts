@@ -1,8 +1,6 @@
 import {
   Component,
   OnInit,
-  ViewChild,
-  ElementRef,
   Renderer2,
   ChangeDetectorRef
 } from '@angular/core';
@@ -16,9 +14,7 @@ import {
 } from '@ionic/angular';
 
 import {
-  HttpClient,
-  HttpHeaders,
-  HttpErrorResponse
+  HttpClient
 } from '@angular/common/http';
 import { ImageViewerComponent } from '../shared/components/image-viewer/image-viewer.component';
 import { Router, ActivatedRoute } from '@angular/router';
@@ -36,13 +32,8 @@ import { finalize } from 'rxjs/operators';
 
 const STORAGE_KEY='acc_images';
 
-
-// import { DomSanitizer } from '@angular/platform-browser';
-import { HelperService } from '../services/helper.service';
 import { ApiService } from '../services/api.service';
 
-
-// import { MasterDataService } from '../services/offline/master-data.service';
 import { NetworkService, ConnectionStatus } from '../services/offline/network.service';
 
 
@@ -407,6 +398,7 @@ export class FileUploadPage implements OnInit {
 
     } else {
       if ( this.incrLen===this.arrLen ) {
+        this.fullData=[];
         const loading=await this.loadingCtrl.create();
         await loading.present();
 

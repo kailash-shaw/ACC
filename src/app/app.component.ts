@@ -21,31 +21,26 @@ export class AppComponent implements OnInit {
   public appPages=[
     {
       title: 'My Profile',
-      url: '/jobs',
-      icon: 'mail'
+      url: '/profile-update'
     },
     {
       title: 'Work History',
-      url: '/work-history',
-      icon: 'paper-plane'
+      url: '/work-history'
     },
     {
       title: 'Help',
-      url: '/folder/help',
-      icon: 'heart'
+      url: '/help'
     }
   ];
 
   public unAuthorizePages=[
     {
       title: 'Help',
-      url: '/help',
-      icon: 'mail'
+      url: '/help'
     },
     {
       title: 'About ACC',
-      url: '/about-us',
-      icon: 'paper-plane'
+      url: '/about-us'
     }
   ];
 

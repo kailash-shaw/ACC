@@ -3,21 +3,12 @@ import {
   OnInit,
 } from '@angular/core';
 import {
-  AlertController,
-  ModalController,
-  Platform
+  AlertController
 } from '@ionic/angular';
 
 import { ActivatedRoute } from '@angular/router';
 
-import { StatusBar } from '@ionic-native/status-bar/ngx';
-
-
-import { HelperService } from '../services/helper.service';
 import { ApiService } from '../services/api.service';
-
-import { NetworkService, ConnectionStatus } from '../services/offline/network.service';
-
 
 @Component( {
   selector: 'app-task-complete',
@@ -41,10 +32,7 @@ export class TaskCompletePage implements OnInit {
   constructor(
     private activatedRoute: ActivatedRoute,
     public alertCtrl: AlertController,
-    public modalController: ModalController,
-    private api: ApiService,
-    private platform: Platform,
-    private statusBar: StatusBar,
+    private api: ApiService
 
   ) { }
 
@@ -53,20 +41,6 @@ export class TaskCompletePage implements OnInit {
   }
 
   async load() {
-
-    this.platform.ready().then( () => {
-      this.platform.backButton.subscribeWithPriority( 9999, () => {
-        document.addEventListener( 'backbutton', function ( event ) {
-          event.preventDefault();
-          event.stopPropagation();
-          console.log( 'hello' );
-        }, false );
-      } );
-      this.statusBar.styleDefault();
-    } );
-
-
-
     this.job_type=localStorage.getItem( 'job_type' );
     this.file_count=this.activatedRoute.snapshot.paramMap.get( 'file_count' );
     this.task_id=this.activatedRoute.snapshot.paramMap.get( 'task_id' );

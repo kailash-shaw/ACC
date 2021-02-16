@@ -12,5 +12,10 @@
 </ion-header>
 
 <ion-content>
-  <h1>help</h1>
+  <h1>help {{ croppedImagepath }}</h1>
+  <ion-button (click)="selectImage()" expand="block" fill="clear" shape="round">
+    Click me
+  </ion-button>
+
+  <ion-img [src]="croppedImagepath"></ion-img>
 </ion-content>
