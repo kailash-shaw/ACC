@@ -69,15 +69,6 @@ html {
     height: auto;
 }
 
-// .apphold {
-//     margin: 108px auto 0px auto;
-//     width: 201px;
-// }
-// .apphold img {
-//     width: 100%;
-//     height: auto;
-// }
-
 .topheading {
     text-align: center;
     font-family: "Poppins", sans-serif;
@@ -112,7 +103,6 @@ html {
     }
     .searchimg {
         width: 40px;
-        // margin: 5px 9px 0px;
         float: right;
         min-width: 40px;
     }
@@ -202,17 +192,6 @@ html {
     color: #000000;
 }
 
-// .imgbox {
-//     width: 95%;
-//     margin: 5px 10px;
-
-//     border-radius: 15px;
-
-//     background: #fcfbfb;
-//     box-shadow: 0px 4px 24px rgba(0, 0, 0, 0.11);
-//     height: 380px;
-// }
-
 .imgtop {
     width: 100%;
     padding: 5px 10px;
@@ -247,17 +226,17 @@ html {
     margin: 0px 0px;
     padding-top: 5px;
     position: relative;
-    top: -75px;
 }
 .imgdelete img {
-    width: 98%;
-    height: 200px;
-    padding: 5px;
-    border-radius: 24px;
-    border: 1px dotted grey;
+    width: 162px;
+    height: 209px;
+    left: 99px;
+    top: 90px;
+    padding: 1px;
+    filter: drop-shadow(0px 4px 4px rgba(0, 0, 0, 0.25));
+    border-radius: 15px;
 }
 .imgaddr {
-    // width: 70%;
     float: left;
     font-family: "Poppins", sans-serif;
     font-style: normal;
@@ -278,7 +257,16 @@ ion-slides {
 
             background: #fcfbfb;
             box-shadow: 0px 4px 24px rgba(0, 0, 0, 0.11);
-            height: 380px;
+            height: auto;
+
+            font-family: "Poppins", sans-serif;
+            font-style: normal;
+            font-weight: 400;
+            font-size: 14px;
+            line-height: 22px;
+
+            color: #6d6e71;
+
             .imgfrm {
                 width: 98%;
                 font-family: "Poppins", sans-serif;

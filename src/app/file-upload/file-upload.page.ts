@@ -157,7 +157,7 @@ export class FileUploadPage implements OnInit {
 
 
     },
-      err => alert( 'ngOnInit:=>'+JSON.stringify( err ) ) );
+      err => console.log( 'ngOnInit:=>'+JSON.stringify( err ) ) );
   }
 
 
@@ -251,7 +251,7 @@ export class FileUploadPage implements OnInit {
           this.updateStoredImages( newFileName );
         },
         err => {
-          alert( 'Error while storing file.'+JSON.stringify( err ) );
+          //alert( 'Error while storing file.'+JSON.stringify( err ) );
           this.presentToast( 'Error while storing file.' );
         }
       );
@@ -312,17 +312,16 @@ export class FileUploadPage implements OnInit {
       await loading.present();
 
 
-      alert( 'url' )
-      alert( this.url )
+
       await this.http.post( this.url, imgData ).pipe( finalize( () => {
         loading.dismiss();
       } )
       ).subscribe( async ( res: any ) => {
 
-        alert( `res=>${res}` )
-        alert( `res.status=>${res.status}` )
+        console.log( `res=>${res}` )
+
         if ( res ) {
-          alert( res );
+          console.log( res );
         } else {
           this.presentToast( 'File upload failed.' );
         }
@@ -383,7 +382,7 @@ export class FileUploadPage implements OnInit {
             if ( res.status ) {
               this.incrLen++;
               // this.incrLen=this.incrLen;
-              await this.deleteFileFromLocalStorage( imgEntry );
+              // await this.deleteFileFromLocalStorage( imgEntry );
               await this.uploadImageData();
             } else {
               this.presentToast( 'File upload failed.' );
@@ -452,8 +451,8 @@ export class FileUploadPage implements OnInit {
       this.file.removeFile( correctPath, imgEntry.name ).then( res => {
         this.ref.detectChanges(); // trigger change detection cycle
         this.presentToast( 'File removed.' );
-      }, err => alert( 'local file delete error :'+JSON.stringify( err ) ) );
-    }, err => alert( 'storage file error: '+JSON.stringify( err ) ) );
+      }, err => console.log( 'local file delete error :'+JSON.stringify( err ) ) );
+    }, err => console.log( 'storage file error: '+JSON.stringify( err ) ) );
   }
 
   async picZoom( src: string, note: string ) {

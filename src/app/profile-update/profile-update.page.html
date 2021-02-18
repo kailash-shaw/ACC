@@ -2,7 +2,7 @@
   <ion-toolbar>
     <ion-toolbar>
       <ion-buttons slot="start">
-        <ion-button [routerLink]="['/task-list/',job_type]" expand="block" color="danger">
+        <ion-button [routerLink]="['/jobs']" expand="block" color="danger">
           <img src="../../assets/back_button.svg" alt="" />
         </ion-button>
 
@@ -25,7 +25,7 @@
 
 
 
-    <div class="passwordform">
+    <!-- <div class="passwordform">
 
 
 
@@ -38,23 +38,24 @@
         </ion-row>
         <div class="clear"></div>
       </div>
-    </div>
+    </div> -->
 
 
 
     <div *ngIf="fullData.length>0">
+      <ion-label color="success" style="margin-left: 15%;" *ngIf="loginErr.errStatus">{{ loginErr.msg }} </ion-label>
 
 
       <ion-slides [options]="slideOpts">
         <ion-slide *ngFor="let p of fullData; let i = index">
           <div class="imgbox">
             <div class="imgtop">
-              <div class="imgback"><img src="../../assets/cross.svg" alt="" (click)="deleteImage(i,p)" /></div>
+              <!-- <div class="imgback"><img src="../../assets/cross.svg" alt="" (click)="deleteImage(i,p)" /></div> -->
 
-              <div class="imgdelete">
+              <div class="imgdelete" (click)="selectImage()">
                 <!-- <img src="../../assets/img1.png" alt="" /> -->
-                <img src="{{ p.image_path }}" alt="" (click)="picZoom(p.image_path, p.name)" />
-                <div class="imgaddr">{{ p.name }}</div>
+                <img src="{{ p.image_path }}" alt="" />
+                <!-- <div class="imgaddr">{{ p.name }}</div> -->
               </div>
 
             </div>
@@ -62,58 +63,37 @@
 
             <div class="clear"></div>
 
-
-            <ion-grid class="imgfrm">
+            <ion-grid fixed>
               <ion-row>
-                <ion-col size="4">
-                  <div>
-                    <ion-label>Width</ion-label>
-                  </div>
-                </ion-col>
                 <ion-col>
-                  <div>
-                    <ion-label>Height</ion-label>
-                  </div>
-                </ion-col>
-                <ion-col>
-                  <div>
-                    <ion-label>Length</ion-label>
-                  </div>
-                </ion-col>
-              </ion-row>
-
-              <ion-row>
-                <ion-col size="3">
-                  <div>
-                    <ion-input (ionChange)="updateOpt($event,i,'width')" type="number" placeholder="width"
-                      value="{{ p.width }}" required>
+                  <ion-item>
+                    <ion-label position="floating">Name</ion-label>
+                    <ion-input (ionChange)="updateOpt($event,i,'user_name')" value="{{ p.user_name }}" required>
                     </ion-input>
-                  </div>
+                  </ion-item>
+                  <ion-item>
+                    <ion-label position="floating">Email</ion-label>
+                    <ion-input readonly disabled (ionChange)="updateOpt($event,i,'email')" value="{{ p.email }}"
+                      required>
+                    </ion-input>
+                  </ion-item>
+                  <ion-item>
+                    <ion-label position="floating">Phone Number</ion-label>
+                    <ion-input type="number" (ionChange)="updateOpt($event,i,'mobile')" value="{{ p.mobile }}" required>
+                    </ion-input>
+                  </ion-item>
+                  <ion-item>
+                    <ion-label position="floating">Address</ion-label>
+                    <ion-textarea rows="4" cols="15" (ionChange)="updateOpt($event,i,'address')" value="{{ p.address }}"
+                      required>
+                    </ion-textarea>
+                  </ion-item>
                 </ion-col>
-                <ion-col size="1">
-                  <div class="input-cross">
-                    <ion-label>x</ion-label>
-                  </div>
-                </ion-col>
-                <ion-col size="3">
-                  <div>
-                    <ion-input (ionChange)="updateOpt($event,i,'height')" value="{{ p.height }}" type="number"
-                      placeholder="height" required></ion-input>
-                  </div>
-                </ion-col>
-                <ion-col size="3" offset="1">
-                  <div>
-                    <ion-select (ionChange)="updateOpt($event,i,'lenght')" value="{{ p.length==''?'ft':p.length }}"
-                      okText="Okay" cancelText="Dismiss" required>
-                      <ion-select-option value="ft">Ft</ion-select-option>
-                      <ion-select-option value="in">In</ion-select-option>
-                      <ion-select-option value="cm">Cm</ion-select-option>
-                      <ion-select-option value="mm">Mm</ion-select-option>
-                    </ion-select>
-                  </div>
-                </ion-col>
+
               </ion-row>
             </ion-grid>
+
+
           </div>
 
         </ion-slide>
@@ -127,7 +107,7 @@
       <ion-row>
         <ion-col size="4" offset="1">
           <div class="cancelButtonwrap">
-            <ion-button type="submit" [routerLink]="['/task-list/',job_type]">Cancel</ion-button>
+            <ion-button type="submit" [routerLink]="['/jobs']">Cancel</ion-button>
           </div>
 
           <!-- <ion-button shape="round" color="medium" class="cancelbtn">Cancel</ion-button> -->

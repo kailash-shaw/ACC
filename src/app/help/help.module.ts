@@ -8,13 +8,16 @@ import { HelpPageRoutingModule } from './help-routing.module';
 
 import { HelpPage } from './help.page';
 
-@NgModule({
+import { SharedModule } from '../shared/shared.module';
+
+@NgModule( {
   imports: [
+    SharedModule,
     CommonModule,
     FormsModule,
     IonicModule,
     HelpPageRoutingModule
   ],
   declarations: [HelpPage]
-})
-export class HelpPageModule {}
+} )
+export class HelpPageModule { }

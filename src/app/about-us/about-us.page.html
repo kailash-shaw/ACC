@@ -1,16 +1,26 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
+    <ion-toolbar>
+      <ion-buttons slot="start">
+        <!-- <ion-button [routerLink]="['/login']" expand="block" color="danger">
+          <img src="../../assets/back_button.svg" alt="" />
+        </ion-button> -->
+        <div class="tophold">
+          <div class="acc"> <img src="../../assets/login/logo.svg" alt=""></div>
+        </div>
+      </ion-buttons>
+
+      <ion-title size="large" class='text-center toolbar-text topheading'>About Us</ion-title>
+    </ion-toolbar>
+
     <ion-buttons slot="end">
       <ion-menu-button>
         <div class="hamburg"><img src="../../assets/login/hamburg.svg" alt="" /></div>
       </ion-menu-button>
     </ion-buttons>
-    <div class="tophold">
-      <div class="acc"> <img src="../../assets/login/logo.svg" alt=""></div>
-    </div>
   </ion-toolbar>
 </ion-header>
 
 <ion-content>
-  <h1>about us</h1>
+  <div class="cms-txtcontent" [innerHTML]="aboutCmsData | safeHTML:'html'"></div>
 </ion-content>

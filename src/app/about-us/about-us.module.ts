@@ -8,13 +8,17 @@ import { AboutUsPageRoutingModule } from './about-us-routing.module';
 
 import { AboutUsPage } from './about-us.page';
 
-@NgModule({
+import { SharedModule } from '../shared/shared.module';
+
+
+@NgModule( {
   imports: [
+    SharedModule,
     CommonModule,
     FormsModule,
     IonicModule,
     AboutUsPageRoutingModule
   ],
   declarations: [AboutUsPage]
-})
-export class AboutUsPageModule {}
+} )
+export class AboutUsPageModule { }

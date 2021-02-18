@@ -35,6 +35,40 @@ export class HelperService {
           message: 'Please enter only number value.'
         }
       ],
+      password: [
+        { type: 'required', message: 'The Phone number is required.' },
+        {
+          type: 'minlength',
+          message: 'The phone number should be minimum 4 digit long.'
+        },
+        {
+          type: 'maxlength',
+          message: 'The phone number should be at least 4 digit long.'
+        },
+        {
+          type: 'pattern',
+          message: 'Please enter only number value.'
+        }
+      ],
+      cpassword: [
+        { type: 'required', message: 'The Phone number is required.' },
+        {
+          type: 'minlength',
+          message: 'The phone number should be minimum 4 digit long.'
+        },
+        {
+          type: 'maxlength',
+          message: 'The phone number should be at least 4 digit long.'
+        },
+        {
+          type: 'pattern',
+          message: 'Please enter only number value.'
+        },
+        {
+          type: 'mustMatch',
+          message: 'The confirm password not match.'
+        }
+      ],
       buildingAddress: [
         { type: 'required', message: 'Building address is required.' }
       ],
@@ -46,19 +80,6 @@ export class HelperService {
       username: [
         { type: 'required', message: 'User name is required.' },
         { type: 'pattern', message: 'Please enter a valid user name.' }
-      ],
-
-      password: [
-        { type: 'required', message: 'Password is required.' },
-        {
-          type: 'minlength',
-          message: 'Password must be at least 5 characters long.'
-        },
-        {
-          type: 'pattern',
-          message:
-            'Your password must contain at least one uppercase, one lowercase, and one number.'
-        }
       ]
     };
   }

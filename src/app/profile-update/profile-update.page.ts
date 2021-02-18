@@ -61,7 +61,7 @@ export class ProfileUpdatePage implements OnInit {
 
   validateSubmitBtn=true;
 
-  url: any='https://www.hindusthan.org/accportal/upload.php';
+  url: any='https://www.hindusthan.org/accportal/profile_update.php';
   // url: any='http://localhost:9041/v1/api/user/file-testing';
 
   task_detail_url: any='task_details.php?task_id=';
@@ -137,13 +137,15 @@ export class ProfileUpdatePage implements OnInit {
 
     this.fullData=[];
 
-    /*this.fullData=[{
-      image_path: "../../assets/img1.png",
-      name: "file1",
-      width: "",
-      height: "",
-      length: "ft"
-    }];*/
+    this.fullData=[{
+      user_id: this.userInfo.user_id,
+      user_name: this.userInfo.name,
+      email: this.userInfo.email,
+      mobile: this.userInfo.mobile,
+      address: this.userInfo.address,
+      image_path: ( this.userInfo.profile_pic )? this.userInfo.profile_pic:'../../assets/sample-profile.png'
+    }];
+    // image_path: '../../assets/profile.png'
 
 
 
@@ -228,8 +230,6 @@ export class ProfileUpdatePage implements OnInit {
 
       this.crop.crop( imagePath, { quality: 100, targetWidth: -1, targetHeight: -1 } ).then( async ( newImage ) => {
 
-
-        alert( `newImage=>${newImage}` );
         imagePath=await newImage
         if ( this.plt.is( 'android' )&&sourceType===this.camera.PictureSourceType.PHOTOLIBRARY ) {
           this.filePath.resolveNativePath( imagePath ).then( filePath => {
@@ -314,18 +314,22 @@ export class ProfileUpdatePage implements OnInit {
       const filePath=this.file.dataDirectory+name;
       const resPath=this.pathForImage( filePath );
 
+      let user_info=this.fullData[0];
       const newEntry={
         name,
         image_path: resPath,
-        width: '',
-        height: '',
-        length: 'ft',
+        user_name: user_info.user_name,
+        user_id: user_info.user_id,
+        email: user_info.email,
+        phone: user_info.phone,
+        address: user_info.address,
         filePath
       };
 
 
       // this.fullData=[newEntry, ...this.fullData];
 
+      this.fullData=[];
       this.fullData.push( newEntry );
       this.checkEmptyValue();
       this.ref.detectChanges(); // trigger change detection cycle
@@ -341,13 +345,13 @@ export class ProfileUpdatePage implements OnInit {
 
       const imgData=new FormData();
 
-      imgData.append( 'file', imgEntry.name );
-      imgData.append( 'width', imgEntry.width );
-      imgData.append( 'height', imgEntry.height );
-      imgData.append( 'length', imgEntry.length );
-      imgData.append( 'user_id', this.userInfo.user_id );
-      imgData.append( 'mobile', this.userInfo.mobile );
-      imgData.append( 'task_id', this.task_id );
+      // imgData.append( 'file', imgBlob,imgEntry.name );
+      imgData.append( 'file', 'file.name' );
+      imgData.append( 'name', imgEntry.user_name );
+      imgData.append( 'phone', imgEntry.phone );
+
+      imgData.append( 'address', imgEntry.address );
+      imgData.append( 'user_id', imgEntry.user_id );
 
 
       const loading=await this.loadingController.create();
@@ -357,6 +361,11 @@ export class ProfileUpdatePage implements OnInit {
       alert( 'url' )
       alert( this.url )
       await this.http.post( this.url, imgData ).pipe( finalize( () => {
+
+        this.loginErr={
+          errStatus: true,
+          msg: 'You have update your profile successfully.'
+        };
         loading.dismiss();
       } )
       ).subscribe( async ( res: any ) => {
@@ -407,14 +416,19 @@ export class ProfileUpdatePage implements OnInit {
             const imgBlob=new Blob( [reader.result], {
               type: file.type
             } );
+
+
+
             imgData.append( 'file', imgBlob, file.name );
-            imgData.append( 'width', imgEntry.width );
-            imgData.append( 'height', imgEntry.height );
-            imgData.append( 'length', imgEntry.length );
-            imgData.append( 'user_id', this.userInfo.user_id );
-            imgData.append( 'mobile', this.userInfo.mobile );
-            imgData.append( 'task_id', this.task_id );
+            imgData.append( 'name', imgEntry.user_name );
+            imgData.append( 'phone', imgEntry.phone );
+            // imgData.append( 'email', imgEntry.email );
+            imgData.append( 'address', imgEntry.address );
+            imgData.append( 'user_id', imgEntry.user_id );
+
           };
+
+          alert( `file=>${file}` );
           reader.readAsArrayBuffer( file );
           const loading=await this.loadingController.create();
           await loading.present();
@@ -425,7 +439,10 @@ export class ProfileUpdatePage implements OnInit {
             if ( res.status ) {
               this.incrLen++;
               // this.incrLen=this.incrLen;
-              await this.deleteFileFromLocalStorage( imgEntry );
+
+              // if ( entry.length>0 ) {
+              //   await this.deleteFileFromLocalStorage( imgEntry );
+              // }
               await this.uploadImageData();
             } else {
               this.presentToast( 'File upload failed.' );
@@ -440,16 +457,17 @@ export class ProfileUpdatePage implements OnInit {
 
     } else {
       if ( this.incrLen===this.arrLen ) {
-        this.fullData=[];
-        const loading=await this.loadingCtrl.create();
-        await loading.present();
 
-        this.route.navigate( ['/task-complete/'+this.task_id+'/'+this.arrLen] )
-          .then( async () => {
-            await loading.dismiss();
+        this.loginErr={
+          errStatus: true,
+          msg: 'You have update your profile successfully.'
+        };
 
-            return;
-          } );
+        let user=this.fullData[0];
+        localStorage.setItem( 'userInfo', JSON.stringify( user ) );
+
+        
+
 
       }
     }
@@ -493,7 +511,7 @@ export class ProfileUpdatePage implements OnInit {
 
       this.file.removeFile( correctPath, imgEntry.name ).then( res => {
         this.ref.detectChanges(); // trigger change detection cycle
-        this.presentToast( 'File removed.' );
+        // this.presentToast( 'File removed.' );
       }, err => alert( 'local file delete error :'+JSON.stringify( err ) ) );
     }, err => alert( 'storage file error: '+JSON.stringify( err ) ) );
   }
@@ -532,7 +550,7 @@ export class ProfileUpdatePage implements OnInit {
   checkEmptyValue() {
     let count=0;
     this.fullData.map( ( e, i ) => {
-      if ( !e.width||!e.height||!e.length ) {
+      if ( !e.user_name||!e.email||!e.mobile||!e.address ) {
         count++;
       }
     } );

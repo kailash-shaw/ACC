@@ -1,3 +1,19 @@
+@mixin tab {
+    @media screen and (min-width: 768px) {
+        @content;
+    }
+}
+@mixin smart-phone {
+    @media screen and (max-width: 576px) {
+        @content;
+    }
+}
+@mixin phone {
+    @media screen and (max-width: 480px) {
+        @content;
+    }
+}
+
 .tophold {
     width: 100%;
     margin: 0px auto 0 auto;
@@ -25,4 +41,32 @@
 .hamburg img {
     width: 100%;
     height: auto;
+}
+
+.topheading {
+    text-align: center;
+    font-family: "Poppins", sans-serif;
+    padding: 0px;
+    color: #6d6e71;
+    width: 168px;
+    font-size: 20px;
+    position: absolute;
+    top: 16px;
+    left: 111px;
+    font-weight: 500;
+    @include tab {
+        left: 43%;
+    }
+}
+
+.cms-txtcontent {
+    font-family: "Poppins", sans-serif;
+    font-size: 18px;
+    font-weight: 300;
+    color: #0c0c0c;
+    padding: 10px;
+}
+
+.cms-txtcontent p {
+    margin: 0 0 10px;
 }

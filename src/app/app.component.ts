@@ -24,6 +24,10 @@ export class AppComponent implements OnInit {
       url: '/profile-update'
     },
     {
+      title: 'Change Password',
+      url: '/password-changed'
+    },
+    {
       title: 'Work History',
       url: '/work-history'
     },
@@ -46,6 +50,7 @@ export class AppComponent implements OnInit {
 
   userInfo: any;
   userName: any;
+  userImage: any="../assets/sample-profile.png";
   // public labels=['Help', 'About ACC'];
   @ViewChild( IonRouterOutlet ) routerOutlet: IonRouterOutlet;
 
@@ -119,6 +124,10 @@ export class AppComponent implements OnInit {
       this.userInfo=JSON.parse( userData );
 
       this.userName=this.userInfo.name;
+
+      if ( this.userInfo.profile_pic ) {
+        this.userImage=this.userInfo.profile_pic;
+      }
     }
     /*const path=window.location.pathname.split( 'folder/' )[1];
     if ( path!==undefined ) {
