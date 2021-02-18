@@ -7,6 +7,8 @@ import { MenuController } from '@ionic/angular';
 
 import { NetworkService, ConnectionStatus } from './services/offline/network.service';
 
+import { EventsService } from './services/events.service';
+
 
 @Component( {
   selector: 'app-root',
@@ -66,7 +68,7 @@ export class AppComponent implements OnInit {
 
     private toast: ToastController,
 
-
+    public events: EventsService,
 
 
   ) {
@@ -118,6 +120,41 @@ export class AppComponent implements OnInit {
 
   ngOnInit() {
 
+
+
+
+    this.userInfoData();
+
+
+    this.events.getObservable().subscribe( ( data ) => {
+      console.log( "Data received:", data );
+      this.userInfoData();
+      /* this.reviewerService.getReviewer( data.userId ).snapshotChanges().subscribe( res => {
+         this.userProfile=res.payload.toJSON();
+       } );*/
+    } )
+
+  }
+
+  async rootRedirection( url, i ) {
+    /* if ( this.network.getCurrentNetworkStatus()==ConnectionStatus.Offline ) {
+       if ( url==='jobs' ) {
+         // return true;
+       } else {
+         alert( 'You are offline' );
+         return false;
+       }
+     }*/
+
+    this.selectedIndex=i;
+    const loading=await this.loadingCtrl.create();
+    await loading.present();
+    if ( this.router.navigate( ['/'+url] ) ) {
+      await loading.dismiss();
+    }
+  }
+
+  userInfoData() {
     let userData=localStorage.getItem( "userInfo" );
     if ( userData ) {
 
@@ -128,26 +165,6 @@ export class AppComponent implements OnInit {
       if ( this.userInfo.profile_pic ) {
         this.userImage=this.userInfo.profile_pic;
       }
-    }
-    /*const path=window.location.pathname.split( 'folder/' )[1];
-    if ( path!==undefined ) {
-      this.selectedIndex=this.appPages.findIndex( page => page.title.toLowerCase()===path.toLowerCase() );
-    }*/
-  }
-
-  async rootRedirection( url ) {
-    /* if ( this.network.getCurrentNetworkStatus()==ConnectionStatus.Offline ) {
-       if ( url==='jobs' ) {
-         // return true;
-       } else {
-         alert( 'You are offline' );
-         return false;
-       }
-     }*/
-    const loading=await this.loadingCtrl.create();
-    await loading.present();
-    if ( this.router.navigate( ['/'+url] ) ) {
-      await loading.dismiss();
     }
   }
 

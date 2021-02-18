@@ -24,8 +24,9 @@
   <div class="mainframe2">
 
     <div class="roundtop">
-      <ion-label color="danger" *ngIf='loginErr.errStatus'>{{loginErr.msg}}</ion-label>
+
       <form class="passwordform" [formGroup]="validationsForm" (ngSubmit)="onSubmit(validationsForm.value)">
+        <ion-label color="danger" *ngIf='loginErr.errStatus'>{{loginErr.msg}}</ion-label>
         <div class="fullwidth pagetitle">Enter <span class="redtxt">4 digit</span> password</div>
         <div class="fullwidth pagesubtitle">Remember this password to login</div>
 

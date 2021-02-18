@@ -17,16 +17,11 @@
             </ion-col>
           </ion-row>
 
-          <!-- <ion-list-header>
-          
-          </ion-list-header>
-          <ion-note>Kailash Shaw</ion-note> -->
 
           <ion-menu-toggle auto-hide="true" *ngFor="let p of appPages; let i = index">
 
-            <ion-item (click)="rootRedirection(p.url)" routerDirection="root" [routerLink]="[p.url]" detail="false"
+            <ion-item (click)="rootRedirection(p.url,i)" routerDirection="root" [routerLink]="[p.url]" detail="false"
               [class.selected]="selectedIndex == i">
-              <!-- <ion-icon slot="start" [ios]="p.icon + '-outline'" [md]="p.icon + '-sharp'"></ion-icon> -->
               <ion-label>{{ p.title }}</ion-label>
             </ion-item>
           </ion-menu-toggle>
@@ -45,7 +40,7 @@
 
           <ion-menu-toggle auto-hide="true" *ngFor="let p of unAuthorizePages; let i = index">
 
-            <ion-item (click)="rootRedirection(p.url)" routerDirection="root" [routerLink]="[p.url]" detail="false"
+            <ion-item (click)="rootRedirection(p.url,i)" routerDirection="root" [routerLink]="[p.url]" detail="false"
               [class.selected]="selectedIndex == i">
               <ion-label>{{ p.title }}</ion-label>
             </ion-item>

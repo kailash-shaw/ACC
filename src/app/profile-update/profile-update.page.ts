@@ -40,6 +40,7 @@ import { ApiService } from '../services/api.service';
 
 import { NetworkService, ConnectionStatus } from '../services/offline/network.service';
 
+import { EventsService } from '../services/events.service';
 
 @Component( {
   selector: 'app-profile-update',
@@ -122,7 +123,9 @@ export class ProfileUpdatePage implements OnInit {
     private plt: Platform,
     private loadingController: LoadingController,
     private ref: ChangeDetectorRef,
-    private filePath: FilePath
+    private filePath: FilePath,
+
+    private events: EventsService
   ) { }
 
   async ngOnInit() {
@@ -321,7 +324,7 @@ export class ProfileUpdatePage implements OnInit {
         user_name: user_info.user_name,
         user_id: user_info.user_id,
         email: user_info.email,
-        phone: user_info.phone,
+        mobile: user_info.mobile,
         address: user_info.address,
         filePath
       };
@@ -407,53 +410,81 @@ export class ProfileUpdatePage implements OnInit {
     if ( this.incrLen<this.arrLen ) {
 
       const imgEntry=this.fullData[this.incrImg];
+      if ( imgEntry.filePath ) {
+        await this.file.resolveLocalFilesystemUrl( imgEntry.filePath ).then( async entry => {
+          await ( entry as FileEntry ).file( async file => {
+            const reader=new FileReader();
+            const imgData=new FormData();
+            reader.onloadend=async () => {
+              const imgBlob=new Blob( [reader.result], {
+                type: file.type
+              } );
 
-      await this.file.resolveLocalFilesystemUrl( imgEntry.filePath ).then( async entry => {
-        await ( entry as FileEntry ).file( async file => {
-          const reader=new FileReader();
-          const imgData=new FormData();
-          reader.onloadend=async () => {
-            const imgBlob=new Blob( [reader.result], {
-              type: file.type
+              imgData.append( 'file', imgBlob, file.name );
+              imgData.append( 'name', imgEntry.user_name );
+              imgData.append( 'mobile', imgEntry.mobile );
+              // imgData.append( 'email', imgEntry.email );
+              imgData.append( 'address', imgEntry.address );
+              imgData.append( 'user_id', imgEntry.user_id );
+
+            };
+
+            // alert( `file=>${file}` );
+            reader.readAsArrayBuffer( file );
+            const loading=await this.loadingController.create();
+            await loading.present();
+            await this.http.post( this.url, imgData ).pipe( finalize( () => {
+              loading.dismiss();
+            } )
+            ).subscribe( async ( res: any ) => {
+              if ( res.status ) {
+                this.incrLen++;
+                // this.incrLen=this.incrLen;
+
+                // if ( entry.length>0 ) {
+                //   await this.deleteFileFromLocalStorage( imgEntry );
+                // }
+                await this.uploadImageData();
+                let data=res.detail[0];
+                this.setData( data )
+              } else {
+                this.presentToast( 'File upload failed.' );
+              }
             } );
-
-
-
-            imgData.append( 'file', imgBlob, file.name );
-            imgData.append( 'name', imgEntry.user_name );
-            imgData.append( 'phone', imgEntry.phone );
-            // imgData.append( 'email', imgEntry.email );
-            imgData.append( 'address', imgEntry.address );
-            imgData.append( 'user_id', imgEntry.user_id );
-
-          };
-
-          alert( `file=>${file}` );
-          reader.readAsArrayBuffer( file );
-          const loading=await this.loadingController.create();
-          await loading.present();
-          await this.http.post( this.url, imgData ).pipe( finalize( () => {
-            loading.dismiss();
-          } )
-          ).subscribe( async ( res: any ) => {
-            if ( res.status ) {
-              this.incrLen++;
-              // this.incrLen=this.incrLen;
-
-              // if ( entry.length>0 ) {
-              //   await this.deleteFileFromLocalStorage( imgEntry );
-              // }
-              await this.uploadImageData();
-            } else {
-              this.presentToast( 'File upload failed.' );
-            }
           } );
-        } );
-      } )
-        .catch( err => {
+        } ).catch( err => {
           this.presentToast( 'Error while reading file.' );
         } );
 
+      } else {
+        const imgData=new FormData();
+        imgData.append( 'name', imgEntry.user_name );
+        imgData.append( 'mobile', imgEntry.mobile );
+        // imgData.append( 'email', imgEntry.email );
+        imgData.append( 'address', imgEntry.address );
+        imgData.append( 'user_id', imgEntry.user_id );
+
+        const loading=await this.loadingController.create();
+        await loading.present();
+        await this.http.post( this.url, imgData ).pipe( finalize( () => {
+          loading.dismiss();
+        } )
+        ).subscribe( async ( res: any ) => {
+          if ( res.status ) {
+            this.incrLen++;
+            // this.incrLen=this.incrLen;
+
+            // if ( entry.length>0 ) {
+            //   await this.deleteFileFromLocalStorage( imgEntry );
+            // }
+            await this.uploadImageData();
+            let data=res.detail[0];
+            this.setData( data )
+          } else {
+            this.presentToast( 'Profile data update error.' );
+          }
+        } );
+      }
 
     } else {
       if ( this.incrLen===this.arrLen ) {
@@ -462,12 +493,6 @@ export class ProfileUpdatePage implements OnInit {
           errStatus: true,
           msg: 'You have update your profile successfully.'
         };
-
-        let user=this.fullData[0];
-        localStorage.setItem( 'userInfo', JSON.stringify( user ) );
-
-        
-
 
       }
     }
@@ -560,5 +585,10 @@ export class ProfileUpdatePage implements OnInit {
     } else {
       this.validateSubmitBtn=false;
     }
+  }
+
+  setData( data ) {
+    localStorage.setItem( "userInfo", JSON.stringify( data ) );
+    this.events.publishSomeData( data )
   }
 }
