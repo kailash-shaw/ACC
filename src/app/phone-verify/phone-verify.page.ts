@@ -5,7 +5,7 @@ import { MenuController } from '@ionic/angular';
 
 import { ApiService } from '../services/api.service';
 import { HelperService } from '../services/helper.service';
-
+import { EventsService } from '../services/events.service';
 
 @Component( {
   selector: 'app-phone-verify',
@@ -30,7 +30,8 @@ export class PhoneVerifyPage implements OnInit {
     private helperService: HelperService,
     public formBuilder: FormBuilder,
     private router: Router,
-    public route: ActivatedRoute
+    public route: ActivatedRoute,
+    private events: EventsService
   ) {
     /*this.route.queryParams.subscribe( params => {
       if ( this.router.getCurrentNavigation().extras.state ) {
@@ -127,6 +128,8 @@ export class PhoneVerifyPage implements OnInit {
           localStorage.setItem( 'authMenu', 'authenticated' );
           localStorage.setItem( 'userInfo', JSON.stringify( user ) );
           localStorage.setItem( 'user_id', user.user_id );
+
+          this.setData( user );
           this.router.navigate( ['/jobs'] );
         } else {
           alert( res.message );
@@ -167,5 +170,10 @@ export class PhoneVerifyPage implements OnInit {
     else {
       return 0;
     }
+  }
+
+  setData( data ) {
+    localStorage.setItem( "userInfo", JSON.stringify( data ) );
+    this.events.publishSomeData( data )
   }
 }
