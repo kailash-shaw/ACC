@@ -42,7 +42,8 @@
       <ion-title size="large" color="medium" class="ion-text-lg-center">Task Summary</ion-title>
     </div>
 
-    <div class="taskbox" *ngFor="let p of jobDetail; let i = index">
+    <div class="taskbox" *ngFor="let p of jobDetail; let i = index" (click)="rootRedirection(p.task_id)"
+      routerDirection="root">
       <div class="tasktop">
         <div class="tasktitle">{{ p.task_heading }}</div>
         <div class="taskback"><img src="../../assets/task-list/Frame 9.svg" alt="" /></div>

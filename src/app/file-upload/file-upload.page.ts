@@ -137,6 +137,13 @@ export class FileUploadPage implements OnInit {
       width: "",
       height: "",
       length: "ft"
+    },
+    {
+      image_path: "../../assets/img1.png",
+      name: "file1",
+      width: "",
+      height: "",
+      length: "in"
     }];*/
 
 
@@ -354,7 +361,7 @@ export class FileUploadPage implements OnInit {
   async uploadImageData() {
     if ( this.incrLen<this.arrLen ) {
 
-      const imgEntry=this.fullData[this.incrImg];
+      const imgEntry=this.fullData[this.incrLen];
 
       await this.file.resolveLocalFilesystemUrl( imgEntry.filePath ).then( async entry => {
         await ( entry as FileEntry ).file( async file => {
@@ -474,7 +481,6 @@ export class FileUploadPage implements OnInit {
 
   /***:- update array -:***/
   async updateOpt( e, index, type ) {
-
     this.fullData=await this.fullData.map( ( val, i ) => {
       if ( i==index ) {
         val[type]=e.detail.value;
@@ -482,7 +488,6 @@ export class FileUploadPage implements OnInit {
       return val;
     } );
     this.checkEmptyValue();
-    console.log( this.fullData );
   }
 
 

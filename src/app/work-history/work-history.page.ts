@@ -102,7 +102,7 @@ export class WorkHistoryPage implements OnInit {
     if ( this.network.getCurrentNetworkStatus()!=ConnectionStatus.Offline ) {
       const loading=await this.loadingCtrl.create();
       await loading.present();
-      if ( this.router.navigate( ['/file-upload/'+url] ) ) {
+      if ( this.router.navigate( ['/task-detail/'+url] ) ) {
         await loading.dismiss();
       }
     } else {
@@ -195,6 +195,7 @@ export class WorkHistoryPage implements OnInit {
       event.target.complete();
     }, 5000 );
   }
+
 
 
 }

@@ -39,6 +39,7 @@
 
     <ion-label color="danger" *ngIf='loginErr.errStatus'>{{loginErr.msg}}</ion-label>
 
+
     <div class="passwordform">
 
 
@@ -52,6 +53,7 @@
         </ion-row>
         <div class="clear"></div>
       </div>
+
     </div>
 
 
@@ -59,7 +61,9 @@
     <div *ngIf="fullData.length>0">
 
 
-      <ion-slides [options]="slideOpts">
+      <!-- <ion-slides pager="true" [options]="slideOpts"> -->
+      <ion-slides pager="true"
+        [options]="{pagination: { el: '.swiper-pagination', type: 'bullets', clickable: true}, initialSlide: 0, centeredSlides: true}">
         <ion-slide *ngFor="let p of fullData; let i = index">
           <div class="imgbox">
             <div class="imgtop">
@@ -117,7 +121,7 @@
                 </ion-col>
                 <ion-col size="3" offset="1">
                   <div>
-                    <ion-select (ionChange)="updateOpt($event,i,'lenght')" value="{{ p.length==''?'ft':p.length }}"
+                    <ion-select (ionChange)="updateOpt($event,i,'length')" value="{{ p.length==''?'ft':p.length }}"
                       okText="Okay" cancelText="Dismiss" required>
                       <ion-select-option value="ft">Ft</ion-select-option>
                       <ion-select-option value="in">In</ion-select-option>
@@ -276,8 +280,10 @@
 
 
 
-
+      <ion-label class="value-check-text" color="danger" *ngIf='validateSubmitBtn'>Please fill up all the values.
+      </ion-label>
       <ion-row>
+
         <ion-col size="4" offset="1">
           <div class="cancelButtonwrap">
             <ion-button type="submit" [routerLink]="['/task-list/',job_type]">Cancel</ion-button>

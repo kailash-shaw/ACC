@@ -3,12 +3,14 @@ import {
   OnInit,
 } from '@angular/core';
 import {
-  AlertController
+  AlertController, LoadingController
 } from '@ionic/angular';
 
-import { ActivatedRoute } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
 
 import { ApiService } from '../services/api.service';
+
+import { NetworkService, ConnectionStatus } from '../services/offline/network.service';
 
 @Component( {
   selector: 'app-task-complete',
@@ -32,7 +34,10 @@ export class TaskCompletePage implements OnInit {
   constructor(
     private activatedRoute: ActivatedRoute,
     public alertCtrl: AlertController,
-    private api: ApiService
+    private api: ApiService,
+    private router: Router,
+    private network: NetworkService,
+    private loadingCtrl: LoadingController,
 
   ) { }
 
@@ -54,5 +59,18 @@ export class TaskCompletePage implements OnInit {
       this.jobDetail=await res.detail;
     },
       err => alert( 'ngOnInit:=>'+JSON.stringify( err ) ) );
+  }
+
+  async rootRedirection( url ) {
+    if ( this.network.getCurrentNetworkStatus()!=ConnectionStatus.Offline ) {
+      const loading=await this.loadingCtrl.create();
+      await loading.present();
+      if ( this.router.navigate( ['/task-detail/'+url] ) ) {
+        await loading.dismiss();
+      }
+    } else {
+      alert( 'You are offline' );
+      return false;
+    }
   }
 }

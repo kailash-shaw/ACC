@@ -82,7 +82,8 @@
 
       <!-- <div class="taskbox" (click)="rootRedirection(p.task_id)" routerDirection="root"
         *ngFor="let p of jobsData; let i = index"> -->
-      <div class="taskbox" *ngFor="let p of jobsData; let i = index">
+      <div class="taskbox" *ngFor="let p of jobsData; let i = index" (click)="rootRedirection(p.task_id)"
+        routerDirection="root">
 
         <!-- <div *ngIf="isItemAvailable"> -->
         <div class="tasktop">

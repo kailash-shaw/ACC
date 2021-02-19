@@ -267,6 +267,24 @@ html {
     padding-top: 3px;
     color: #6d6e71;
 }
+.value-check-text {
+    margin-left: 36px;
+}
+
+:host ::ng-deep .swiper-pagination {
+    bottom: 1%;
+    .swiper-pagination-bullet {
+        --bullet-background: #fcb2b2;
+        width: 20px;
+        height: 20px;
+    }
+
+    .swiper-pagination-bullet-active {
+        width: 20px;
+        height: 20px;
+        --bullet-background-active: #ee3425;
+    }
+}
 
 ion-slides {
     ion-slide {

@@ -18,7 +18,7 @@ import { EventsService } from './services/events.service';
 export class AppComponent implements OnInit {
   lastTimeBackPress=0;
   timePeriodToExit=2000;
-  public selectedIndex=0;
+  public selectedIndex;
 
   public appPages=[
     {
@@ -28,6 +28,10 @@ export class AppComponent implements OnInit {
     {
       title: 'Change Password',
       url: '/password-changed'
+    },
+    {
+      title: 'My Tasks',
+      url: '/jobs'
     },
     {
       title: 'Work History',

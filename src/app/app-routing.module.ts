@@ -46,10 +46,15 @@ const routes: Routes=[
     canActivate: [CheckLoginService],
     loadChildren: () => import( './file-upload/file-upload.module' ).then( m => m.FileUploadPageModule )
   },
+
   {
     path: 'task-complete/:task_id/:file_count',
     canActivate: [CheckLoginService],
     loadChildren: () => import( './task-complete/task-complete.module' ).then( m => m.TaskCompletePageModule )
+  },
+  {
+    path: 'task-detail/:task_id',
+    loadChildren: () => import( './task-detail/task-detail.module' ).then( m => m.TaskDetailPageModule )
   },
   {
     path: 'profile-update',
@@ -67,8 +72,9 @@ const routes: Routes=[
   },
   {
     path: 'password-changed',
-    loadChildren: () => import('./password-changed/password-changed.module').then( m => m.PasswordChangedPageModule)
+    loadChildren: () => import( './password-changed/password-changed.module' ).then( m => m.PasswordChangedPageModule )
   },
+
 
 ];
 

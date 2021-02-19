@@ -266,6 +266,7 @@ export class ProfileUpdatePage implements OnInit {
           this.copyFileToLocalDir( correctPath, currentName, newFileName );
         }
 
+        this.checkEmptyValue();
       },
         error => console.error( 'Error cropping image', error )
       );
@@ -447,6 +448,7 @@ export class ProfileUpdatePage implements OnInit {
                 await this.uploadImageData();
                 let data=res.detail[0];
                 this.setData( data )
+                alert( 'You have update your profile successfully.' );
               } else {
                 this.presentToast( 'File upload failed.' );
               }
@@ -480,6 +482,8 @@ export class ProfileUpdatePage implements OnInit {
             await this.uploadImageData();
             let data=res.detail[0];
             this.setData( data )
+            alert( 'You have update your profile successfully.' );
+
           } else {
             this.presentToast( 'Profile data update error.' );
           }
