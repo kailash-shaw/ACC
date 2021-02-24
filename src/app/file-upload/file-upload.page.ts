@@ -131,7 +131,7 @@ export class FileUploadPage implements OnInit {
 
     this.fullData=[];
 
-    /*this.fullData=[{
+    this.fullData=[{
       image_path: "../../assets/img1.png",
       name: "file1",
       width: "",
@@ -144,7 +144,7 @@ export class FileUploadPage implements OnInit {
       width: "",
       height: "",
       length: "in"
-    }];*/
+    }];
 
 
 

@@ -268,20 +268,20 @@ html {
     color: #6d6e71;
 }
 .value-check-text {
-    margin-left: 36px;
+    margin: 20px;
 }
 
 :host ::ng-deep .swiper-pagination {
     bottom: 1%;
     .swiper-pagination-bullet {
-        --bullet-background: #fcb2b2;
-        width: 20px;
-        height: 20px;
+        --bullet-background: #fd9b9b;
+        width: 10px;
+        height: 10px;
     }
 
     .swiper-pagination-bullet-active {
-        width: 20px;
-        height: 20px;
+        width: 10px;
+        height: 10px;
         --bullet-background-active: #ee3425;
     }
 }

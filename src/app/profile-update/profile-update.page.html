@@ -71,13 +71,13 @@
                   </ion-item>
                   <ion-item>
                     <ion-label position="floating">Email</ion-label>
-                    <ion-input readonly disabled (ionChange)="updateOpt($event,i,'email')" value="{{ p.email }}"
-                      required>
+                    <ion-input (ionChange)="updateOpt($event,i,'email')" value="{{ p.email }}" required>
                     </ion-input>
                   </ion-item>
                   <ion-item>
                     <ion-label position="floating">Phone Number</ion-label>
-                    <ion-input type="number" (ionChange)="updateOpt($event,i,'mobile')" value="{{ p.mobile }}" required>
+                    <ion-input type="number" readonly disabled (ionChange)="updateOpt($event,i,'mobile')"
+                      value="{{ p.mobile }}" required>
                     </ion-input>
                   </ion-item>
                   <ion-item>
