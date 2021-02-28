@@ -57,7 +57,7 @@ export class FileUploadPage implements OnInit {
 
   validateSubmitBtn=true;
 
-  url: any='https://www.hindusthan.org/accportal/upload.php';
+  url: any='https://pinpoint21.com/vendorapp/upload.php';
   // url: any='http://localhost:9041/v1/api/user/file-testing';
 
   task_detail_url: any='task_details.php?task_id=';
@@ -131,20 +131,20 @@ export class FileUploadPage implements OnInit {
 
     this.fullData=[];
 
-    this.fullData=[{
-      image_path: "../../assets/img1.png",
-      name: "file1",
-      width: "",
-      height: "",
-      length: "ft"
-    },
-    {
-      image_path: "../../assets/img1.png",
-      name: "file1",
-      width: "",
-      height: "",
-      length: "in"
-    }];
+    /* this.fullData=[{
+       image_path: "../../assets/img1.png",
+       name: "file1",
+       width: "",
+       height: "",
+       length: "ft"
+     },
+     {
+       image_path: "../../assets/img1.png",
+       name: "file1",
+       width: "",
+       height: "",
+       length: "in"
+     }];*/
 
 
 
@@ -423,17 +423,19 @@ export class FileUploadPage implements OnInit {
   async deleteImage( index, imgEntry ) {
 
     const prompt=await this.alertCtrl.create( {
+      cssClass: 'alert_ctrl_class',
       header: 'Are you sure want to delete ?',
-      // message: this.address,
+      // message: 'Are you sure want to delete',
       buttons: [
         {
           text: 'No',
           role: 'cancel',
-          cssClass: 'secondary',
+          cssClass: 'no_btn_alt',
           handler: data => { }
         },
         {
           text: 'Yes',
+          cssClass: 'yes_btn_alt',
           handler: async data => {
             await this.deleteFileFromLocalStorage( imgEntry );
             this.fullData.splice( index, 1 );

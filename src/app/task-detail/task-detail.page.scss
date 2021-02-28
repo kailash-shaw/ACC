@@ -272,13 +272,13 @@ html {
     bottom: 1%;
     .swiper-pagination-bullet {
         --bullet-background: #fcb2b2;
-        width: 20px;
-        height: 20px;
+        width: 10px;
+        height: 10px;
     }
 
     .swiper-pagination-bullet-active {
-        width: 20px;
-        height: 20px;
+        width: 10px;
+        height: 10px;
         --bullet-background-active: #ee3425;
     }
 }
@@ -303,6 +303,9 @@ ion-slides {
                 // top: -64px;
                 padding: 10px;
                 text-align: left;
+                ion-row {
+                    padding: 10px;
+                }
                 ion-input {
                     margin-top: 6px;
                     border-radius: 4px;

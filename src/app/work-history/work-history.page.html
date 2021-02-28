@@ -35,7 +35,7 @@
 
 
         <!-- <input type="text" name="" placeholder="Search Task" (ionChange)="getItems($event)"> -->
-        <div class="searchimg" mat-raised-button (click)="picker.open()"><img src="../../assets/date_filter.svg"
+        <div class="searchimg" mat-raised-button (click)="filterDate()"><img src="../../assets/date_filter.svg"
             alt="" /></div>
         <!-- <div class="clear"></div> -->
       </div>
@@ -45,37 +45,24 @@
 
 
 
-      <div class="heading">
+      <div class="heading" *ngIf="fromDate && toDate">
         Showing result
-        <!-- <ion-label color="success">
-          {{range.value.start  }}
+        <ion-label color="success">
+          {{fromDate | date: 'dd/MM/yyyy'}}
         </ion-label>
         to
         <ion-label color="success">
-          {{ range.value.end }}
-        </ion-label> -->
+          {{toDate | date: 'dd/MM/yyyy'}}
+        </ion-label>
 
-        <mat-form-field appearance="fill" mat-raised-button>
-          <!-- <mat-label>Enter a date range</mat-label> -->
-          <mat-date-range-input [formGroup]="range" [rangePicker]="picker">
-            <input matStartDate formControlName="start" placeholder="Start date" (dateChange)="onChangeEvent($event)">
-            <input matEndDate formControlName="end" placeholder="End date" (dateChange)="onChangeEvent($event)">
-          </mat-date-range-input>
-          <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
-          <mat-date-range-picker #picker>
-
-          </mat-date-range-picker>
-
-          <mat-error *ngIf="range.controls.start.hasError('matStartDateInvalid')">Invalid start date</mat-error>
-          <mat-error *ngIf="range.controls.end.hasError('matEndDateInvalid')">Invalid end date</mat-error>
-        </mat-form-field>
-
+        <ion-button (click)="resetFilter()" expand="block" fill="clear" shape="round">
+          Reset Filter
+        </ion-button>
       </div>
 
-
-
-
-
+      <div class="heading" *ngIf="!fromDate && !toDate">
+        <ion-label color="success"></ion-label>
+      </div>
 
 
       <!-- <div class="taskbox" (click)="rootRedirection(p.task_id)" routerDirection="root"
@@ -97,9 +84,26 @@
 
         <div class="clear"></div>
       </div>
-      <div class="tasktop" *ngIf="isItemAvailable">
-        <div class="tasktitle">no data found</div>
 
+      <div class="taskbox" *ngIf="isItemAvailable">
+
+        <!-- <div *ngIf="isItemAvailable"> -->
+        <div class="tasktop">
+          <div class="tasktitle" style="width: 100%; text-align: center;">No data found</div>
+          <div class="taskback">
+            <!-- <img src="../../assets/task-list/Frame 9.svg" alt="" /> -->
+          </div>
+        </div>
+        <div class="tasktopbottom">
+          <div class="taskdelete">
+            <!-- <img src="../../assets/task-list/Vector.png" alt="" /> -->
+          </div>
+          <div class="taskaddr"></div>
+        </div>
+        <!-- </div> -->
+
+
+        <div class="clear"></div>
       </div>
 
     </div>
@@ -107,6 +111,47 @@
     <div class="apphold"><img src="../../assets/login/applogo.svg" alt="" /></div>
 
   </div>
+
+
+
+
+  <!--comment -->
+  <div #myModal id="myModal" class="modal">
+    <!-- Modal content -->
+    <div class="modal-content comment">
+      <!--<span class="close" (click)="closeModel()">&times;</span>-->
+      <h3>From</h3>
+      <ion-item>
+        <ion-datetime displayFormat="DD/MM/YYYY" placeholder="Select Date" [(ngModel)]="fromDate" required>
+        </ion-datetime>
+        <ion-icon slot="end" name="calendar-outline"></ion-icon>
+
+      </ion-item>
+
+      <p></p>
+
+      <h3>To</h3>
+      <ion-item>
+        <!-- <ion-label position="floating">DD/MM/YYYY</ion-label> -->
+        <ion-datetime displayFormat="DD/MM/YYYY" placeholder="Select Date" [(ngModel)]="toDate" required></ion-datetime>
+        <ion-icon slot="end" name="calendar-outline">21</ion-icon>
+      </ion-item>
+
+      <ion-label *ngIf="date_err" color="danger">You can select a maximum 6 months period.</ion-label>
+      <!-- <ion-textarea rows="7" cols="20" placeholder="Add your comment here" [(ngModel)]="comments"></ion-textarea> -->
+      <div class="action-btn">
+        <ion-icon color="danger" name="close-circle-outline" (click)="closeModel()"></ion-icon>
+        <ion-icon color="primary" name="checkmark-circle-outline" class="ion-float-right"
+          (click)="dateAdded(fromDate,toDate)">
+        </ion-icon>
+      </div>
+    </div>
+  </div>
+  <!-- end comment -->
+
+
+
+
 
 
   <!-- Custom Refresher Content -->

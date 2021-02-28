@@ -21,7 +21,8 @@
           <ion-item *ngFor="let p of jobsData; let i = index">
 
             <ion-button type="submit" (click)="rootRedirection(p.job_type)" routerDirection="root">
-              {{ p.job_type }}</ion-button>
+              {{ p.job_type }}
+            </ion-button>
           </ion-item>
 
           <ion-button type="submit" *ngIf="!jobsData">No Task Found</ion-button>

@@ -62,10 +62,23 @@
 
         <div class="clear"></div>
       </div>
-      <div class="tasktop" *ngIf="isItemAvailable">
-        <div class="tasktitle">no data found</div>
+      <!-- <div class="tasktop" *ngIf="isItemAvailable">
+        <div class="tasktitle">No data found</div>
 
+      </div> -->
+      <div class="taskbox" *ngIf="isItemAvailable" style="text-align: center;">
+        <div class="tasktop">
+          <div class="tasktitle" style="width: 100%;">No data found</div>
+          <!-- <div class="taskback">
+
+          </div> -->
+        </div>
+        <div class="tasktopbottom">
+
+          <div class="taskaddr"> </div>
+        </div>
       </div>
+
 
     </div>
 

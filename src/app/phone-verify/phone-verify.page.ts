@@ -161,10 +161,17 @@ export class PhoneVerifyPage implements OnInit {
     this.menuCtrl.swipeGesture( true );
   }
   otpController( event, next, prev ) {
-    if ( event.target.value.length<1&&prev ) {
-      prev.setFocus()
+
+    if ( event.target.value.length>1 ) {
+      alert( 'The Password should be one digit.' );
+      event.target.value='';
+      return 0;
     }
-    else if ( next&&event.target.value.length>0 ) {
+
+    if ( event.target.value.length<1&&prev ) {
+      prev.setFocus();
+    }
+    else if ( next&&event.target.value.length==1 ) {
       next.setFocus();
     }
     else {

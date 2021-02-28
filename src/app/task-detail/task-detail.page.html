@@ -2,7 +2,8 @@
   <ion-toolbar>
     <ion-toolbar>
       <ion-buttons slot="start">
-        <ion-button [routerLink]="['/task-list/',job_type]" expand="block" color="danger">
+        <!-- <ion-button [routerLink]="['/task-list/',job_type]" expand="block" color="danger"> -->
+        <ion-button [routerLink]="['/work-history']" expand="block" color="danger">
           <img src="../../assets/back_button.svg" alt="" />
         </ion-button>
 
@@ -78,49 +79,39 @@
             <div class="clear"></div>
 
 
+
             <ion-grid class="imgfrm">
+              <!-- <ion-row>
+                <ion-col size="12">
+                  <div>
+                    <ion-label>Image Name</ion-label>
+                  </div>
+                </ion-col>
+
+
+              </ion-row> -->
               <ion-row>
-                <ion-col size="4">
+                <ion-col size="3">
                   <div>
-                    <ion-label>Width</ion-label>
+                    <ion-label>Width :</ion-label>
                   </div>
                 </ion-col>
                 <ion-col>
                   <div>
-                    <ion-label>Height</ion-label>
+                    <ion-label><strong>{{ p.width }} {{ p.sqft }}</strong></ion-label>
                   </div>
                 </ion-col>
-                <ion-col>
-                  <div>
-                    <ion-label>Length</ion-label>
-                  </div>
-                </ion-col>
+
               </ion-row>
-
               <ion-row>
                 <ion-col size="3">
                   <div>
-                    <ion-input readonly (ionChange)="updateOpt($event,i,'width')" type="number" placeholder="width"
-                      value="{{ p.width }}" required>
-                    </ion-input>
+                    <ion-label>Height :</ion-label>
                   </div>
                 </ion-col>
-                <ion-col size="1">
-                  <div class="input-cross">
-                    <ion-label>x</ion-label>
-                  </div>
-                </ion-col>
-                <ion-col size="3">
+                <ion-col>
                   <div>
-                    <ion-input readonly (ionChange)="updateOpt($event,i,'height')" value="{{ p.height }}" type="number"
-                      placeholder="height" required></ion-input>
-                  </div>
-                </ion-col>
-                <ion-col size="3" offset="1">
-                  <div>
-
-                    <ion-input readonly (ionChange)="updateOpt($event,i,'height')" value="{{ p.sqft }}" type="text"
-                      placeholder="height" required></ion-input>
+                    <ion-label><strong>{{ p.height }} {{ p.sqft }}</strong></ion-label>
                   </div>
                 </ion-col>
               </ion-row>
@@ -131,6 +122,18 @@
 
       </ion-slides>
 
+
+
+      <ion-row>
+
+        <ion-col size="10" offset="1">
+
+          <div class="buttonwrap">
+            <ion-button [routerLink]="['/task-list/',job_type]" expand="block" type="submit" (click)="startUpload()">
+              Back to Task List</ion-button>
+          </div>
+        </ion-col>
+      </ion-row>
 
     </div>
 

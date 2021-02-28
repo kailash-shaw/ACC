@@ -51,8 +51,8 @@
               <!-- <div class="imgback"><img src="../../assets/cross.svg" alt="" (click)="deleteImage(i,p)" /></div> -->
 
               <div class="imgdelete" (click)="selectImage()">
-                <!-- <img src="../../assets/img1.png" alt="" /> -->
-                <img src="{{ p.image_path }}" alt="" />
+                <img *ngIf="p.image_path" src="{{ p.image_path }}" alt="" />
+                <img *ngIf="!p.image_path" src="../../assets/sample-profile.png" alt="" />
                 <!-- <div class="imgaddr">{{ p.name }}</div> -->
               </div>
 

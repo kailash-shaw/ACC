@@ -34,23 +34,23 @@
 
 
         <div class="passfrmfld">
-          <ion-input placeholder="*" class="x" #otp1 required="true" maxLength="1"
+          <ion-input placeholder="*" class="x" #otp1 required="true" maxLength="1" type="number"
             (keyup)="otpController($event,otp2,'')" formControlName="otp1">
           </ion-input>
 
         </div>
         <div class="passfrmfld">
-          <ion-input placeholder="*" class="x" #otp2 required="true" maxLength="1"
+          <ion-input placeholder="*" class="x" #otp2 required="true" maxLength="1" type="number"
             (keyup)="otpController($event,otp3,otp1)" formControlName="otp2">
           </ion-input>
         </div>
         <div class="passfrmfld">
-          <ion-input placeholder="*" class="x" #otp3 required="true" maxLength="1"
+          <ion-input placeholder="*" class="x" #otp3 required="true" maxLength="1" type="number"
             (keyup)="otpController($event,otp4,otp2)" formControlName="otp3">
           </ion-input>
         </div>
         <div class="passfrmfld">
-          <ion-input placeholder="*" class="x" #otp4 required="true" maxLength="1"
+          <ion-input placeholder="*" class="x" #otp4 required="true" maxLength="1" type="number"
             (keyup)="otpController($event,'',otp3)" formControlName="otp4">
           </ion-input>
         </div>

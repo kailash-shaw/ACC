@@ -8,8 +8,8 @@ import { WorkHistoryPageRoutingModule } from './work-history-routing.module';
 
 import { WorkHistoryPage } from './work-history.page';
 
-import { MaterialModule } from '../modules/material.module';
-import { MAT_FORM_FIELD_DEFAULT_OPTIONS } from '@angular/material/form-field';
+// import { MaterialModule } from '../modules/material.module';
+// import { MAT_FORM_FIELD_DEFAULT_OPTIONS } from '@angular/material/form-field';
 
 
 @NgModule( {
@@ -18,12 +18,10 @@ import { MAT_FORM_FIELD_DEFAULT_OPTIONS } from '@angular/material/form-field';
     FormsModule,
     ReactiveFormsModule,
     IonicModule,
-    MaterialModule,
     WorkHistoryPageRoutingModule
   ],
   declarations: [WorkHistoryPage],
   providers: [
-    { provide: MAT_FORM_FIELD_DEFAULT_OPTIONS, useValue: { appearance: 'fill' } },
   ]
 } )
 export class WorkHistoryPageModule { }

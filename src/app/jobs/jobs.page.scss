@@ -127,6 +127,11 @@ html {
     --border-radius: 4px;
 }
 
+.buttonwrap ion-item {
+    --border-color: transparent;
+    margin-bottom: 10px;
+}
+
 .topheading {
     text-align: center;
     font-family: "Poppins", sans-serif;

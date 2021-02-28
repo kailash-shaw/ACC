@@ -62,7 +62,7 @@ export class ProfileUpdatePage implements OnInit {
 
   validateSubmitBtn=true;
 
-  url: any='https://www.hindusthan.org/accportal/profile_update.php';
+  url: any='https://pinpoint21.com/vendorapp/profile_update.php';
   // url: any='http://localhost:9041/v1/api/user/file-testing';
 
   task_detail_url: any='task_details.php?task_id=';
@@ -140,14 +140,14 @@ export class ProfileUpdatePage implements OnInit {
 
     this.fullData=[];
 
-    this.fullData=[{
+    /*this.fullData=[{
       user_id: this.userInfo.user_id,
       user_name: this.userInfo.name,
       email: this.userInfo.email,
       mobile: this.userInfo.mobile,
       address: this.userInfo.address,
       image_path: ( this.userInfo.profile_pic )? this.userInfo.profile_pic:'../../assets/sample-profile.png'
-    }];
+    }];*/
     // image_path: '../../assets/profile.png'
 
 

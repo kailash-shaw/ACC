@@ -252,3 +252,72 @@ html {
 .example-form-field {
     margin-right: 20px;
 }
+
+/* The Modal (background) */
+.modal {
+    display: none;
+    /* Hidden by default */
+    position: fixed;
+    /* Stay in place */
+    z-index: 31;
+    /* Sit on top */
+    padding-top: 150px;
+    /* Location of the box */
+    left: 0;
+    top: 0;
+    width: 95%;
+    /* Full width */
+    height: 100%;
+    /* Full height */
+    overflow: auto;
+    /* Enable scroll if needed */
+    background-color: rgb(0, 0, 0);
+    /* Fallback color */
+    background-color: rgba(0, 0, 0, 0.7);
+}
+
+/* Modal Content */
+.modal-content {
+    background-color: #f5f3f3;
+    margin: auto;
+    padding: 7px;
+    border: 1px solid #888;
+
+    // box-shadow: 4px 6px #888888;
+    position: absolute;
+    width: 97%;
+    height: 300px;
+    left: 5px;
+    top: 91px;
+
+    background: #f5f3f3;
+    border-radius: 10px;
+
+    ion-item {
+        border-radius: 25px;
+    }
+}
+
+/* The Close Button */
+.close {
+    color: #aaaaaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.close:hover,
+.close:focus {
+    color: #000;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.action-btn {
+    // border-top: 1px solid coral;
+    padding-top: 24px;
+    ion-icon {
+        height: 25px;
+        width: 25px;
+    }
+}

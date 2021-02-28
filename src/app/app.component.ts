@@ -45,6 +45,10 @@ export class AppComponent implements OnInit {
 
   public unAuthorizePages=[
     {
+      title: 'Login',
+      url: '/login'
+    },
+    {
       title: 'Help',
       url: '/help'
     },

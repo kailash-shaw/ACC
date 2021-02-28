@@ -20,8 +20,8 @@ const httpOptions={
   providedIn: 'root'
 } )
 export class ApiService {
-  // https://www.hindusthan.org/accportal/mobilecheck.php
-  private BASE_URL='https://www.hindusthan.org/accportal/';
+  // https://pinpoint21.com/vendorapp/mobilecheck.php
+  private BASE_URL='https://pinpoint21.com/vendorapp/';
 
   constructor(
     private http: HttpClient,
