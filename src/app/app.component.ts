@@ -172,6 +172,8 @@ export class AppComponent implements OnInit {
 
       if ( this.userInfo.profile_pic ) {
         this.userImage=this.userInfo.profile_pic;
+      } else {
+        this.userImage="../assets/sample-profile.png";
       }
     }
   }

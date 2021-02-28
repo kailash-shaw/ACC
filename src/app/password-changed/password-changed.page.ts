@@ -30,7 +30,7 @@ export class PasswordChangedPage implements OnInit {
     public route: ActivatedRoute
   ) { }
 
-  apiUrl='profile_update.php';
+  apiUrl='password_change.php';
   validationsForm: FormGroup;
   validationMessages=this.helperService.validationMessage();
 

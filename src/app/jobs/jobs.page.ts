@@ -15,7 +15,7 @@ import { Router, ActivatedRoute } from '@angular/router';
   styleUrls: ['./jobs.page.scss'],
 } )
 export class JobsPage implements OnInit {
-  jobsData: any;
+  jobsData: any=[];
   userInfo: any;
 
   url: any='task.php';
@@ -54,6 +54,7 @@ export class JobsPage implements OnInit {
 
   async getJobsList() {
     await this.api.getApiData( `${this.url}?mobile=${this.userInfo.mobile}`, true ).then( async ( res: any ) => {
+
       this.jobsData=await res.detail;
     },
       err => alert( 'ngOnInit:=>'+JSON.stringify( err ) ) );

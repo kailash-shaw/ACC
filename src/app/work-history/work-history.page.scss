@@ -256,23 +256,15 @@ html {
 /* The Modal (background) */
 .modal {
     display: none;
-    /* Hidden by default */
     position: fixed;
-    /* Stay in place */
     z-index: 31;
-    /* Sit on top */
     padding-top: 150px;
-    /* Location of the box */
     left: 0;
     top: 0;
-    width: 95%;
-    /* Full width */
+    width: 100%;
     height: 100%;
-    /* Full height */
     overflow: auto;
-    /* Enable scroll if needed */
     background-color: rgb(0, 0, 0);
-    /* Fallback color */
     background-color: rgba(0, 0, 0, 0.7);
 }
 
@@ -320,4 +312,7 @@ html {
         height: 25px;
         width: 25px;
     }
+}
+.reset_btn {
+    text-transform: none;
 }

@@ -140,14 +140,14 @@ export class ProfileUpdatePage implements OnInit {
 
     this.fullData=[];
 
-    /*this.fullData=[{
+    this.fullData=[{
       user_id: this.userInfo.user_id,
       user_name: this.userInfo.name,
       email: this.userInfo.email,
       mobile: this.userInfo.mobile,
       address: this.userInfo.address,
       image_path: ( this.userInfo.profile_pic )? this.userInfo.profile_pic:'../../assets/sample-profile.png'
-    }];*/
+    }];
     // image_path: '../../assets/profile.png'
 
 
