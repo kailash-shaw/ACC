@@ -37,25 +37,6 @@
     </div>
 
 
-    <ion-label color="danger" *ngIf='loginErr.errStatus'>{{loginErr.msg}}</ion-label>
-
-    <!-- <div class="passwordform">
-
-
-
-      <div class="searchbox" [ngClass]="fullData.length==0? 'searchBoxEmpty' : ''" (click)="selectImage()">
-        <ion-row>
-          <ion-col size="12">
-            <ion-label>Add Photo</ion-label>
-            <div class="searchimg"><img src="../../assets/plus_add_btn.png" alt="" /></div>
-          </ion-col>
-        </ion-row>
-        <div class="clear"></div>
-      </div>
-    </div> -->
-
-
-
     <div *ngIf="fullData.length>0">
 
       <ion-slides pager="true"
@@ -63,22 +44,13 @@
         <ion-slide *ngFor="let p of fullData; let i = index">
           <div class="imgbox">
             <div class="imgtop">
-              <!-- <div class="imgback">
-                <img src="../../assets/cross.svg" alt="" />
-              </div> -->
-
               <div class="imgdelete">
-                <!-- <img src="../../assets/img1.png" alt="" /> -->
                 <img src="{{ p.image_path }}" alt="" (click)="picZoom(p.image_path, p.name)" />
                 <div class="imgaddr">{{ p.name }}</div>
               </div>
-
             </div>
 
-
             <div class="clear"></div>
-
-
 
             <ion-grid class="imgfrm">
               <!-- <ion-row>
@@ -117,26 +89,17 @@
               </ion-row>
             </ion-grid>
           </div>
-
         </ion-slide>
-
       </ion-slides>
 
-
-
       <ion-row>
-
         <ion-col size="10" offset="1">
-
           <div class="buttonwrap">
-            <ion-button [routerLink]="['/jobs']" expand="block" type="submit" (click)="startUpload()">
+            <ion-button [routerLink]="['/jobs']" expand="block" type="submit">
               Back to Task List</ion-button>
           </div>
         </ion-col>
       </ion-row>
-
     </div>
-
   </div>
-
 </ion-content>

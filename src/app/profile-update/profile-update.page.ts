@@ -148,31 +148,17 @@ export class ProfileUpdatePage implements OnInit {
       address: this.userInfo.address,
       image_path: ( this.userInfo.profile_pic )? this.userInfo.profile_pic:'../../assets/sample-profile.png'
     }];
-    // image_path: '../../assets/profile.png'
 
-
-
-    // await this.getJobDetail();
   }
-
-
-
-
 
 
   async getJobDetail() {
     await this.api.getApiData( `${this.task_detail_url}${this.task_id}`, true ).then( async ( res: any ) => {
-      // console.log( 'resres', res );
-
       this.jobDetail=await res.detail;
-
 
     },
       err => alert( 'ngOnInit:=>'+JSON.stringify( err ) ) );
   }
-
-
-
 
   pathForImage( img ) {
     if ( img===null ) {
