@@ -48,15 +48,17 @@
       <div class="heading" *ngIf="fromDate && toDate">
         Showing result
         <ion-label color="success">
-          {{fromDate | date: 'dd/MM/yyyy'}}
+          <!-- {{fromDate | date: 'dd/MM/yyyy'}} -->
+          {{fromDate}}
         </ion-label>
         to
         <ion-label color="success">
-          {{toDate | date: 'dd/MM/yyyy'}}
+          <!-- {{toDate | date: 'dd/MM/yyyy'}} -->
+          {{toDate}}
         </ion-label>
 
-        <ion-button (click)="resetFilter()" expand="block" fill="clear" shape="round" class="reset_btn">
-          Reset Filter
+        <ion-button (click)="resetFilter()" expand="block" fill="outline" shape="round" class="reset_btn">
+          Clear Filter
         </ion-button>
       </div>
 
@@ -73,9 +75,14 @@
         <!-- <div *ngIf="isItemAvailable"> -->
         <div class="tasktop">
           <div class="tasktitle">{{ p.task_heading }}</div>
-          <div class="taskback"><img src="../../assets/task-list/Frame 9.svg" alt="" /></div>
+          <div class="taskback">
+            <img src="../../assets/task-list/Frame 9.svg" alt="" />
+
+          </div>
         </div>
+
         <div class="tasktopbottom">
+          <ion-label color="success">{{ p.task_date  | date: 'dd/MM/yyyy' }}</ion-label>
           <div class="taskdelete"><img src="../../assets/task-list/Vector.png" alt="" /></div>
           <div class="taskaddr">{{ p.task_details }}</div>
         </div>
@@ -89,7 +96,8 @@
 
         <!-- <div *ngIf="isItemAvailable"> -->
         <div class="tasktop">
-          <div class="tasktitle" style="width: 100%; text-align: center;">No data found</div>
+          <div class="tasktitle" style="width: 100%; text-align: center;   font-family:  'Poppins', sans-serif; color:
+            #6d6e71; font-size: 15px;">No data found</div>
           <div class="taskback">
             <!-- <img src="../../assets/task-list/Frame 9.svg" alt="" /> -->
           </div>
@@ -122,8 +130,11 @@
       <!--<span class="close" (click)="closeModel()">&times;</span>-->
       <h3>From</h3>
       <ion-item>
-        <ion-datetime displayFormat="DD/MM/YYYY" placeholder="Select Date" [(ngModel)]="fromDate" required>
-        </ion-datetime>
+        <!-- <ion-datetime displayFormat="DD/MM/YYYY" value="fromDate | date: 'dd/MM/yyyy'" placeholder="Select Date"
+          [(ngModel)]="fromDate" required>
+        </ion-datetime> -->
+        <ion-input type="text" placeholder="Awesome Input" (click)="openCalendar('fromDate')" value="fromDate"
+          placeholder="Select Date" [(ngModel)]="fromDate" required></ion-input>
         <ion-icon slot="end" name="calendar-outline"></ion-icon>
 
       </ion-item>
@@ -132,12 +143,22 @@
 
       <h3>To</h3>
       <ion-item>
-        <!-- <ion-label position="floating">DD/MM/YYYY</ion-label> -->
-        <ion-datetime displayFormat="DD/MM/YYYY" placeholder="Select Date" [(ngModel)]="toDate" required></ion-datetime>
-        <ion-icon slot="end" name="calendar-outline">21</ion-icon>
+
+        <!-- <ion-datetime displayFormat="DD/MM/YYYY" value="toDate | date: 'dd/MM/yyyy'" placeholder="Select Date"
+          [(ngModel)]="toDate" required></ion-datetime> -->
+
+        <ion-input type="text" placeholder="Awesome Input" (click)="openCalendar('toDate')" value="toDate"
+          placeholder="Select Date" [(ngModel)]="toDate" required>
+        </ion-input>
+        <ion-icon slot="end" name="calendar-outline"></ion-icon>
       </ion-item>
 
-      <ion-label *ngIf="date_err" color="danger">You can select a maximum 6 months period.</ion-label>
+
+
+
+
+
+      <ion-label *ngIf="date_err" color="danger">{{ date_msg }}</ion-label>
       <!-- <ion-textarea rows="7" cols="20" placeholder="Add your comment here" [(ngModel)]="comments"></ion-textarea> -->
       <div class="action-btn">
         <ion-icon color="danger" name="close-circle-outline" (click)="closeModel()"></ion-icon>
@@ -148,10 +169,6 @@
     </div>
   </div>
   <!-- end comment -->
-
-
-
-
 
 
   <!-- Custom Refresher Content -->

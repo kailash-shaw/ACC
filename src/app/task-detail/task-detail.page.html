@@ -53,7 +53,7 @@
             <div class="clear"></div>
 
             <ion-grid class="imgfrm">
-              <!-- <ion-row>
+              <ion-row>
                 <ion-col size="12">
                   <div>
                     <ion-label>Image Name</ion-label>
@@ -61,29 +61,12 @@
                 </ion-col>
 
 
-              </ion-row> -->
-              <ion-row>
-                <ion-col size="3">
-                  <div>
-                    <ion-label>Width :</ion-label>
-                  </div>
-                </ion-col>
-                <ion-col>
-                  <div>
-                    <ion-label><strong>{{ p.width }} {{ p.sqft }}</strong></ion-label>
-                  </div>
-                </ion-col>
-
               </ion-row>
               <ion-row>
-                <ion-col size="3">
+                <ion-col size="10">
                   <div>
-                    <ion-label>Height :</ion-label>
-                  </div>
-                </ion-col>
-                <ion-col>
-                  <div>
-                    <ion-label><strong>{{ p.height }} {{ p.sqft }}</strong></ion-label>
+                    <ion-label color="success"><strong> {{ p.width }}{{ p.sqft }} X {{ p.height }}{{ p.sqft }}</strong>
+                    </ion-label>
                   </div>
                 </ion-col>
               </ion-row>

@@ -11,6 +11,8 @@ import { WorkHistoryPage } from './work-history.page';
 // import { MaterialModule } from '../modules/material.module';
 // import { MAT_FORM_FIELD_DEFAULT_OPTIONS } from '@angular/material/form-field';
 
+import { CalendarModule } from 'ion2-calendar';
+
 
 @NgModule( {
   imports: [
@@ -18,7 +20,8 @@ import { WorkHistoryPage } from './work-history.page';
     FormsModule,
     ReactiveFormsModule,
     IonicModule,
-    WorkHistoryPageRoutingModule
+    WorkHistoryPageRoutingModule,
+    CalendarModule
   ],
   declarations: [WorkHistoryPage],
   providers: [
