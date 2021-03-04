@@ -31,3 +31,36 @@
         left: auto !important;
     }
 }*/
+
+.alertCtrl {
+    // --background: #2af510 !important;
+
+    .alert-title {
+        font-size: 15px;
+        font-family: "Poppins", sans-serif;
+    }
+    .danger {
+        color: #f33131;
+        margin-right: 140px;
+        text-transform: none !important;
+        text-decoration: none !important;
+    }
+    .success {
+        color: green;
+        text-transform: none !important;
+        text-decoration: none !important;
+    }
+}
+
+ion-alert.select-alert {
+    font-family: "Poppins", sans-serif;
+    button {
+        text-transform: none !important;
+        text-decoration: none !important;
+        color: green !important;
+    }
+    .alert-button-role-cancel {
+        color: #f33131 !important;
+        margin-right: 70px;
+    }
+}

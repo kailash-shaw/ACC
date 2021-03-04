@@ -131,30 +131,25 @@ export class FileUploadPage implements OnInit {
 
     this.fullData = [];
 
-    this.fullData = [{
-      image_path: '../../assets/img1.png',
-      name: 'file1',
-      width: '',
-      height: '',
-      length: 'ft'
-    },
-    {
-      image_path: '../../assets/img1.png',
-      name: 'file1',
-      width: '',
-      height: '',
-      length: 'in'
-    }];
+    /* this.fullData = [{
+       image_path: '../../assets/img1.png',
+       name: 'file1',
+       width: '',
+       height: '',
+       length: 'ft'
+     },
+     {
+       image_path: '../../assets/img1.png',
+       name: 'file1',
+       width: '',
+       height: '',
+       length: 'in'
+     }];*/
 
 
 
     await this.getJobDetail();
   }
-
-
-
-
-
 
   async getJobDetail() {
     await this.api.getApiData( `${this.task_detail_url}${this.task_id}`, true ).then( async ( res: any ) => {
@@ -423,19 +418,21 @@ export class FileUploadPage implements OnInit {
   async deleteImage( index, imgEntry ) {
 
     const prompt =await this.alertCtrl.create( {
-      cssClass: 'alert_ctrl_class',
+      cssClass: 'alertCtrl',
       header: 'Are you sure want to delete ?',
+      id: 'alertCtrl',
       // message: 'Are you sure want to delete',
       buttons: [
         {
           text: 'No',
           role: 'cancel',
-          cssClass: 'no_btn_alt',
+
+          cssClass: 'danger',
           handler: data => { }
         },
         {
           text: 'Yes',
-          cssClass: 'yes_btn_alt',
+          cssClass: 'success',
           handler: async data => {
             await this.deleteFileFromLocalStorage( imgEntry );
             this.fullData.splice( index, 1 );

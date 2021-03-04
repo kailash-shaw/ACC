@@ -122,8 +122,9 @@
                 <ion-col size="3" offset="1">
                   <div>
 
-                    <ion-select (ionChange)="updateOpt($event,i,'length')" value="{{ p.length==''?'ft':p.length }}"
-                      interface="action-sheet" placeholder="Select One" cancelText="Cancel" okText="Select" required>
+                    <ion-select class="select-alert" (ionChange)="updateOpt($event,i,'length')"
+                      value="{{ p.length==''?'ft':p.length }}" placeholder="Select One" cancelText="Cancel"
+                      okText="Select" required>
                       <!-- <ion-select-option disabled="true">Select Length</ion-select-option> -->
                       <ion-select-option value="ft">Ft</ion-select-option>
                       <ion-select-option value="in">In</ion-select-option>
