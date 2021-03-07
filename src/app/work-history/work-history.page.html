@@ -129,12 +129,12 @@
     <div class="modal-content comment">
       <!--<span class="close" (click)="closeModel()">&times;</span>-->
       <h3>From</h3>
-      <ion-item>
+      <ion-item (click)="openCalendar('fromDate')">
         <!-- <ion-datetime displayFormat="DD/MM/YYYY" value="fromDate | date: 'dd/MM/yyyy'" placeholder="Select Date"
           [(ngModel)]="fromDate" required>
         </ion-datetime> -->
-        <ion-input type="text" placeholder="Awesome Input" (click)="openCalendar('fromDate')" value="fromDate"
-          placeholder="Select Date" [(ngModel)]="fromDate" required></ion-input>
+        <ion-input type="text" placeholder="Awesome Input" value="fromDate" placeholder="Select Date"
+          [(ngModel)]="fromDate" required></ion-input>
         <ion-icon slot="end" name="calendar-outline"></ion-icon>
 
       </ion-item>
@@ -142,13 +142,13 @@
       <p></p>
 
       <h3>To</h3>
-      <ion-item>
+      <ion-item (click)="openCalendar('toDate')">
 
         <!-- <ion-datetime displayFormat="DD/MM/YYYY" value="toDate | date: 'dd/MM/yyyy'" placeholder="Select Date"
           [(ngModel)]="toDate" required></ion-datetime> -->
 
-        <ion-input type="text" placeholder="Awesome Input" (click)="openCalendar('toDate')" value="toDate"
-          placeholder="Select Date" [(ngModel)]="toDate" required>
+        <ion-input type="text" placeholder="Awesome Input" value="toDate" placeholder="Select Date" [(ngModel)]="toDate"
+          required>
         </ion-input>
         <ion-icon slot="end" name="calendar-outline"></ion-icon>
       </ion-item>

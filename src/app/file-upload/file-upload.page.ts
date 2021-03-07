@@ -131,20 +131,20 @@ export class FileUploadPage implements OnInit {
 
     this.fullData = [];
 
-    /* this.fullData = [{
-       image_path: '../../assets/img1.png',
-       name: 'file1',
-       width: '',
-       height: '',
-       length: 'ft'
-     },
-     {
-       image_path: '../../assets/img1.png',
-       name: 'file1',
-       width: '',
-       height: '',
-       length: 'in'
-     }];*/
+    this.fullData = [{
+      image_path: '../../assets/img1.png',
+      name: 'file1',
+      width: '',
+      height: '',
+      length: 'ft'
+    },
+    {
+      image_path: '../../assets/img1.png',
+      name: 'file1',
+      width: '',
+      height: '',
+      length: 'in'
+    }];
 
 
 
@@ -403,7 +403,7 @@ export class FileUploadPage implements OnInit {
         const loading =await this.loadingCtrl.create();
         await loading.present();
 
-        this.route.navigate( ['/task-complete/'+this.task_id + '/' + this.arrLen] )
+        this.route.navigate( ['/task-complete/'+this.task_id+'/' + this.arrLen] )
           .then( async () => {
             await loading.dismiss();
 
@@ -493,7 +493,7 @@ export class FileUploadPage implements OnInit {
   checkEmptyValue() {
     let count =0;
     this.fullData.map( ( e, i ) => {
-      if ( !e.width || !e.height || !e.length ) {
+      if ( !e.width||!e.height || !e.length ) {
         count++;
       }
     } );
