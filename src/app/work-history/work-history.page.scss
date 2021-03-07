@@ -273,11 +273,9 @@ html {
     margin: auto;
     padding: 7px;
     border: 1px solid #f5f3f3;
-
-    // box-shadow: 4px 6px #888888;
     position: absolute;
     width: 97%;
-    height: 300px;
+    height: 288px;
     left: 5px;
     top: 73px;
 
@@ -307,8 +305,8 @@ html {
 .action-btn {
     padding-top: 24px;
     ion-icon {
-        height: 25px;
-        width: 25px;
+        height: 30px;
+        width: 30px;
     }
 }
 .reset_btn {

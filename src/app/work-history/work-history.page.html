@@ -158,7 +158,8 @@
 
 
 
-      <ion-label *ngIf="date_err" color="danger">{{ date_msg }}</ion-label>
+      <ion-label *ngIf="date_err" color="danger" style="position: relative;top: 9px;left: 5px;">{{ date_msg }}
+      </ion-label>
       <!-- <ion-textarea rows="7" cols="20" placeholder="Add your comment here" [(ngModel)]="comments"></ion-textarea> -->
       <div class="action-btn">
         <ion-icon color="danger" name="close-circle-outline" (click)="closeModel()"></ion-icon>
