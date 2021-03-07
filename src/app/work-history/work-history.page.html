@@ -46,7 +46,8 @@
 
 
       <div class="heading" *ngIf="fromDate && toDate">
-        Showing result
+        <p col="12">Showing result</p>
+
         <ion-label color="success">
           <!-- {{fromDate | date: 'dd/MM/yyyy'}} -->
           {{fromDate}}
@@ -57,9 +58,9 @@
           {{toDate}}
         </ion-label>
 
-        <ion-button (click)="resetFilter()" expand="block" fill="outline" shape="round" class="reset_btn">
+        <ion-label (click)="resetFilter()" expand="block" fill="fixed" shape="round" class="reset_btn">
           Clear Filter
-        </ion-button>
+        </ion-label>
       </div>
 
       <div class="heading" *ngIf="!fromDate && !toDate">
@@ -92,12 +93,16 @@
         <div class="clear"></div>
       </div>
 
-      <div class="taskbox" *ngIf="isItemAvailable">
+      <div class="taskbox1" *ngIf="isItemAvailable">
 
         <!-- <div *ngIf="isItemAvailable"> -->
-        <div class="tasktop">
+        <div class="tasktop1">
+
           <div class="tasktitle" style="width: 100%; text-align: center;   font-family:  'Poppins', sans-serif; color:
-            #6d6e71; font-size: 15px;">No data found</div>
+            #6d6e71; font-size: 15px;">
+            <p> <img src="../../assets/nodata.png" width="50px" height="50px" /></p> Sorry!
+            No data found.
+          </div>
           <div class="taskback">
             <!-- <img src="../../assets/task-list/Frame 9.svg" alt="" /> -->
           </div>
