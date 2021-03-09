@@ -36,14 +36,14 @@ export class HelperService {
         }
       ],
       password: [
-        { type: 'required', message: 'The Phone number is required.' },
+        { type: 'required', message: 'The password is required.' },
         {
           type: 'minlength',
-          message: 'The phone number should be minimum 4 digit long.'
+          message: 'The password should be minimum 4 digit long.'
         },
         {
           type: 'maxlength',
-          message: 'The phone number should be at least 4 digit long.'
+          message: 'The password should be at least 4 digit long.'
         },
         {
           type: 'pattern',
@@ -51,14 +51,14 @@ export class HelperService {
         }
       ],
       cpassword: [
-        { type: 'required', message: 'The Phone number is required.' },
+        { type: 'required', message: 'The confirm password  is required.' },
         {
           type: 'minlength',
-          message: 'The phone number should be minimum 4 digit long.'
+          message: 'The confirm password  should be minimum 4 digit long.'
         },
         {
           type: 'maxlength',
-          message: 'The phone number should be at least 4 digit long.'
+          message: 'The confirm password should be at least 4 digit long.'
         },
         {
           type: 'pattern',
@@ -85,16 +85,16 @@ export class HelperService {
   }
 
   /***:- Print Full date time -:****/
-  changeDateFormat( date=new Date(), format='YYYY-MM-DD HH:mm:ss' ) {
+  changeDateFormat( date= new Date(), format= 'YYYY-MM-DD HH:mm:ss' ) {
     if ( date ) {
-      date=dateFormat.format( date, format );
+      date = dateFormat.format( date, format );
     }
     return date;
   }
 
   /***:- Show the error message -:****/
-  async showErrorToast( data: any, colors='danger' ) {
-    const toast=await this.toastCtrl.create( {
+  async showErrorToast( data: any, colors= 'danger' ) {
+    const toast = await this.toastCtrl.create( {
       message: data,
       duration: 4000,
       position: 'top',
@@ -105,7 +105,7 @@ export class HelperService {
   }
   /***:- Show the error message -:****/
   async removeHtmlTag( result: any ) {
-    const resultEdited=result
+    const resultEdited = result
       .replace( /&amp;/g, '&' )
       .replace( /&lt;/g, '<' )
       .replace( /&gt;/g, '>' )
@@ -119,7 +119,7 @@ export class HelperService {
 
   /***:- Set alert massage -:***/
   async alert( msg: any ) {
-    const alert=await this.alertCtrl.create( {
+    const alert = await this.alertCtrl.create( {
       // header: 'Validation select',
       header: msg,
       buttons: [

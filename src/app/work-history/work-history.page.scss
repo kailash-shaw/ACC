@@ -233,6 +233,9 @@ html {
         border-radius: 45px;
     }
 }
+.clear_heading {
+    font-size: 15px;
+}
 
 @include smart-phone {
     .roundtop {
