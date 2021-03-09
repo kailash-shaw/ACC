@@ -220,9 +220,9 @@ export class WorkHistoryPage implements OnInit {
   /****:- comment added -:****/
   async dateAdded( fromDate, toDate ) {
 
+    const today = dateFormat.format( new Date( this.fromDateVal ), 'DD-MM-YYYY' );
+    const yesterday = dateFormat.format( new Date( this.toDateVal ), 'DD-MM-YYYY' );
 
-    const today = new Date( fromDate );
-    const yesterday = new Date( toDate );
 
     if ( yesterday < today ) {
       const msg = `The 'End Date' can never be earlier than 'Start Date'.`;
@@ -247,8 +247,17 @@ export class WorkHistoryPage implements OnInit {
     }
 
     // if ( this.range.value.start&&this.range.value.end ) {
-    const start_date = this.changeDateFormat( today );
-    const end_date = this.changeDateFormat( yesterday );
+
+    console.log( 'today', today );
+
+    // const start_date =this.changeDateFormat( today );
+    // const end_date =this.changeDateFormat( yesterday );
+
+    const start_date = today;
+
+
+
+    const end_date = yesterday;
 
 
     await this.api.getApiData( `${this.url}?user_id=${this.user_id}&start_date=${start_date}&end_date=${end_date}`, true ).then( async ( res: any ) => {

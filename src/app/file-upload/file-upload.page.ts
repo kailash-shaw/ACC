@@ -30,7 +30,7 @@ import { FilePath } from '@ionic-native/file-path/ngx';
 
 import { finalize } from 'rxjs/operators';
 
-const STORAGE_KEY ='acc_images';
+const STORAGE_KEY='acc_images';
 
 import { ApiService } from '../services/api.service';
 
@@ -44,29 +44,29 @@ import { NetworkService, ConnectionStatus } from '../services/offline/network.se
 } )
 export class FileUploadPage implements OnInit {
   res: any;
-  keepLogin =true;
-  loginErr ={
+  keepLogin=true;
+  loginErr={
     errStatus: false,
     msg: ''
   };
 
-  slideOpts ={
+  slideOpts={
     initialSlide: 0,
     speed: 400
   };
 
-  validateSubmitBtn =true;
+  validateSubmitBtn=true;
 
-  url: any ='https://pinpoint21.com/vendorapp/upload.php';
+  url: any='https://pinpoint21.com/vendorapp/upload.php';
   // url: any='http://localhost:9041/v1/api/user/file-testing';
 
-  task_detail_url: any ='task_details.php?task_id=';
+  task_detail_url: any='task_details.php?task_id=';
 
 
   task_id: any;
   job_type: any;
 
-  images =[];
+  images=[];
 
 
 
@@ -77,14 +77,14 @@ export class FileUploadPage implements OnInit {
   quest: any;
   fullData: any;
 
-  postData =[];
-  postImage =[];
+  postData=[];
+  postImage=[];
   catIndex: any;
 
 
   arrLen: any;
   incrLen: any;
-  incrImg: any =0;
+  incrImg: any=0;
   arrImg: any;
 
   userInfo: any;
@@ -124,14 +124,14 @@ export class FileUploadPage implements OnInit {
   }
 
   async load() {
-    this.task_id = this.activatedRoute.snapshot.paramMap.get( 'task_id' );
+    this.task_id=this.activatedRoute.snapshot.paramMap.get( 'task_id' );
 
-    this.userInfo = JSON.parse( localStorage.getItem( 'userInfo' ) );
-    this.job_type = localStorage.getItem( 'job_type' );
+    this.userInfo=JSON.parse( localStorage.getItem( 'userInfo' ) );
+    this.job_type=localStorage.getItem( 'job_type' );
 
-    this.fullData = [];
+    this.fullData=[];
 
-    this.fullData = [{
+    /*this.fullData = [{
       image_path: '../../assets/img1.png',
       name: 'file1',
       width: '',
@@ -144,7 +144,7 @@ export class FileUploadPage implements OnInit {
       width: '',
       height: '',
       length: 'in'
-    }];
+    }];*/
 
 
 
@@ -155,27 +155,27 @@ export class FileUploadPage implements OnInit {
     await this.api.getApiData( `${this.task_detail_url}${this.task_id}`, true ).then( async ( res: any ) => {
       // console.log( 'resres', res );
 
-      this.jobDetail = await res.detail;
+      this.jobDetail=await res.detail;
 
 
     },
-      err => console.log( 'ngOnInit:=>' + JSON.stringify( err ) ) );
+      err => console.log( 'ngOnInit:=>'+JSON.stringify( err ) ) );
   }
 
 
 
 
   pathForImage( img ) {
-    if ( img === null ) {
+    if ( img===null ) {
       return '';
     } else {
-      const converted =this.webview.convertFileSrc( img );
+      const converted=this.webview.convertFileSrc( img );
       return converted;
     }
   }
 
   async presentToast( text ) {
-    const toast =await this.toastController.create( {
+    const toast=await this.toastController.create( {
       message: text,
       position: 'bottom',
       duration: 3000
@@ -185,7 +185,7 @@ export class FileUploadPage implements OnInit {
 
   /***:- select images -:****/
   async selectImage() {
-    const actionSheet =await this.actionSheetController.create( {
+    const actionSheet=await this.actionSheetController.create( {
       header: 'Select Image source',
       buttons: [
         {
@@ -213,7 +213,7 @@ export class FileUploadPage implements OnInit {
 
   takePicture( sourceType: PictureSourceType ) {
     // sourceType : this.camera.PictureSourceType.CAMERA,
-    const options: CameraOptions ={
+    const options: CameraOptions={
       quality: 10,
       sourceType,
       saveToPhotoAlbum: false,
@@ -221,15 +221,15 @@ export class FileUploadPage implements OnInit {
     };
 
     this.camera.getPicture( options ).then( imagePath => {
-      if ( this.plt.is( 'android' ) && sourceType === this.camera.PictureSourceType.PHOTOLIBRARY ) {
+      if ( this.plt.is( 'android' )&&sourceType===this.camera.PictureSourceType.PHOTOLIBRARY ) {
         this.filePath.resolveNativePath( imagePath ).then( filePath => {
-          const correctPath =filePath.substr( 0, filePath.lastIndexOf( '/' ) + 1 );
-          const currentName =imagePath.substring(
-            imagePath.lastIndexOf( '/' ) + 1,
+          const correctPath=filePath.substr( 0, filePath.lastIndexOf( '/' )+1 );
+          const currentName=imagePath.substring(
+            imagePath.lastIndexOf( '/' )+1,
             imagePath.lastIndexOf( '?' )
           );
-          const d =+new Date(),
-            newFileName =d + '.jpg';
+          const d=+new Date(),
+            newFileName=d+'.jpg';
           this.copyFileToLocalDir(
             correctPath,
             currentName,
@@ -237,10 +237,10 @@ export class FileUploadPage implements OnInit {
           );
         } );
       } else {
-        const currentName =imagePath.substr( imagePath.lastIndexOf( '/' ) + 1 );
-        const correctPath =imagePath.substr( 0, imagePath.lastIndexOf( '/' ) + 1 );
-        const d =+new Date(),
-          newFileName =d + '.jpg';
+        const currentName=imagePath.substr( imagePath.lastIndexOf( '/' )+1 );
+        const correctPath=imagePath.substr( 0, imagePath.lastIndexOf( '/' )+1 );
+        const d=+new Date(),
+          newFileName=d+'.jpg';
         this.copyFileToLocalDir( correctPath, currentName, newFileName );
       }
     } );
@@ -262,19 +262,19 @@ export class FileUploadPage implements OnInit {
 
   async updateStoredImages( name ) {
     this.storage.get( STORAGE_KEY ).then( async images => {
-      const arr =JSON.parse( images );
+      const arr=JSON.parse( images );
       if ( !arr ) {
-        const newImages =[name];
+        const newImages=[name];
         this.storage.set( STORAGE_KEY, JSON.stringify( newImages ) );
       } else {
         arr.push( name );
         this.storage.set( STORAGE_KEY, JSON.stringify( arr ) );
       }
 
-      const filePath =this.file.dataDirectory + name;
-      const resPath =this.pathForImage( filePath );
+      const filePath=this.file.dataDirectory+name;
+      const resPath=this.pathForImage( filePath );
 
-      const newEntry ={
+      const newEntry={
         name,
         image_path: resPath,
         width: '',
@@ -293,13 +293,13 @@ export class FileUploadPage implements OnInit {
   }
 
   async startUpload1() {
-    this.incrLen = 0;
-    this.arrLen = this.postImage.length;
+    this.incrLen=0;
+    this.arrLen=this.postImage.length;
     // await this.uploadImageData();
 
     this.fullData.map( async ( imgEntry ) => {
 
-      const imgData =new FormData();
+      const imgData=new FormData();
 
       imgData.append( 'file', imgEntry.name );
       imgData.append( 'width', imgEntry.width );
@@ -310,7 +310,7 @@ export class FileUploadPage implements OnInit {
       imgData.append( 'task_id', this.task_id );
 
 
-      const loading =await this.loadingController.create();
+      const loading=await this.loadingController.create();
       await loading.present();
 
 
@@ -336,10 +336,10 @@ export class FileUploadPage implements OnInit {
   /***:- post api data -:***/
   async startUpload() {
 
-    this.incrLen = 0;
-    this.arrLen = this.fullData.length;
+    this.incrLen=0;
+    this.arrLen=this.fullData.length;
     // await this.uploadImageData();
-    const loading =await this.loadingCtrl.create();
+    const loading=await this.loadingCtrl.create();
     await loading.present();
 
     return new Promise( async ( resolve, reject ) => {
@@ -354,16 +354,16 @@ export class FileUploadPage implements OnInit {
 
 
   async uploadImageData() {
-    if ( this.incrLen < this.arrLen ) {
+    if ( this.incrLen<this.arrLen ) {
 
-      const imgEntry =this.fullData[this.incrLen];
+      const imgEntry=this.fullData[this.incrLen];
 
       await this.file.resolveLocalFilesystemUrl( imgEntry.filePath ).then( async entry => {
         await ( entry as FileEntry ).file( async file => {
-          const reader =new FileReader();
-          const imgData =new FormData();
-          reader.onloadend = async () => {
-            const imgBlob =new Blob( [reader.result], {
+          const reader=new FileReader();
+          const imgData=new FormData();
+          reader.onloadend=async () => {
+            const imgBlob=new Blob( [reader.result], {
               type: file.type
             } );
             imgData.append( 'file', imgBlob, file.name );
@@ -375,7 +375,7 @@ export class FileUploadPage implements OnInit {
             imgData.append( 'task_id', this.task_id );
           };
           reader.readAsArrayBuffer( file );
-          const loading =await this.loadingController.create();
+          const loading=await this.loadingController.create();
           await loading.present();
           await this.http.post( this.url, imgData ).pipe( finalize( () => {
             loading.dismiss();
@@ -398,12 +398,12 @@ export class FileUploadPage implements OnInit {
 
 
     } else {
-      if ( this.incrLen === this.arrLen ) {
-        this.fullData = [];
-        const loading =await this.loadingCtrl.create();
+      if ( this.incrLen===this.arrLen ) {
+        this.fullData=[];
+        const loading=await this.loadingCtrl.create();
         await loading.present();
 
-        this.route.navigate( ['/task-complete/'+this.task_id+'/' + this.arrLen] )
+        this.route.navigate( ['/task-complete/'+this.task_id+'/'+this.arrLen] )
           .then( async () => {
             await loading.dismiss();
 
@@ -417,7 +417,7 @@ export class FileUploadPage implements OnInit {
   /****:- delete uploaded image -:****/
   async deleteImage( index, imgEntry ) {
 
-    const prompt =await this.alertCtrl.create( {
+    const prompt=await this.alertCtrl.create( {
       cssClass: 'alertCtrl',
       header: 'Are you sure want to delete ?',
       id: 'alertCtrl',
@@ -448,22 +448,22 @@ export class FileUploadPage implements OnInit {
 
   deleteFileFromLocalStorage( imgEntry: any ) {
     this.storage.get( STORAGE_KEY ).then( images => {
-      const arr =JSON.parse( images );
-      const filtered =arr.filter( name => name !== imgEntry.name );
+      const arr=JSON.parse( images );
+      const filtered=arr.filter( name => name!==imgEntry.name );
       this.storage.set( STORAGE_KEY, JSON.stringify( filtered ) );
 
-      const correctPath =imgEntry.filePath.substr( 0, imgEntry.filePath.lastIndexOf( '/' ) + 1 );
+      const correctPath=imgEntry.filePath.substr( 0, imgEntry.filePath.lastIndexOf( '/' )+1 );
 
       this.file.removeFile( correctPath, imgEntry.name ).then( res => {
         this.ref.detectChanges(); // trigger change detection cycle
         this.presentToast( 'File removed.' );
-      }, err => console.log( 'local file delete error :' + JSON.stringify( err ) ) );
-    }, err => console.log( 'storage file error: ' + JSON.stringify( err ) ) );
+      }, err => console.log( 'local file delete error :'+JSON.stringify( err ) ) );
+    }, err => console.log( 'storage file error: '+JSON.stringify( err ) ) );
   }
 
   async picZoom( src: string, note: string ) {
     // this.helperService.alert(this.domSanitizer.bypassSecurityTrustUrl(src));
-    const modal =await this.modalController.create( {
+    const modal=await this.modalController.create( {
       component: ImageViewerComponent,
       componentProps: {
         imgSource: src,
@@ -480,9 +480,9 @@ export class FileUploadPage implements OnInit {
 
   /***:- update array -:***/
   async updateOpt( e, index, type ) {
-    this.fullData = await this.fullData.map( ( val, i ) => {
-      if ( i === index ) {
-        val[type] = e.detail.value;
+    this.fullData=await this.fullData.map( ( val, i ) => {
+      if ( i===index ) {
+        val[type]=e.detail.value;
       }
       return val;
     } );
@@ -491,17 +491,17 @@ export class FileUploadPage implements OnInit {
 
 
   checkEmptyValue() {
-    let count =0;
+    let count=0;
     this.fullData.map( ( e, i ) => {
-      if ( !e.width||!e.height || !e.length ) {
+      if ( !e.width||!e.height||!e.length ) {
         count++;
       }
     } );
 
-    if ( count > 0 ) {
-      this.validateSubmitBtn = true;
+    if ( count>0 ) {
+      this.validateSubmitBtn=true;
     } else {
-      this.validateSubmitBtn = false;
+      this.validateSubmitBtn=false;
     }
   }
 }
