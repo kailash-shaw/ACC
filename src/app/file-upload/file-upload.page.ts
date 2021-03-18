@@ -189,7 +189,7 @@ export class FileUploadPage implements OnInit {
       header: 'Select Image source',
       buttons: [
         {
-          text: 'Load from Library',
+          text: 'Open from Gallery',
           handler: () => {
             this.takePicture( this.camera.PictureSourceType.PHOTOLIBRARY );
           }
