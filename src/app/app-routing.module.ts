@@ -3,7 +3,7 @@ import { PreloadAllModules, RouterModule, Routes } from '@angular/router';
 import { LoginCheckService } from './services/login-check.service';
 import { CheckLoginService } from './services/check-login.service';
 
-const routes: Routes=[
+const routes: Routes = [
   {
     path: '',
     redirectTo: 'login',
@@ -61,7 +61,7 @@ const routes: Routes=[
     loadChildren: () => import( './profile-update/profile-update.module' ).then( m => m.ProfileUpdatePageModule )
   },
   {
-    path: 'work-history',
+    path: 'work-history/:job_type',
     canActivate: [CheckLoginService],
     loadChildren: () => import( './work-history/work-history.module' ).then( m => m.WorkHistoryPageModule )
   },
@@ -73,6 +73,10 @@ const routes: Routes=[
   {
     path: 'password-changed',
     loadChildren: () => import( './password-changed/password-changed.module' ).then( m => m.PasswordChangedPageModule )
+  },
+  {
+    path: 'category-job-history',
+    loadChildren: () => import( './category-job-history/category-job-history.module' ).then( m => m.CategoryJobHistoryPageModule )
   },
 
 

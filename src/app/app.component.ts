@@ -16,11 +16,11 @@ import { EventsService } from './services/events.service';
   styleUrls: ['app.component.scss']
 } )
 export class AppComponent implements OnInit {
-  lastTimeBackPress=0;
-  timePeriodToExit=2000;
+  lastTimeBackPress = 0;
+  timePeriodToExit = 2000;
   public selectedIndex;
 
-  public appPages=[
+  public appPages = [
     {
       title: 'My Profile',
       url: '/profile-update'
@@ -35,7 +35,7 @@ export class AppComponent implements OnInit {
     },
     {
       title: 'Work History',
-      url: '/work-history'
+      url: '/category-job-history'
     },
     {
       title: 'Help',
@@ -43,7 +43,7 @@ export class AppComponent implements OnInit {
     }
   ];
 
-  public unAuthorizePages=[
+  public unAuthorizePages = [
     {
       title: 'Login',
       url: '/login'
@@ -60,7 +60,7 @@ export class AppComponent implements OnInit {
 
   userInfo: any;
   userName: any;
-  userImage: any="../assets/sample-profile.png";
+  userImage: any = '../assets/sample-profile.png';
   // public labels=['Help', 'About ACC'];
   @ViewChild( IonRouterOutlet ) routerOutlet: IonRouterOutlet;
 
@@ -89,8 +89,8 @@ export class AppComponent implements OnInit {
     this.platform.ready().then( () => {
 
       /***:- Menu activator -:***/
-      var auth=localStorage.getItem( "authMenu" );
-      if ( auth=='authenticated' ) {
+      const auth = localStorage.getItem( 'authMenu' );
+      if ( auth === 'authenticated' ) {
         this.menuCtrl.enable( true, 'authenticated' );
       } else {
         this.menuCtrl.enable( true, 'unauthenticated' );
@@ -105,21 +105,21 @@ export class AppComponent implements OnInit {
 
     this.platform.backButton.subscribe( async () => {
 
-      if ( this.router.url==='/jobs' ) {
-        if ( new Date().getTime()-this.lastTimeBackPress<this.timePeriodToExit ) {
+      if ( this.router.url === '/jobs' ) {
+        if ( new Date().getTime() - this.lastTimeBackPress < this.timePeriodToExit ) {
           // tslint:disable-next-line: no-string-literal
           navigator['app'].exitApp(); // work in ionic 4
 
         } else {
-          const toast=this.toast.create( {
+          const toast = this.toast.create( {
             message: `Press back again to exit App.`,
             duration: 2000,
             position: 'bottom'
           } );
-          this.lastTimeBackPress=new Date().getTime();
+          this.lastTimeBackPress = new Date().getTime();
           toast.then( toast => toast.present() );
         }
-      } else if ( this.routerOutlet&&this.routerOutlet.canGoBack() ) {
+      } else if ( this.routerOutlet && this.routerOutlet.canGoBack() ) {
         this.routerOutlet.pop();
       }
 
@@ -135,12 +135,12 @@ export class AppComponent implements OnInit {
 
 
     this.events.getObservable().subscribe( ( data ) => {
-      console.log( "Data received:", data );
+      console.log( 'Data received:', data );
       this.userInfoData();
       /* this.reviewerService.getReviewer( data.userId ).snapshotChanges().subscribe( res => {
          this.userProfile=res.payload.toJSON();
        } );*/
-    } )
+    } );
 
   }
 
@@ -154,26 +154,26 @@ export class AppComponent implements OnInit {
        }
      }*/
 
-    this.selectedIndex=i;
-    const loading=await this.loadingCtrl.create();
+    this.selectedIndex = i;
+    const loading = await this.loadingCtrl.create();
     await loading.present();
-    if ( this.router.navigate( ['/'+url] ) ) {
+    if ( this.router.navigate( ['/' + url] ) ) {
       await loading.dismiss();
     }
   }
 
   userInfoData() {
-    let userData=localStorage.getItem( "userInfo" );
+    const userData = localStorage.getItem( 'userInfo' );
     if ( userData ) {
 
-      this.userInfo=JSON.parse( userData );
+      this.userInfo = JSON.parse( userData );
 
-      this.userName=this.userInfo.name;
+      this.userName = this.userInfo.name;
 
       if ( this.userInfo.profile_pic ) {
-        this.userImage=this.userInfo.profile_pic;
+        this.userImage = this.userInfo.profile_pic;
       } else {
-        this.userImage="../assets/sample-profile.png";
+        this.userImage = '../assets/sample-profile.png';
       }
     }
   }

@@ -3,7 +3,7 @@
     <ion-toolbar>
       <ion-buttons slot="start">
         <!-- <ion-button [routerLink]="['/task-list/',job_type]" expand="block" color="danger"> -->
-        <ion-button [routerLink]="['/work-history']" expand="block" color="danger">
+        <ion-button [routerLink]="['/category-job-history']" expand="block" color="danger">
           <img src="../../assets/back_button.svg" alt="" />
         </ion-button>
 
@@ -27,11 +27,17 @@
 
     <div class="taskbox" *ngFor="let p of jobDetail; let i = index">
       <div class="tasktop">
-        <div class="tasktitle">{{ p.task_heading }}</div>
+        <div class="tasktitle">{{ p.task_heading }} ({{ p.asign_num }}{{ p.sft }})</div>
       </div>
       <div class="tasktopbottom">
         <div class="taskdelete"><img src="../../assets/task-list/Vector.png" alt="" /></div>
-        <div class="taskaddr">{{ p.task_details }}</div>
+        <div class="taskaddr">{{ p.task_addr }}
+          <p><strong>{{ p.task_phone }}</strong></p>
+
+          <p *ngIf="p.task_priority==='Urgent'"><strong>
+              <ion-button color="warning">{{ p.task_priority }}</ion-button>
+            </strong></p>
+        </div>
       </div>
       <div class="clear"></div>
     </div>

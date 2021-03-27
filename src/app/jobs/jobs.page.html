@@ -21,7 +21,7 @@
           <ion-item *ngFor="let p of jobsData; let i = index">
 
             <ion-button type="submit" (click)="rootRedirection(p.job_type)" routerDirection="root">
-              {{ p.job_type }}
+              {{ p.job_type }} ({{ p.catcount }})
             </ion-button>
           </ion-item>
 

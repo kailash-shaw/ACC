@@ -30,31 +30,31 @@ export class WorkHistoryPage implements OnInit {
   @ViewChild( 'myModal', { read: ElementRef } ) modalBox: ElementRef;
 
   res: any;
-  keepLogin = true;
-  loginErr = {
+  keepLogin =true;
+  loginErr ={
     errStatus: false,
     msg: ''
   };
   jobsData: any;
   userInfo: any;
 
-  url: any = 'history.php';
+  url: any ='history.php';
 
   job_type: any;
   user_id: any;
   task_heading: any;
 
-  isItemAvailable = false;
+  isItemAvailable =false;
   // range: any;
 
-  range = new FormGroup( {
+  range =new FormGroup( {
     start: new FormControl(),
     end: new FormControl()
   } );
 
 
-  date_err = false;
-  date_msg: any = '';
+  date_err =false;
+  date_msg: any ='';
   fromDate: any;
   toDate: any;
 
@@ -81,12 +81,13 @@ export class WorkHistoryPage implements OnInit {
   async load() {
 
     this.job_type = this.activatedRoute.snapshot.paramMap.get( 'job_type' );
+
     this.user_id = localStorage.getItem( 'user_id' );
 
     this.task_heading = this.job_type;
 
     /***:- Menu activator -:***/
-    const auth = localStorage.getItem( 'authMenu' );
+    const auth =localStorage.getItem( 'authMenu' );
 
     this.userInfo = JSON.parse( localStorage.getItem( 'userInfo' ) );
 
@@ -101,7 +102,7 @@ export class WorkHistoryPage implements OnInit {
   }
 
   async getJobsList() {
-    await this.api.getApiData( `${this.url}?user_id=${this.user_id}`, true ).then( async ( res: any ) => {
+    await this.api.getApiData( `${this.url}?user_id=${this.user_id}&job_type=${this.job_type}`, true ).then( async ( res: any ) => {
       // console.log( 'resres', res );
       this.jobsData = await res.detail;
 
@@ -120,7 +121,7 @@ export class WorkHistoryPage implements OnInit {
 
   async rootRedirection( url ) {
     if ( this.network.getCurrentNetworkStatus() !== ConnectionStatus.Offline ) {
-      const loading = await this.loadingCtrl.create();
+      const loading =await this.loadingCtrl.create();
       await loading.present();
       if ( this.router.navigate( ['/task-detail/' + url] ) ) {
         await loading.dismiss();
@@ -135,7 +136,7 @@ export class WorkHistoryPage implements OnInit {
   getItems( ev: any ) {
 
     // set val to the value of the searchbar
-    const val = ev.target.value;
+    const val =ev.target.value;
 
     // if the value is an empty string don't filter the items
     if ( val && val.trim() !== '' ) {
@@ -162,8 +163,8 @@ export class WorkHistoryPage implements OnInit {
   async onChangeEvent( event ) {
 
     if ( this.range.value.start && this.range.value.end ) {
-      const start_date = this.changeDateFormat( this.range.value.start );
-      const end_date = this.changeDateFormat( this.range.value.end );
+      const start_date =this.changeDateFormat( this.range.value.start );
+      const end_date =this.changeDateFormat( this.range.value.end );
 
 
       await this.api.getApiData( `${this.url}?user_id=${this.user_id}&start_date=${start_date}&end_date=${end_date}`, true ).then( async ( res: any ) => {
@@ -189,7 +190,7 @@ export class WorkHistoryPage implements OnInit {
   }
 
 
-  changeDateFormat( date= new Date(), format= 'DD-MM-YYYY' ) {
+  changeDateFormat( date=new Date(), format='DD-MM-YYYY' ) {
     if ( date ) {
       date = dateFormat.format( date, format );
     }
@@ -220,12 +221,12 @@ export class WorkHistoryPage implements OnInit {
   /****:- comment added -:****/
   async dateAdded( fromDate, toDate ) {
 
-    const today = dateFormat.format( new Date( this.fromDateVal ), 'DD-MM-YYYY' );
-    const yesterday = dateFormat.format( new Date( this.toDateVal ), 'DD-MM-YYYY' );
+    const today =dateFormat.format( new Date( this.fromDateVal ), 'DD-MM-YYYY' );
+    const yesterday =dateFormat.format( new Date( this.toDateVal ), 'DD-MM-YYYY' );
 
 
     if ( yesterday < today ) {
-      const msg = `The 'End Date' can never be earlier than 'Start Date'.`;
+      const msg =`The 'End Date' can never be earlier than 'Start Date'.`;
       alert( msg );
       this.date_err = true;
       this.date_msg = msg;
@@ -236,7 +237,7 @@ export class WorkHistoryPage implements OnInit {
     }
 
 
-    const miliSecond = dateFormat.subtract( this.toDateVal, this.fromDateVal ).toMilliseconds();
+    const miliSecond =dateFormat.subtract( this.toDateVal, this.fromDateVal ).toMilliseconds();
 
     console.log( miliSecond, this.convertMS( miliSecond ) );
 
@@ -253,11 +254,11 @@ export class WorkHistoryPage implements OnInit {
     // const start_date =this.changeDateFormat( today );
     // const end_date =this.changeDateFormat( yesterday );
 
-    const start_date = today;
+    const start_date =today;
 
 
 
-    const end_date = yesterday;
+    const end_date =yesterday;
 
 
     await this.api.getApiData( `${this.url}?user_id=${this.user_id}&start_date=${start_date}&end_date=${end_date}`, true ).then( async ( res: any ) => {
@@ -316,13 +317,13 @@ export class WorkHistoryPage implements OnInit {
   }
 
   async openCalendar1() {
-    const options: CalendarModalOptions = {
+    const options: CalendarModalOptions ={
       title: 'BASIC',
       color: 'danger',
       pickMode: 'single'
     };
 
-    const myCalendar = await this.modalCtrl.create( {
+    const myCalendar =await this.modalCtrl.create( {
       component: CalendarModal,
       componentProps: { options }
     } );
@@ -332,7 +333,7 @@ export class WorkHistoryPage implements OnInit {
 
 
   async openCalendar( type ) {
-    const options: CalendarModalOptions = {
+    const options: CalendarModalOptions ={
       title: ( type === 'fromDate' ) ? 'Select From Date' : 'Select To Date',
       color: 'danger',
       canBackwardsSelected: true,

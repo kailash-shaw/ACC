@@ -45,12 +45,18 @@
     <div class="taskbox" *ngFor="let p of jobDetail; let i = index" (click)="rootRedirection(p.task_id)"
       routerDirection="root">
       <div class="tasktop">
-        <div class="tasktitle">{{ p.task_heading }}</div>
+        <div class="tasktitle">{{ p.task_heading }} ({{ p.asign_num }}{{ p.sft }})</div>
         <div class="taskback"><img src="../../assets/task-list/Frame 9.svg" alt="" /></div>
       </div>
       <div class="tasktopbottom">
         <div class="taskdelete"><img src="../../assets/task-list/Vector.png" alt="" /></div>
-        <div class="taskaddr">{{ p.task_details }}</div>
+        <div class="taskaddr">{{ p.task_addr }}
+          <p><strong>{{ p.task_phone }}</strong></p>
+
+          <p *ngIf="p.task_priority==='Urgent'"><strong>
+              <ion-button color="warning">{{ p.task_priority }}</ion-button>
+            </strong></p>
+        </div>
 
 
       </div>

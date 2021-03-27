@@ -1,0 +1,44 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="end">
+      <ion-menu-button>
+        <div class="hamburg"><img src="../../assets/login/hamburg.svg" alt="" /></div>
+      </ion-menu-button>
+    </ion-buttons>
+    <div class="tophold">
+      <div class="acc"> <img src="../../assets/login/logo.svg" alt=""></div>
+    </div>
+    <ion-title size="large" class='text-center toolbar-text topheading'>Tasks History</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+
+<ion-content style="overflow-x:hidden">
+  <div class="mainframe2">
+    <div class="roundtop">
+      <div class="passwordform">
+        <div class="buttonwrap">
+          <ion-item *ngFor="let p of jobsData; let i = index">
+
+            <ion-button type="submit" (click)="rootRedirection(p.job_type)" routerDirection="root">
+              {{ p.job_type }} ({{ p.catcount }})
+            </ion-button>
+          </ion-item>
+
+          <ion-button type="submit" *ngIf="jobsData.length==0">No task found</ion-button>
+        </div>
+        <div class="apphold"><img src="../../assets/login/applogo.svg" alt="" /></div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Custom Refresher Content -->
+  <ion-refresher slot="fixed" (ionRefresh)="ionRefresh($event)">
+    <ion-refresher-content pullingIcon="arrow-dropdown" pullingText="Pull to refresh" refreshingSpinner="circles"
+      refreshingText="Refreshing...">
+    </ion-refresher-content>
+  </ion-refresher>
+
+
+</ion-content>

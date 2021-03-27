@@ -1,0 +1,181 @@
+$color: #ee3425;
+
+$redmi_phone: 840px;
+
+@mixin tab {
+    @media screen and (max-width: 1200px) {
+        @content;
+    }
+}
+@mixin smart-phone {
+    @media screen and (max-width: 576px) {
+        @content;
+    }
+}
+@mixin phone {
+    @media screen and (max-width: 480px) {
+        @content;
+    }
+}
+
+@charset "utf-8";
+/* CSS Document */
+
+// @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap");
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0px auto;
+    font-family: "Poppins", sans-serif;
+    padding: 0px;
+    font-size: 100%;
+}
+
+body,
+html {
+    height: 100%;
+}
+
+.mainframe {
+    position: relative;
+    width: 100%;
+    min-height: 558px;
+    height: 100vh;
+
+    background: #ee3425;
+}
+
+.mainframe2 {
+    position: relative;
+    width: 100%;
+    min-height: 558px;
+    background: #ffffff;
+    padding: 24px 0px 0px 0px;
+}
+
+.tophold {
+    width: 100%;
+    margin: 0px auto 0 auto;
+    overflow: hidden;
+}
+
+.acc {
+    width: 90px;
+    margin: 0px 20px;
+    float: left;
+    min-width: 90px;
+}
+
+.acc img {
+    width: 100%;
+    height: auto;
+}
+
+.hamburg {
+    width: 40px;
+    margin: 0px 3px;
+    float: right;
+}
+
+.hamburg img {
+    width: 100%;
+    height: auto;
+}
+
+.roundtop {
+    width: 100%;
+    min-height: 553px;
+    overflow: hidden;
+    background: #fcfbfb;
+    box-shadow: 0px 4px 24px rgba(0, 0, 0, 0.11);
+    border-radius: 45px 45px 0px 0px;
+    margin: 0px auto;
+    padding: 21px;
+}
+
+.loginform {
+    width: 100%;
+    margin: 108px auto 0px auto;
+}
+
+.buttonwrap {
+    width: 100%;
+    display: block;
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 0 auto;
+}
+
+.buttonwrap ion-button {
+    text-transform: none;
+    font-size: 18px;
+    line-height: 27px;
+    text-align: center;
+    border: none;
+    width: 100%;
+    outline: none;
+    margin: 8px auto;
+    min-height: 48px;
+    --color: #ffffff;
+    --background: #ee3425;
+    --box-shadow: 0px 4px 26px rgba(0, 0, 0, 0.06);
+    --border-radius: 4px;
+}
+
+.buttonwrap ion-item {
+    --border-color: transparent;
+    margin-bottom: 10px;
+}
+
+.topheading {
+    text-align: center;
+    font-family: "Poppins", sans-serif;
+    padding: 0px;
+    color: #6d6e71;
+    width: 168px;
+    font-size: 20px;
+    margin-top: 0px;
+    position: absolute;
+    top: 17px;
+    left: 29%;
+}
+
+.passwordform {
+    width: 100%;
+    margin: 25px auto 0px auto;
+}
+.apphold {
+    margin: 108px auto 0px auto;
+    width: 201px;
+}
+.apphold img {
+    width: 100%;
+    height: auto;
+}
+@include tab {
+    .roundtop {
+        width: 500px;
+        min-height: 500px;
+        border-radius: 45px;
+    }
+}
+
+@include smart-phone {
+    .roundtop {
+        width: 100%;
+        min-height: 760px;
+        border-radius: 45px 45px 0px 0px;
+    }
+}
+@include phone {
+    .roundtop {
+        width: 100%;
+        min-height: 553px;
+        border-radius: 45px 45px 0px 0px;
+    }
+}

@@ -75,7 +75,7 @@
 
         <!-- <div *ngIf="isItemAvailable"> -->
         <div class="tasktop">
-          <div class="tasktitle">{{ p.task_heading }}</div>
+          <div class="tasktitle">{{ p.task_heading }} ({{ p.asign_num }}{{ p.sft }})</div>
           <div class="taskback">
             <img src="../../assets/task-list/Frame 9.svg" alt="" />
 
@@ -85,7 +85,13 @@
         <div class="tasktopbottom">
           <ion-label color="success">{{ p.task_date  | date: 'dd/MM/yyyy' }}</ion-label>
           <div class="taskdelete"><img src="../../assets/task-list/Vector.png" alt="" /></div>
-          <div class="taskaddr">{{ p.task_details }}</div>
+          <div class="taskaddr">{{ p.task_addr }}
+            <p><strong>{{ p.task_phone }}</strong></p>
+
+            <p *ngIf="p.task_priority==='Urgent'"><strong>
+                <ion-button color="warning">{{ p.task_priority }}</ion-button>
+              </strong></p>
+          </div>
         </div>
         <!-- </div> -->
 
