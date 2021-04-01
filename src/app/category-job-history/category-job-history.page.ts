@@ -18,7 +18,7 @@ export class CategoryJobHistoryPage implements OnInit {
   jobsData: any = [];
   userInfo: any;
 
-  url: any = 'task.php';
+  url: any = 'category.php';
   // job_type: string;
 
   // localStorage.getItem( 'userInfo', user );
@@ -53,7 +53,7 @@ export class CategoryJobHistoryPage implements OnInit {
   }
 
   async getJobsList() {
-    await this.api.getApiData( `${this.url}?mobile=${this.userInfo.mobile}`, true ).then( async ( res: any ) => {
+    await this.api.getApiData( `${this.url}?user_id=${this.userInfo.user_id}`, true ).then( async ( res: any ) => {
 
       this.jobsData = await res.detail;
     },
